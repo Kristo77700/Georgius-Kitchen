@@ -3,52 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Georgius Kitchen - En Cuisine !</title>
+    <title>Georgius Kitchen - Plan de Cuisine Interactif</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="dark-theme">
 
-    <aside class="sidebar">
-        <div>
-            <div class="brand-box">
-                <span class="brand-logo">🍳</span>
-                <span class="brand-text">GEORGIUS</span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="index.html">🎁 Tirages (Pulls)</a></li>
-                <li><a href="recettes.html">📖 Collection</a></li>
-                <li><a href="quetes.html">🏆 Quêtes</a></li>
-                <li><a href="parametres.html">⚙️ Paramètres</a></li>
-            </ul>
-        </div>
-        <div class="user-hud">
-            <div class="hud-stat-pill">
-                <span>Toques :</span>
-                <span id="hud-toques" style="color:var(--accent);">0 👨‍🍳</span>
-            </div>
-            <div class="hud-stat-pill">
-                <span>Cartes dispo :</span>
-                <span id="hud-cards" style="color:#2ecc71;">10 / 10</span>
-            </div>
-        </div>
-    </aside>
-
-    <main class="main-content">
-        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:3rem; text-align:center;">
-            <h1 id="cook-name">Préparation du Plat</h1>
-            <div id="cook-icon" style="font-size: 7rem; margin: 1.5rem 0;">🍳</div>
-            
-            <p style="color:#8b9bb0; font-size:1.1rem;">Cliquez rapidement pour trancher et cuisiner la recette !</p>
-
-            <div style="width:100%; max-width:450px; height:24px; background:#0d1217; border:1px solid var(--border); border-radius:12px; margin:2rem auto; overflow:hidden;">
-                <div id="cook-fill" style="width:0%; height:100%; background:var(--accent); transition:width 0.15s ease;"></div>
+    <div class="app-layout">
+        <!-- BARRE LATÉRALE PERMANENTE (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand-logo">
+                <div class="brand-badge-icon">G</div>
+                <div class="brand-text">
+                    <h1>GEORGIUS</h1>
+                    <span class="brand-sub">KITCHEN RPG</span>
+                </div>
             </div>
 
-            <div id="cook-reward" style="font-size:1.2rem; font-weight:bold; color:var(--accent); margin-bottom:1.5rem;">+0 Toques</div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-tag">PULLS</span>
+                    <span>Tirages Booster</span>
+                </a>
+                <a href="recettes.html" class="nav-item">
+                    <span class="nav-tag">LIVRE</span>
+                    <span>Recettes du Monde</span>
+                </a>
+                <a href="cuisine.html" class="nav-item active">
+                    <span class="nav-tag">POSTE</span>
+                    <span>Plan de Cuisine</span>
+                </a>
+                <a href="quetes.html" class="nav-item">
+                    <span class="nav-tag">DÉFIS</span>
+                    <span>Quêtes & Événements</span>
+                </a>
+                <a href="parametres.html" class="nav-item">
+                    <span class="nav-tag">RÉGLAGES</span>
+                    <span>Paramètres</span>
+                </a>
+            </nav>
 
-            <button class="btn-pull" onclick="cookClickAction()">🔪 TRANCHER & CUISINER !</button>
-        </div>
-    </main>
+            <div class="sidebar-footer">
+                <div class="currency-badge">
+                    <span class="curr-pill">TOQUES</span>
+                    <div class="curr-val">
+                        <strong class="toques-count">0</strong>
+                        <small>Économie Culinaire</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ZONE DE PRÉPARATION CULINAIRE -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2 style="font-size: 22px; font-weight: 800; color: #fff;">POSTE DE CUISINE DU CHEF</h2>
+                    <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+                        Exécutez chaque geste technique avec rigueur pour remporter vos Toques d'Or.
+                    </p>
+                </div>
+
+                <div class="stamina-box" style="min-width: 220px;">
+                    <div class="stamina-header">
+                        <span>AVANCEMENT DE LA RECETTE</span>
+                    </div>
+                    <div class="stamina-bar-track">
+                        <div class="stamina-bar-fill" id="stationProgress" style="width: 0%; background: linear-gradient(90deg, #f59e0b, #ea580c);"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- POSTE DE TRAVAIL -->
+            <div style="display: grid; grid-template-columns: 360px 1fr; gap: 28px; margin-top: 10px;">
+                <!-- FICHE RECETTE EN COURS -->
+                <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column;">
+                    <div style="height: 220px; width: 100%; position: relative; overflow: hidden;">
+                        <img id="stationImg" src="" alt="Plat en cours" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span id="stationOrigin" style="position: absolute; bottom: 12px; left: 12px; background: rgba(0,0,0,0.8); color: var(--accent-gold); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 4px; text-transform: uppercase;">
+                            ORIGINE
+                        </span>
+                    </div>
+
+                    <div style="padding: 20px;">
+                        <h3 id="stationTitle" style="font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 14px;">Titre de la recette</h3>
+                        
+                        <h4 style="font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">
+                            Ingrédients Nécessaires :
+                        </h4>
+                        <ul id="stationIngList" style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-secondary);">
+                            <!-- Rempli en JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ZONE D'EXÉCUTION DES ÉTAPES -->
+                <div style="display: flex; flex-direction: column; justify-content: center;" id="stepContainer">
+                    <!-- Rempli en JS avec le descripteur d'étape et le bouton d'action -->
+                </div>
+            </div>
+        </main>
+    </div>
 
     <script src="script.js"></script>
 </body>
