@@ -1,10 +1,112 @@
-                <!-- PANNEAU DE QUOTA / PITY GARANTI ÉQUILIBRÉ -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Georgius Kitchen - Tirages (Pulls)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BARRE LATÉRALE GAUCHE -->
+    <aside class="sidebar">
+        <div>
+            <div class="brand-box">
+                <span class="brand-logo">🍳</span>
+                <span class="brand-text">GEORGIUS</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">🎁 Tirages (Pulls)</a></li>
+                <li><a href="recettes.html">📖 Collection</a></li>
+                <li><a href="quetes.html">🏆 Quêtes</a></li>
+                <li><a href="parametres.html">⚙️ Paramètres</a></li>
+            </ul>
+        </div>
+        <div class="user-hud">
+            <div class="hud-stat-pill">
+                <span>Toques :</span>
+                <span id="hud-toques" style="color:var(--accent);">0 👨‍🍳</span>
+            </div>
+            <div class="hud-stat-pill">
+                <span>Paquets :</span>
+                <span id="hud-packs" style="color:#2ecc71;">2 / 2</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+        <div class="pull-layout-grid">
+            
+            <!-- COLONNE GAUCHE : BANNIÈRE DE TIRAGE -->
+            <div>
+                <div class="pull-banner">
+                    <h1 class="banner-title">BANNIÈRE GASTRONOMIQUE MONDIALE</h1>
+                    <p style="color: #8b9bb0;">Invoquez des cartes recettes authentiques de toutes les cultures du monde !</p>
+
+                    <div class="rarity-tags">
+                        <span class="rarity-badge" style="background:var(--common); color:#fff;">Commun 45%</span>
+                        <span class="rarity-badge" style="background:var(--rare); color:#fff;">Rare 35%</span>
+                        <span class="rarity-badge" style="background:var(--epic); color:#fff;">Épique (100% / Pack)</span>
+                        <span class="rarity-badge" style="background:var(--legendary); color:#000;">Légendaire UP</span>
+                        <span class="rarity-badge" style="background:var(--mythic); color:#fff;">Mythique UP</span>
+                    </div>
+
+                    <!-- VRAIE CARTE 3D EN VEDETTE AU CENTRE -->
+                    <div class="showcase-card-container">
+                        <div class="showcase-card">
+                            <span class="rarity-badge" style="background:var(--legendary); color:#000;">LÉGENDAIRE DU JOUR</span>
+                            <div class="showcase-art">🦆</div>
+                            <div>
+                                <h3 style="font-size:1.1rem; color:#fff;">Canard Laqué</h3>
+                                <p style="font-size:0.85rem; color:#8b9bb0;">Chine 🇨🇳</p>
+                            </div>
+                            <div style="color:var(--accent); font-weight:bold; font-size:0.9rem;">+600 👨‍🍳</div>
+                        </div>
+                    </div>
+
+                    <!-- COMPTE À REBOURS : 1 PACK TOUTES LES 10 MIN -->
+                    <p id="cooldown-text" style="font-weight:bold; margin-bottom:1.5rem;">Calcul de la recharge...</p>
+
+                    <!-- BOUTON INVOQUER -->
+                    <button id="btn-pull-main" class="btn-pull" onclick="triggerPull5()">
+                        📦 OUVRIR LE PAQUET (5 CARTES)
+                    </button>
+                </div>
+
+                <!-- ZONE DU RÉSULTAT DU PACK (5 CARTES) -->
+                <div id="pull-stage" style="display: none; margin-top: 2rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                        <h2>Cartes Obtenues :</h2>
+                        <button class="btn-pull" style="padding:8px 20px; font-size:0.95rem; background:#262f3d; color:#fff;" onclick="revealAllPulls()">Tout Révéler ⚡</button>
+                    </div>
+                    <div id="pull-container" class="pull-grid"></div>
+                </div>
+            </div>
+
+            <!-- COLONNE DROITE : TAUX DU JOUR & QUOTAS / PITY -->
+            <div class="right-panel">
+                
+                <!-- TAUX DU JOUR -->
+                <div class="side-card">
+                    <div class="panel-header">
+                        <h3 style="font-size: 1.05rem;">🔥 Taux Boostés du Jour</h3>
+                    </div>
+                    <p style="font-size: 0.8rem; color:#8b9bb0; margin-bottom: 12px;">
+                        Rotation dans : <span id="daily-countdown" style="color:var(--accent); font-weight:bold;">--:--:--</span>
+                    </p>
+                    <div id="daily-rateup-container">
+                        <!-- Rempli par JavaScript (1 Mythique + 3 Légendaires) -->
+                    </div>
+                </div>
+
+                <!-- QUOTAS & GARANTIES -->
                 <div class="side-card">
                     <div class="panel-header">
                         <h3 style="font-size: 1.05rem;">🎯 Quotas & Garanties</h3>
                     </div>
 
-                    <!-- Quota Épique 100% -->
+                    <!-- Quota Épique -->
                     <div class="pity-row">
                         <div class="pity-label">
                             <span style="color:var(--epic);">💜 Épique par Paquet :</span>
@@ -15,7 +117,7 @@
                         </div>
                     </div>
 
-                    <!-- Pity Légendaire (~3 par mois) -->
+                    <!-- Pity Légendaire -->
                     <div class="pity-row">
                         <div class="pity-label">
                             <span style="color:var(--legendary);">💛 Légendaire (~3 / mois) :</span>
@@ -26,7 +128,7 @@
                         </div>
                     </div>
 
-                    <!-- Pity Mythique (~1 par mois) -->
+                    <!-- Pity Mythique -->
                     <div class="pity-row">
                         <div class="pity-label">
                             <span style="color:var(--mythic);">❤️ Mythique (~1 / mois) :</span>
@@ -37,3 +139,12 @@
                         </div>
                     </div>
                 </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
