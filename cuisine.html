@@ -3,42 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Georgius Kitchen - Plan de Travail</title>
+    <title>Georgius Kitchen - En Cuisine !</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <a href="index.html" class="brand">🍳 GEORGIUS KITCHEN</a>
-        <nav>
-            <a href="index.html">🎁 Tirages (Pulls)</a>
-            <a href="recettes.html">📖 Collection</a>
-            <a href="quetes.html">🏆 Quêtes</a>
-            <a href="parametres.html">⚙️ Paramètres</a>
-        </nav>
-        <div class="hud">
-            <div class="hud-item" id="hud-toques">0 👨‍🍳</div>
+    <aside class="sidebar">
+        <div>
+            <div class="brand-box">
+                <span class="brand-logo">🍳</span>
+                <span class="brand-text">GEORGIUS</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">🎁 Tirages (Pulls)</a></li>
+                <li><a href="recettes.html">📖 Collection</a></li>
+                <li><a href="quetes.html">🏆 Quêtes</a></li>
+                <li><a href="parametres.html">⚙️ Paramètres</a></li>
+            </ul>
         </div>
-    </header>
+        <div class="user-hud">
+            <div class="hud-stat-pill">
+                <span>Toques :</span>
+                <span id="hud-toques" style="color:var(--accent);">0 👨‍🍳</span>
+            </div>
+            <div class="hud-stat-pill">
+                <span>Cartes dispo :</span>
+                <span id="hud-cards" style="color:#2ecc71;">10 / 10</span>
+            </div>
+        </div>
+    </aside>
 
-    <div class="container">
-        <div class="kitchen-workstation">
+    <main class="main-content">
+        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:3rem; text-align:center;">
             <h1 id="cook-name">Préparation du Plat</h1>
-            <div id="cook-icon" style="font-size: 6.5rem; margin: 1.5rem 0;">🍳</div>
+            <div id="cook-icon" style="font-size: 7rem; margin: 1.5rem 0;">🍳</div>
             
-            <p style="color:var(--text-muted); font-size:1.1rem;">Cliquez sur l'action ci-dessous à un rythme soutenu pour réussir la recette !</p>
+            <p style="color:#8b9bb0; font-size:1.1rem;">Cliquez rapidement pour trancher et cuisiner la recette !</p>
 
-            <div class="meter">
-                <div id="cook-bar" class="meter-fill"></div>
+            <div style="width:100%; max-width:450px; height:24px; background:#0d1217; border:1px solid var(--border); border-radius:12px; margin:2rem auto; overflow:hidden;">
+                <div id="cook-fill" style="width:0%; height:100%; background:var(--accent); transition:width 0.15s ease;"></div>
             </div>
 
-            <div style="margin: 1.5rem 0; font-weight:bold; color:var(--accent);" id="cook-gain">+0 Toques</div>
+            <div id="cook-reward" style="font-size:1.2rem; font-weight:bold; color:var(--accent); margin-bottom:1.5rem;">+0 Toques</div>
 
-            <button class="btn" style="font-size: 1.2rem; padding: 16px 40px;" onclick="tapCookAction()">
-                🔪 CUISINER / PRÉPARER !
-            </button>
+            <button class="btn-pull" onclick="cookClickAction()">🔪 TRANCHER & CUISINER !</button>
         </div>
-    </div>
+    </main>
 
     <script src="script.js"></script>
 </body>
