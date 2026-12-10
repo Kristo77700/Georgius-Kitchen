@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>World Chef RPG - En Cuisine</title>
+    <title>Georgius Kitchen - En Cuisine !</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>👨‍🍳 World Chef RPG</h1>
+        <h1>👨‍🍳 Georgius Kitchen</h1>
         <nav>
             <a href="index.html">Accueil</a>
             <a href="recettes.html">Recettes du Monde</a>
@@ -18,21 +18,41 @@
         </div>
     </header>
 
-    <div class="container" id="kitchen-area">
-        <h2 id="recipe-title">Chargement...</h2>
-        
-        <div class="card" style="margin-bottom: 20px;">
-            <h3>🛒 Ingrédients nécessaires (Vraie recette) :</h3>
-            <ul id="ingredients-list" style="font-size: 1.1rem;"></ul>
+    <div class="container" id="kitchen-container">
+        <h2 id="recipe-title">Préparation de la recette</h2>
+
+        <!-- Plan de travail -->
+        <div class="kitchen-bench">
+            
+            <!-- Étape courante -->
+            <div style="background:#f1f2f6; padding: 15px; border-radius: 10px;">
+                <h3 id="step-number" style="margin: 0; color: var(--primary);">Étape 1 sur X</h3>
+                <p id="step-instruction" style="font-size: 1.3rem; margin: 10px 0; font-weight: bold;">Instructions...</p>
+            </div>
+
+            <!-- Ratelier d'ustensiles -->
+            <h4 style="margin-top: 25px;">1. Équipez le bon matériel :</h4>
+            <div class="utensils-rack">
+                <button class="tool-btn" onclick="selectTool('knife')">🔪 Couteau d'office</button>
+                <button class="tool-btn" onclick="selectTool('bowl')">🥣 Bol & Fouet</button>
+                <button class="tool-btn" onclick="selectTool('pan')">🍳 Poêle de cuisson</button>
+                <button class="tool-btn" onclick="selectTool('pot')">🍲 Casserole d'eau</button>
+            </div>
+
+            <!-- Espace d'Action -->
+            <h4>2. Cuisinez :</h4>
+            <div class="action-zone" id="action-zone">
+                <p id="tool-warning" style="color: #d63031;">⚠️ Prenez le bon ustensile ci-dessus pour commencer cette étape !</p>
+                
+                <div id="interactive-area" style="display: none; width: 100%;">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="action-progress"></div>
+                    </div>
+                    <button id="interactive-btn" class="big-action-btn" onclick="performAction()">ACTION</button>
+                </div>
+            </div>
+
         </div>
-
-        <h3>🔪 Étapes de préparation :</h3>
-        <p><em>Cochez chaque étape une fois que vous l'avez réalisée en cuisine !</em></p>
-        <div id="steps-container"></div>
-
-        <button id="finish-cooking-btn" class="cook-btn" style="width: 100%; padding: 20px; font-size: 1.3rem;" disabled>
-            Cochez toutes les étapes pour servir le plat
-        </button>
     </div>
 
     <script src="script.js"></script>
