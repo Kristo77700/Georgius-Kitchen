@@ -3,55 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Georgius Kitchen - Quêtes</title>
+    <title>Georgius Kitchen - Quêtes & Défis Culinaires</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="dark-theme">
 
-    <aside class="sidebar">
-        <div>
-            <div class="brand-box">
-                <span class="brand-logo">🍳</span>
-                <span class="brand-text">GEORGIUS</span>
+    <div class="app-layout">
+        <!-- BARRE LATÉRALE PERMANENTE (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand-logo">
+                <div class="brand-badge-icon">G</div>
+                <div class="brand-text">
+                    <h1>GEORGIUS</h1>
+                    <span class="brand-sub">KITCHEN RPG</span>
+                </div>
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html">🎁 Tirages (Pulls)</a></li>
-                <li><a href="recettes.html">📖 Collection</a></li>
-                <li><a href="quetes.html" class="active">🏆 Quêtes</a></li>
-                <li><a href="parametres.html">⚙️ Paramètres</a></li>
-            </ul>
-        </div>
-        <div class="user-hud">
-            <div class="hud-stat-pill">
-                <span>Toques :</span>
-                <span id="hud-toques" style="color:var(--accent);">0 👨‍🍳</span>
-            </div>
-            <div class="hud-stat-pill">
-                <span>Cartes dispo :</span>
-                <span id="hud-cards" style="color:#2ecc71;">10 / 10</span>
-            </div>
-        </div>
-    </aside>
 
-    <main class="main-content">
-        <h2 style="margin-bottom: 1.5rem;">🏆 Objectifs & Quêtes</h2>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-tag">PULLS</span>
+                    <span>Tirages Booster</span>
+                </a>
+                <a href="recettes.html" class="nav-item">
+                    <span class="nav-tag">LIVRE</span>
+                    <span>Recettes du Monde</span>
+                </a>
+                <a href="cuisine.html" class="nav-item">
+                    <span class="nav-tag">POSTE</span>
+                    <span>Plan de Cuisine</span>
+                </a>
+                <a href="quetes.html" class="nav-item active">
+                    <span class="nav-tag">DÉFIS</span>
+                    <span>Quêtes & Événements</span>
+                </a>
+                <a href="parametres.html" class="nav-item">
+                    <span class="nav-tag">RÉGLAGES</span>
+                    <span>Paramètres</span>
+                </a>
+            </nav>
 
-        <div style="background:var(--bg-card); border:1px solid var(--border); padding:20px; border-radius:12px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-                <h3>Apprenti des Fourneaux</h3>
-                <p style="color:#8b9bb0; font-size:0.9rem;">Préparez 1 recette débloquée dans votre collection.</p>
+            <div class="sidebar-footer">
+                <div class="currency-badge">
+                    <span class="curr-pill">TOQUES</span>
+                    <div class="curr-val">
+                        <strong class="toques-count">0</strong>
+                        <small>Économie Culinaire</small>
+                    </div>
+                </div>
             </div>
-            <button class="btn-pull" style="padding:10px 20px; font-size:0.9rem;" onclick="this.disabled=true; this.innerText='Réclamé ✅'; player.toques+=60; saveState();">Réclamer +60 👨‍🍳</button>
-        </div>
+        </aside>
 
-        <div style="background:var(--bg-card); border:1px solid var(--border); padding:20px; border-radius:12px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-                <h3>Collectionneur du Monde</h3>
-                <p style="color:#8b9bb0; font-size:0.9rem;">Ouvrez des paquets et possédez au moins 5 recettes.</p>
+        <!-- ZONE DES MISSIONS ET DÉFIS -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2 style="font-size: 22px; font-weight: 800; color: #fff;">TABLEAU DES MISSIONS DE BRIGADE</h2>
+                    <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+                        Complétez vos objectifs de service pour accumuler des Toques d'Or et des boosters.
+                    </p>
+                </div>
+
+                <div class="pity-pill" style="border-color: rgba(34, 197, 94, 0.4);">
+                    <span class="pill-dot" style="background: #22c55e;"></span>
+                    <span>Service en cours :</span>
+                    <strong style="color: #22c55e; font-size: 14px;">ACTIF</strong>
+                </div>
+            </header>
+
+            <!-- LISTE DES QUÊTES -->
+            <div style="display: flex; flex-direction: column; gap: 28px; margin-top: 10px;">
+                <!-- SECTION 1 : QUÊTES DU JOUR -->
+                <section>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                        <h3 style="font-size: 16px; font-weight: 800; color: #fff; letter-spacing: 0.5px;">
+                            OBJECTIFS DU SERVICE QUOTIDIEN
+                        </h3>
+                        <span style="font-size: 11px; font-weight: 700; color: var(--text-muted);">RÉINITIALISATION À 00:00</span>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <!-- Quête 1 -->
+                        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <span style="font-size: 10px; font-weight: 800; color: var(--rare); background: rgba(59, 130, 246, 0.12); padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                                    OUVERTURE
+                                </span>
+                                <h4 style="font-size: 14px; font-weight: 700; color: #fff; margin: 6px 0 2px 0;">Ouvrir au moins 1 booster de spécialités</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Tirez un paquet de 5 cartes pour renouveler votre brigade.</p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <span style="font-size: 13px; font-weight: 800; color: var(--accent-gold);">+100 Toques</span>
+                                <a href="index.html" class="nav-tag" style="text-decoration: none; padding: 8px 14px; background: rgba(245, 158, 11, 0.2); border: 1px solid var(--accent-gold); color: #fff;">VERS LE TIRAGE</a>
+                            </div>
+                        </div>
+
+                        <!-- Quête 2 -->
+                        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <span style="font-size: 10px; font-weight: 800; color: var(--epic); background: rgba(168, 85, 247, 0.12); padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(168, 85, 247, 0.3);">
+                                    PRÉPARATION
+                                </span>
+                                <h4 style="font-size: 14px; font-weight: 700; color: #fff; margin: 6px 0 2px 0;">Dresser une recette sur le plan de cuisine</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Exécutez l'ensemble des gestes techniques d'un plat débloqué.</p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <span style="font-size: 13px; font-weight: 800; color: var(--accent-gold);">+250 Toques</span>
+                                <a href="cuisine.html" class="nav-tag" style="text-decoration: none; padding: 8px 14px; background: rgba(168, 85, 247, 0.2); border: 1px solid var(--epic); color: #fff;">VERS LE PLAN</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 2 : HAUTS FAITS PERMANENTS -->
+                <section>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                        <h3 style="font-size: 16px; font-weight: 800; color: #fff; letter-spacing: 0.5px;">
+                            HAUTS-FAITS GASTRONOMIQUES
+                        </h3>
+                        <span style="font-size: 11px; font-weight: 700; color: var(--accent-gold);">OBJECTIFS MAJEURS</span>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <!-- Succès 1 -->
+                        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <span style="font-size: 10px; font-weight: 800; color: var(--legendaire); background: rgba(245, 158, 11, 0.12); padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(245, 158, 11, 0.3);">
+                                    COLLECTION
+                                </span>
+                                <h4 style="font-size: 14px; font-weight: 700; color: #fff; margin: 6px 0 2px 0;">Chef Cosmopolite : 5 Recettes du Monde</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Débloquez au moins 5 spécialités culinaires différentes dans votre livre.</p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <span style="font-size: 13px; font-weight: 800; color: var(--accent-gold);">+500 Toques</span>
+                                <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); background: #161c2b; padding: 6px 12px; border-radius: 4px;">EN PROGRESSION</span>
+                            </div>
+                        </div>
+
+                        <!-- Succès 2 -->
+                        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <span style="font-size: 10px; font-weight: 800; color: var(--mythic); background: rgba(255, 42, 85, 0.12); padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(255, 42, 85, 0.3);">
+                                    PRESTIGE
+                                </span>
+                                <h4 style="font-size: 14px; font-weight: 700; color: #fff; margin: 6px 0 2px 0;">Le Graal : Obtenir une Recette Mythique</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Tirez un Bœuf Wellington, un Canard Laqué ou une pièce de Wagyu A5 de Kobe.</p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <span style="font-size: 13px; font-weight: 800; color: var(--mythic);">+1500 Toques</span>
+                                <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); background: #161c2b; padding: 6px 12px; border-radius: 4px;">DÉFI MAJEUR</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </div>
-            <button class="btn-pull" style="padding:10px 20px; font-size:0.9rem;" onclick="this.disabled=true; this.innerText='Réclamé ✅'; player.toques+=150; saveState();">Réclamer +150 👨‍🍳</button>
-        </div>
-    </main>
+        </main>
+    </div>
 
     <script src="script.js"></script>
 </body>
