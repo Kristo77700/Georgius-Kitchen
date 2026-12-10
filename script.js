@@ -1,93 +1,71 @@
-// BASE DE DONNÉES DES RECETTES DU MONDE
+// RECETTES DÉTAILLÉES AVEC MINI-JEUX RÉELS
 const RECIPES = [
     {
         id: "italie_carbo",
-        name: "Pâtes Carbonara (Les vraies)",
+        name: "Pâtes Carbonara Originales",
         country: "🇮🇹 Italie",
-        cost: 0, // GRATUIT
-        reward: 100,
-        ingredients: ["200g de Spaghetti", "100g de Guanciale (ou Pancetta)", "3 Jaunes d'œufs", "50g de Pecorino râpé", "Poivre noir"],
+        cost: 0,
+        reward: 120,
         steps: [
-            "Couper le guanciale en petits lardons.",
-            "Faire dorer le guanciale à la poêle sans matière grasse.",
-            "Mélanger les jaunes d'œufs, le pecorino et beaucoup de poivre dans un bol.",
-            "Cuire les pâtes al dente. Garder une louche d'eau de cuisson.",
-            "Hors du feu, mélanger les pâtes, le guanciale, un peu d'eau de cuisson et la crème d'œufs."
+            { desc: "Découper le Guanciale en lardons réguliers", tool: "knife", actionName: "🔪 Couper !", clicksRequired: 8 },
+            { desc: "Mélanger et battre les jaunes d'œufs et le Pecorino", tool: "bowl", actionName: "🥣 Fouetter énergiquement !", clicksRequired: 10 },
+            { desc: "Porter l'eau à ébullition et cuire les pâtes al dente", tool: "pot", actionName: "🍲 Surveiller l'ébullition...", clicksRequired: 6 },
+            { desc: "Faire griller le guanciale jusqu'à ce qu'il soit croustillant", tool: "pan", actionName: "🍳 Faire revenir à feu vif !", clicksRequired: 7 },
+            { desc: "Hors du feu, lier les pâtes avec la crème d'œufs au fromage", tool: "bowl", actionName: "🍝 Mélanger pour rendre crémeux !", clicksRequired: 8 }
         ]
     },
     {
         id: "mexique_guaca",
-        name: "Guacamole Authentique",
+        name: "Guacamole Mexicain Fait-Maison",
         country: "🇲🇽 Mexique",
-        cost: 0, // GRATUIT
-        reward: 80,
-        ingredients: ["2 Avocats mûrs", "1/2 Oignon rouge", "1 Citron vert", "Coriandre fraîche", "1 Piment Jalapeño"],
+        cost: 0,
+        reward: 90,
         steps: [
-            "Hacher finement l'oignon, la coriandre et le piment.",
-            "Écraser la chair des avocats à la fourchette.",
-            "Incorporer les ingrédients hachés à l'avocat.",
-            "Presser le jus du citron vert, saler et mélanger."
+            { desc: "Émincer très finement l'oignon, la coriandre et le piment", tool: "knife", actionName: "🔪 Hacher les aromates !", clicksRequired: 10 },
+            { desc: "Écraser la chair des avocats mûrs à la fourchette", tool: "bowl", actionName: "🥑 Écraser la purée d'avocat !", clicksRequired: 12 },
+            { desc: "Assaisonner avec le citron vert et bien mélanger", tool: "bowl", actionName: "🥣 Mélanger le tout !", clicksRequired: 6 }
         ]
     },
     {
         id: "japon_ramen",
-        name: "Ramen au Poulet (Shoyu)",
+        name: "Ramen Traditionnel au Bouillon Shoyu",
         country: "🇯🇵 Japon",
         cost: 150,
-        reward: 250,
-        ingredients: ["Nouilles Ramen", "Bouillon de poulet", "Sauce Soja", "2 Œufs", "Blanc de poulet", "Oignons verts"],
+        reward: 280,
         steps: [
-            "Cuire les œufs 6 minutes exactement pour qu'ils soient mollets. Les écaler.",
-            "Faire griller le poulet à la poêle avec un peu de sauce soja, puis le trancher.",
-            "Chauffer le bouillon avec 2 cuillères à soupe de sauce soja.",
-            "Cuire les nouilles à part, les égoutter et les mettre dans un bol.",
-            "Verser le bouillon chaud, ajouter le poulet, l'œuf coupé en deux et les oignons verts."
+            { desc: "Découper la viande de poulet en fines lamelles", tool: "knife", actionName: "🔪 Émincer le poulet !", clicksRequired: 9 },
+            { desc: "Faire dorer le poulet avec un filet de sauce soja", tool: "pan", actionName: "🍳 Faire caraméliser le poulet !", clicksRequired: 8 },
+            { desc: "Chauffer et faire mijoter le bouillon Shoyu aux arômes", tool: "pot", actionName: "🍲 Remuer le bouillon chaud !", clicksRequired: 10 },
+            { desc: "Dresser les nouilles et napper de bouillon bien chaud", tool: "bowl", actionName: "🍜 Assembler le Ramen !", clicksRequired: 5 }
         ]
     },
     {
         id: "senegal_yassa",
-        name: "Poulet Yassa",
+        name: "Poulet Yassa Authentique",
         country: "🇸🇳 Sénégal",
         cost: 300,
-        reward: 450,
-        ingredients: ["4 Cuisses de poulet", "4 Gros oignons", "3 Citrons jaunes", "Moutarde", "Riz blanc", "Huile"],
+        reward: 480,
         steps: [
-            "Émincer tous les oignons. Les mélanger avec le jus des citrons et 2 cuillères de moutarde.",
-            "Mariner le poulet dans ce mélange pendant au moins 1h.",
-            "Faire dorer le poulet (sans les oignons) à la poêle, puis réserver.",
-            "Dans la même poêle, faire compoter les oignons de la marinade à feu doux.",
-            "Remettre le poulet avec les oignons, ajouter un verre d'eau et mijoter 30 min. Servir avec du riz."
-        ]
-    },
-    {
-        id: "france_boeuf",
-        name: "Bœuf Bourguignon",
-        country: "🇫🇷 France",
-        cost: 500,
-        reward: 800,
-        ingredients: ["800g de Bœuf à braiser", "1 Bouteille de vin rouge", "150g de Lardons", "Champignons", "Carottes", "Oignons"],
-        steps: [
-            "Couper le bœuf en cubes et les carottes en rondelles.",
-            "Faire revenir les lardons et la viande dans une cocotte. Réserver.",
-            "Faire revenir les carottes et oignons, saupoudrer d'un peu de farine.",
-            "Remettre la viande, verser le vin rouge jusqu'à hauteur.",
-            "Laisser mijoter à feu très doux pendant 3 heures avec les champignons."
+            { desc: "Émincer une grande quantité d'oignons en lamelles", tool: "knife", actionName: "🔪 Trancher les oignons !", clicksRequired: 12 },
+            { desc: "Mariner les oignons avec le citron, la moutarde et les épices", tool: "bowl", actionName: "🥣 Imprégner la marinade !", clicksRequired: 8 },
+            { desc: "Saisir les morceaux de poulet marinés dans la poêle", tool: "pan", actionName: "🍗 Faire dorer la volaille !", clicksRequired: 10 },
+            { desc: "Faire caraméliser les oignons et mijoter le tout", tool: "pot", actionName: "🍲 Laisser compoter à feu doux !", clicksRequired: 12 }
         ]
     }
 ];
 
-// BASE DE DONNÉES DES QUÊTES
+// QUÊTES
 const QUESTS = [
-    { id: "q1", title: "Apprenti Chef", desc: "Cuisiner votre premier plat.", target: 1, type: "cook_count", reward: 100 },
-    { id: "q2", title: "Voyageur Culinaire", desc: "Débloquer une nouvelle recette.", target: 3, type: "unlock_count", reward: 150 },
-    { id: "q3", title: "Chef Étoilé", desc: "Cuisiner 5 plats au total.", target: 5, type: "cook_count", reward: 500 }
+    { id: "q1", title: "Premier Service", desc: "Cuisiner votre tout premier plat.", target: 1, type: "cook_count", reward: 100 },
+    { id: "q2", title: "Couteau d'argent", desc: "Débloquer au moins 3 recettes du monde.", target: 3, type: "unlock_count", reward: 200 },
+    { id: "q3", title: "Chef Étoilé", desc: "Cuisiner 5 plats réels.", target: 5, type: "cook_count", reward: 600 }
 ];
 
-// GESTION DE LA SAUVEGARDE (LocalStorage)
+// SAUVEGARDE
 let gameData = JSON.parse(localStorage.getItem('worldChefSave')) || {
     money: 0,
     cookedCount: 0,
-    unlockedRecipes: ["italie_carbo", "mexique_guaca"], // Recettes gratuites au départ
+    unlockedRecipes: ["italie_carbo", "mexique_guaca"],
     completedQuests: []
 };
 
@@ -103,170 +81,146 @@ function updateHeader() {
     if(cookedEl) cookedEl.innerText = gameData.cookedCount;
 }
 
-// Exécuté au chargement de chaque page
+// ROUTAGE & INITIALISATION
 document.addEventListener("DOMContentLoaded", () => {
     updateHeader();
 
-    // Logique Page Recettes
-    const recipeGrid = document.getElementById('recipe-grid');
-    if (recipeGrid) {
-        renderRecipes(recipeGrid);
-    }
-
-    // Logique Page Cuisine
-    const kitchenArea = document.getElementById('kitchen-area');
-    if (kitchenArea) {
-        loadKitchen();
-    }
-
-    // Logique Page Quêtes
-    const questGrid = document.getElementById('quest-grid');
-    if (questGrid) {
-        renderQuests(questGrid);
-    }
+    if (document.getElementById('recipe-grid')) renderRecipes();
+    if (document.getElementById('kitchen-container')) initKitchen();
+    if (document.getElementById('quest-grid')) renderQuests();
 });
 
-// FONCTIONS PAGE RECETTES
-function renderRecipes(container) {
-    container.innerHTML = "";
+// RECETTES
+function renderRecipes() {
+    const grid = document.getElementById('recipe-grid');
+    grid.innerHTML = "";
     RECIPES.forEach(recipe => {
         const isUnlocked = gameData.unlockedRecipes.includes(recipe.id);
         const card = document.createElement('div');
-        card.className = `card ${isUnlocked ? '' : 'locked'}`;
-        
-        let actionBtn = '';
-        if (isUnlocked) {
-            actionBtn = `<button class="cook-btn" onclick="startCooking('${recipe.id}')">Cuisiner (Gain: ${recipe.reward}€)</button>`;
-        } else {
-            actionBtn = `<button class="buy-btn" onclick="buyRecipe('${recipe.id}', ${recipe.cost})" ${gameData.money < recipe.cost ? 'disabled' : ''}>Débloquer (${recipe.cost}€)</button>`;
-        }
-
+        card.className = "card";
         card.innerHTML = `
-            <div>
-                <h3>${recipe.country} - ${recipe.name}</h3>
-                <p><strong>Ingrédients :</strong> ${recipe.ingredients.join(', ')}</p>
-            </div>
-            ${actionBtn}
+            <h3>${recipe.country} - ${recipe.name}</h3>
+            <p><strong>Étapes :</strong> ${recipe.steps.length} actions en cuisine</p>
+            <p><strong>Gain au service :</strong> 💰 ${recipe.reward} €</p>
+            ${isUnlocked 
+                ? `<button onclick="window.location.href='cuisine.html?id=${recipe.id}'" style="background:var(--success); width:100%;">Cuisiner maintenant !</button>`
+                : `<button onclick="buyRecipe('${recipe.id}', ${recipe.cost})" ${gameData.money < recipe.cost ? 'disabled' : ''} style="background:var(--secondary); color:#333; width:100%;">Débloquer (${recipe.cost} €)</button>`
+            }
         `;
-        container.appendChild(card);
+        grid.appendChild(card);
     });
 }
 
 function buyRecipe(id, cost) {
-    if (gameData.money >= cost && !gameData.unlockedRecipes.includes(id)) {
+    if (gameData.money >= cost) {
         gameData.money -= cost;
         gameData.unlockedRecipes.push(id);
         saveGame();
-        renderRecipes(document.getElementById('recipe-grid'));
-        alert("Nouvelle recette débloquée !");
+        renderRecipes();
     }
 }
 
-function startCooking(id) {
-    window.location.href = `cuisine.html?id=${id}`;
-}
+// LOGIQUE INTERACTIVE EN CUISINE
+let currentRecipe = null;
+let currentStepIndex = 0;
+let equippedTool = null;
+let currentClicks = 0;
 
-// FONCTIONS PAGE CUISINE
-function loadKitchen() {
+function initKitchen() {
     const params = new URLSearchParams(window.location.search);
-    const recipeId = params.get('id');
-    const recipe = RECIPES.find(r => r.id === recipeId);
+    const id = params.get('id');
+    currentRecipe = RECIPES.find(r => r.id === id);
 
-    if (!recipe || !gameData.unlockedRecipes.includes(recipeId)) {
-        document.getElementById('kitchen-area').innerHTML = "<h2>Veuillez d'abord choisir une recette débloquée dans l'onglet Recettes !</h2>";
+    if (!currentRecipe || !gameData.unlockedRecipes.includes(id)) {
+        document.getElementById('kitchen-container').innerHTML = "<h2>Veuillez choisir une recette débloquée !</h2><a href='recettes.html'>Retour aux recettes</a>";
         return;
     }
 
-    document.getElementById('recipe-title').innerText = `${recipe.country} : ${recipe.name}`;
-    
-    const ingList = document.getElementById('ingredients-list');
-    recipe.ingredients.forEach(ing => {
-        ingList.innerHTML += `<li>${ing}</li>`;
-    });
-
-    const stepsContainer = document.getElementById('steps-container');
-    recipe.steps.forEach((step, index) => {
-        stepsContainer.innerHTML += `
-            <label class="step-item">
-                <input type="checkbox" class="step-check" onchange="checkCookingProgress(${recipe.steps.length})">
-                <span><strong>Étape ${index + 1} :</strong> ${step}</span>
-            </label>
-        `;
-    });
-
-    const finishBtn = document.getElementById('finish-cooking-btn');
-    finishBtn.onclick = () => {
-        gameData.money += recipe.reward;
-        gameData.cookedCount += 1;
-        saveGame();
-        alert(`Bravo Chef ! Votre plat est délicieux. Vous gagnez ${recipe.reward}€ !`);
-        window.location.href = "recettes.html";
-    };
+    document.getElementById('recipe-title').innerText = `${currentRecipe.country} : ${currentRecipe.name}`;
+    loadStep();
 }
 
-function checkCookingProgress(totalSteps) {
-    const checked = document.querySelectorAll('.step-check:checked').length;
-    const btn = document.getElementById('finish-cooking-btn');
-    if (checked === totalSteps) {
-        btn.disabled = false;
-        btn.innerText = "🍽️ Servir le plat et encaisser l'argent !";
+function selectTool(toolName) {
+    equippedTool = toolName;
+    document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    checkToolMatch();
+}
+
+function checkToolMatch() {
+    const step = currentRecipe.steps[currentStepIndex];
+    const warning = document.getElementById('tool-warning');
+    const interactive = document.getElementById('interactive-area');
+
+    if (equippedTool === step.tool) {
+        warning.style.display = "none";
+        interactive.style.display = "block";
+        document.getElementById('interactive-btn').innerText = step.actionName;
     } else {
-        btn.disabled = true;
-        btn.innerText = `Cochez toutes les étapes (${checked}/${totalSteps})`;
+        warning.style.display = "block";
+        interactive.style.display = "none";
     }
 }
 
-// FONCTIONS PAGE QUÊTES
-function renderQuests(container) {
-    container.innerHTML = "";
-    QUESTS.forEach(quest => {
-        const isCompleted = gameData.completedQuests.includes(quest.id);
-        let canClaim = false;
-        let progress = 0;
+function loadStep() {
+    const step = currentRecipe.steps[currentStepIndex];
+    currentClicks = 0;
+    document.getElementById('step-number').innerText = `Étape ${currentStepIndex + 1} / ${currentRecipe.steps.length}`;
+    document.getElementById('step-instruction').innerText = step.desc;
+    document.getElementById('action-progress').style.width = "0%";
+    checkToolMatch();
+}
 
-        if (quest.type === "cook_count") {
-            progress = gameData.cookedCount;
-            if (progress >= quest.target) canClaim = true;
-        } else if (quest.type === "unlock_count") {
-            progress = gameData.unlockedRecipes.length;
-            if (progress >= quest.target) canClaim = true;
+function performAction() {
+    const step = currentRecipe.steps[currentStepIndex];
+    currentClicks++;
+    
+    // Mise à jour de la barre
+    let pct = (currentClicks / step.clicksRequired) * 100;
+    document.getElementById('action-progress').style.width = `${Math.min(pct, 100)}%`;
+
+    if (currentClicks >= step.clicksRequired) {
+        currentStepIndex++;
+        if (currentStepIndex < currentRecipe.steps.length) {
+            alert("Étape terminée ! Passons à la suite.");
+            loadStep();
+        } else {
+            // Recette finie !
+            gameData.money += currentRecipe.reward;
+            gameData.cookedCount += 1;
+            saveGame();
+            alert(`🎉 Plat terminé avec succès ! Vous empochez ${currentRecipe.reward} €.`);
+            window.location.href = "recettes.html";
         }
+    }
+}
+
+// GESTION DES QUÊTES
+function renderQuests() {
+    const grid = document.getElementById('quest-grid');
+    grid.innerHTML = "";
+    QUESTS.forEach(q => {
+        const done = gameData.completedQuests.includes(q.id);
+        let progress = q.type === "cook_count" ? gameData.cookedCount : gameData.unlockedRecipes.length;
+        let canClaim = progress >= q.target && !done;
 
         const card = document.createElement('div');
-        card.className = `card ${isCompleted ? 'locked' : ''}`;
-        
-        let btnHtml = '';
-        if (isCompleted) {
-            btnHtml = `<button disabled>Terminée ✅</button>`;
-        } else if (canClaim) {
-            btnHtml = `<button class="buy-btn" onclick="claimQuest('${quest.id}', ${quest.reward})">Réclamer ${quest.reward}€</button>`;
-        } else {
-            btnHtml = `<button disabled>En cours (${progress}/${quest.target})</button>`;
-        }
-
+        card.className = "card";
         card.innerHTML = `
-            <div>
-                <h3>🏆 ${quest.title}</h3>
-                <p>${quest.desc}</p>
-            </div>
-            ${btnHtml}
+            <h3>${q.title}</h3>
+            <p>${q.desc}</p>
+            <p>Avancement : ${progress}/${q.target}</p>
+            <button ${!canClaim || done ? 'disabled' : ''} onclick="claimReward('${q.id}', ${q.reward})">
+                ${done ? 'Terminée ✅' : `Réclamer ${q.reward} €`}
+            </button>
         `;
-        container.appendChild(card);
+        grid.appendChild(card);
     });
 }
 
-function claimQuest(id, reward) {
-    gameData.money += reward;
+function claimReward(id, amount) {
+    gameData.money += amount;
     gameData.completedQuests.push(id);
     saveGame();
-    renderQuests(document.getElementById('quest-grid'));
-    alert(`Quête accomplie ! Vous recevez ${reward}€.`);
-}
-
-// Pour réinitialiser le jeu (Debug)
-function resetGame() {
-    if(confirm("Voulez-vous vraiment recommencer à zéro ?")) {
-        localStorage.removeItem('worldChefSave');
-        window.location.reload();
-    }
+    renderQuests();
 }
