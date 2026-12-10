@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil du Chef | Georgius Kitchen</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* STYLES SPÉCIFIQUES À LA PAGE PROFIL */
+    .profile-banner-container {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 20px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--border-glow, rgba(255, 255, 255, 0.15));
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      margin-bottom: 70px;
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(11, 15, 25, 0.2) 0%, rgba(11, 15, 25, 0.85) 100%);
+    }
+
+    .btn-edit-banner {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      z-index: 5;
+    }
+
+    .btn-edit-banner:hover {
+      background: rgba(255, 42, 85, 0.8);
+      border-color: #ff2a55;
+    }
+
+    /* AVATAR FLOTTANT ET HEADER PROFIL */
+    .profile-header-card {
+      position: absolute;
+      bottom: -50px;
+      left: 30px;
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+      z-index: 10;
+    }
+
+    .profile-avatar-wrapper {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 4px solid #0b0f19;
+      background: #1e293b;
+      box-shadow: 0 0 25px rgba(255, 42, 85, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .profile-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-avatar-emoji {
+      font-size: 3.8rem;
+      line-height: 1;
+    }
+
+    .avatar-edit-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .profile-avatar-wrapper:hover .avatar-edit-overlay {
+      opacity: 1;
+    }
+
+    .profile-title-block {
+      margin-bottom: 8px;
+    }
+
+    .profile-username-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile-role-tag {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid #f59e0b;
+      color: #f59e0b;
+      font-weight: 800;
+    }
+
+    .profile-bio-text {
+      color: #94a3b8;
+      font-size: 0.88rem;
+      margin-top: 4px;
+      max-width: 500px;
+    }
+
+    /* STATS SUMMARY BAR */
+    .profile-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 30px;
+    }
+
+    .profile-stat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .profile-stat-box .lbl {
+      font-size: 0.72rem;
+      color: #64748b;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .profile-stat-box .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* SECTION TOP 5 CLASSEMENT (STYLE WIKIMASTER) */
+    .section-podium-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-podium-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top5-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .top-slot-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .top-slot-card:hover {
+      border-color: #f59e0b;
+      background: rgba(30, 41, 59, 0.9);
+      transform: translateY(-4px);
+    }
+
+    .top-slot-card.filled {
+      border-style: solid;
+      justify-content: flex-start;
+    }
+
+    .top-slot-rank-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      z-index: 5;
+    }
+
+    .rank-1 { color: #f59e0b; border-color: #f59e0b; box-shadow: 0 0 10px rgba(245, 158, 11, 0.5); }
+    .rank-2 { color: #cbd5e1; border-color: #cbd5e1; }
+    .rank-3 { color: #b45309; border-color: #b45309; }
+
+    .top-slot-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .top-slot-info {
+      padding: 10px;
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .top-slot-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .top-slot-sub {
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+
+    .btn-remove-slot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.8);
+      border: none;
+      color: #fff;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+    }
+
+    .btn-remove-slot:hover {
+      background: #ef4444;
+      transform: scale(1.15);
+    }
+
+    .slot-empty-prompt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: #64748b;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .slot-empty-prompt span {
+      font-size: 2rem;
+    }
+
+    /* CATÉGORIES DE CLASSEMENT PERSONNALISÉES */
+    .custom-rankings-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .custom-ranking-category {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .category-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-delete-cat {
+      background: transparent;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #ef4444;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-delete-cat:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    .btn-create-category {
+      background: linear-gradient(135deg, rgba(255, 42, 85, 0.2), rgba(245, 158, 11, 0.2));
+      border: 1px dashed rgba(245, 158, 11, 0.4);
+      color: #f59e0b;
+      padding: 16px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-create-category:hover {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* MODAL DE SÉLECTION DE CARTE / D'IMAGE */
+    .profile-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .profile-modal-box {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+
+    .profile-modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .profile-modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .btn-close-modal {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .profile-modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cards-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .card-picker-item {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-picker-item:hover {
+      border-color: #ff2a55;
+      transform: scale(1.04);
+    }
+
+    .card-picker-item img {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+    }
+
+    .card-picker-item span {
+      padding: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .top5-grid { grid-template-columns: repeat(3, 1fr); }
+      .profile-summary-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .top5-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRE LATÉRALE PERMANENTE -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">👨‍🍳</span>
+      <div class="logo-text">
+        <h2>GEORGIUS</h2>
+        <span class="sub">KITCHEN</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🎴</span>
+        <span>Tirages</span>
+      </a>
+      <a href="recettes.html" class="nav-item">
+        <span class="nav-icon">📖</span>
+        <span>Livre de Recettes</span>
+      </a>
+      <a href="cuisine.html" class="nav-item">
+        <span class="nav-icon">🍳</span>
+        <span>La Cuisine</span>
+      </a>
+      <a href="quetes.html" class="nav-item">
+        <span class="nav-icon">📜</span>
+        <span>Quêtes du Chef</span>
+      </a>
+      <a href="profil.html" class="nav-item active">
+        <span class="nav-icon">👤</span>
+        <span>Profil</span>
+      </a>
+      <a href="parametres.html" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span>Paramètres</span>
+      </a>
+    </nav>
+
+    <!-- PROFIL UTILISATEUR EN BAS -->
+    <div class="sidebar-user-card">
+      <div class="user-avatar-badge" id="sidebarUserAvatar">👨‍🍳</div>
+      <div class="user-info-text">
+        <div class="user-pseudo" id="sidebarUserName">Chef</div>
+        <div class="user-status"><span class="status-dot"></span> Connecté</div>
+      </div>
+      <button class="btn-logout" title="Se déconnecter" onclick="GK_AUTH.logout()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="main-content">
+    
+    <!-- BANNIÈRE DE PROFIL PERSONNALISABLE -->
+    <div class="profile-banner-container" id="profileBannerEl" style="background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80');">
+      <div class="banner-overlay"></div>
+      <button class="btn-edit-banner" onclick="openBannerPickerModal()">
+        <span>🖼️ Modifier la Bannière</span>
+      </button>
+
+      <!-- AVATAR & INFOS SUR LA BANNIÈRE -->
+      <div class="profile-header-card">
+        <div class="profile-avatar-wrapper" onclick="openAvatarPickerModal()">
+          <div id="profileAvatarContent">
+            <span class="profile-avatar-emoji">👨‍🍳</span>
+          </div>
+          <div class="avatar-edit-overlay">Modifier</div>
+        </div>
+
+        <div class="profile-title-block">
+          <h1 class="profile-username-heading">
+            <span id="profileUsernameVal">Chef Gordon</span>
+            <span class="profile-role-tag" id="profileTitleVal">Chef Étoilé</span>
+          </h1>
+          <p class="profile-bio-text" id="profileBioVal">
+            « La gastronomie est l'art d'utiliser la nourriture pour créer le bonheur. »
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRE RÉCAPITULATIF STATS -->
+    <div class="profile-summary-bar">
+      <div class="profile-stat-box">
+        <span class="lbl">Toques d'Or</span>
+        <span class="val" id="profileToquesVal">0 👨‍🍳</span>
+      </div>
+      <div class="profile-stat-box">
+        <span class="lbl">Collection Complétée</span>
+        <span class="val" id="profileCollectionVal">0 / 15</span>
+      </div>
+      <div class="profile-stat-box">
+        <span class="lbl">Plats Cuisinés</span>
+        <span class="val" id="profileCookedVal">0</span>
+      </div>
+      <div class="profile-stat-box">
+        <span class="lbl">Recettes Favorites</span>
+        <span class="val" id="profileFavsVal">0 ⭐</span>
+      </div>
+    </div>
+
+    <!-- 🏆 TOP 5 CLASSEMENT DU JOUEUR (STYLE WIKIMASTER) -->
+    <div class="section-podium-header">
+      <h2>🏆 Top 5 de mes Meilleures Recettes</h2>
+      <span style="font-size:0.8rem; color:#94a3b8;">Cliquez sur un emplacement pour assigner une carte</span>
+    </div>
+
+    <div class="top5-grid" id="top5Grid">
+      <!-- Les 5 slots seront générés par JavaScript -->
+    </div>
+
+    <!-- 📂 CATÉGORIES DE CLASSEMENT PERSONNALISÉES DU JOUEUR -->
+    <div class="section-podium-header">
+      <h2>📑 Mes Catégories de Classement</h2>
+    </div>
+
+    <div class="custom-rankings-wrapper" id="customRankingsContainer">
+      <!-- Généré par JS -->
+    </div>
+
+    <button class="btn-create-category" style="margin-top: 20px; width: 100%;" onclick="promptCreateRankingCategory()">
+      <span>➕ Créer un Nouveau Classement sur mon Profil</span>
+    </button>
+
+  </main>
+
+  <!-- ==========================================
+       MODAL 1 : SÉLECTION DE CARTE POUR UN SLOT
+       ========================================== -->
+  <div class="profile-modal-backdrop" id="cardPickerModal">
+    <div class="profile-modal-box">
+      <div class="profile-modal-header">
+        <h3 id="cardPickerModalTitle">Choisir une Recette</h3>
+        <button class="btn-close-modal" onclick="closeCardPickerModal()">×</button>
+      </div>
+      <div class="profile-modal-body">
+        <p style="font-size:0.82rem; color:#94a3b8; margin:0;">Sélectionnez parmi vos recettes débloquées :</p>
+        <div class="cards-picker-grid" id="unlockedCardsPickerGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 2 : MODIFIER L'AVATAR
+       ========================================== -->
+  <div class="profile-modal-backdrop" id="avatarPickerModal">
+    <div class="profile-modal-box">
+      <div class="profile-modal-header">
+        <h3>Changer mon Avatar</h3>
+        <button class="btn-close-modal" onclick="closeAvatarPickerModal()">×</button>
+      </div>
+      <div class="profile-modal-body">
+        <h4 style="font-size:0.88rem; color:#fff; margin:0;">1. Choisir un Emoji de Chef</h4>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:1.8rem; cursor:pointer;" id="emojiPickerList">
+          <span onclick="setAvatarEmoji('👨‍🍳')">👨‍🍳</span>
+          <span onclick="setAvatarEmoji('🍣')">🍣</span>
+          <span onclick="setAvatarEmoji('🍕')">🍕</span>
+          <span onclick="setAvatarEmoji('🌮')">🌮</span>
+          <span onclick="setAvatarEmoji('🍜')">🍜</span>
+          <span onclick="setAvatarEmoji('🥩')">🥩</span>
+          <span onclick="setAvatarEmoji('🍷')">🍷</span>
+          <span onclick="setAvatarEmoji('🧁')">🧁</span>
+          <span onclick="setAvatarEmoji('🥐')">🥐</span>
+          <span onclick="setAvatarEmoji('🌶️')">🌶️</span>
+        </div>
+
+        <h4 style="font-size:0.88rem; color:#fff; margin:10px 0 0 0;">2. Importer une Image Personnelle depuis votre appareil</h4>
+        <input type="file" accept="image/*" id="avatarFileInput" onchange="handleCustomAvatarUpload(event)" style="font-size:0.85rem; color:#94a3b8;">
+
+        <h4 style="font-size:0.88rem; color:#fff; margin:10px 0 0 0;">3. Utiliser l'illustration d'une de vos cartes débloquées</h4>
+        <div class="cards-picker-grid" id="avatarCardPickerGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 3 : MODIFIER LA BANNIÈRE
+       ========================================== -->
+  <div class="profile-modal-backdrop" id="bannerPickerModal">
+    <div class="profile-modal-box">
+      <div class="profile-modal-header">
+        <h3>Changer l'Arrière-Plan du Profil</h3>
+        <button class="btn-close-modal" onclick="closeBannerPickerModal()">×</button>
+      </div>
+      <div class="profile-modal-body">
+        <h4 style="font-size:0.88rem; color:#fff; margin:0;">1. Importer votre Propre Arrière-Plan</h4>
+        <input type="file" accept="image/*" id="bannerFileInput" onchange="handleCustomBannerUpload(event)" style="font-size:0.85rem; color:#94a3b8;">
+
+        <h4 style="font-size:0.88rem; color:#fff; margin:10px 0 0 0;">2. Arrière-Plans Prédéfinis Haute Définition</h4>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px;">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" style="width:100%; height:80px; object-fit:cover; border-radius:8px; cursor:pointer;" onclick="setBannerPreset(this.src)">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" style="width:100%; height:80px; object-fit:cover; border-radius:8px; cursor:pointer;" onclick="setBannerPreset(this.src)">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" style="width:100%; height:80px; object-fit:cover; border-radius:8px; cursor:pointer;" onclick="setBannerPreset(this.src)">
+        </div>
+
+        <h4 style="font-size:0.88rem; color:#fff; margin:10px 0 0 0;">3. Utiliser une Recette Débloquée en Plein Écran</h4>
+        <div class="cards-picker-grid" id="bannerCardPickerGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Variables d'état pour les modals
+    let targetSlotType = null; // 'top5' ou 'category'
+    let targetSlotIndex = null;
+    let targetCategoryId = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProfileView();
+    });
+
+    function renderProfileView() {
+      const acc = GK_AUTH.getActiveUser();
+      if (!acc) return;
+
+      // Infos textuelles
+      document.getElementById('profileUsernameVal').textContent = acc.username || 'Chef';
+      document.getElementById('profileTitleVal').textContent = gkState.profileTitle || 'Chef Étoilé';
+      document.getElementById('profileBioVal').textContent = gkState.profileBio || "« La gastronomie est l'art d'utiliser la nourriture pour créer le bonheur. »";
+
+      // Bannière
+      const bannerEl = document.getElementById('profileBannerEl');
+      if (gkState.profileBanner) {
+        bannerEl.style.backgroundImage = `url('${gkState.profileBanner}')`;
+      }
+
+      // Avatar
+      const avatarBox = document.getElementById('profileAvatarContent');
+      if (gkState.profileAvatar && (gkState.profileAvatar.startsWith('data:') || gkState.profileAvatar.startsWith('http'))) {
+        avatarBox.innerHTML = `<img src="${gkState.profileAvatar}" class="profile-avatar-img">`;
+      } else {
+        avatarBox.innerHTML = `<span class="profile-avatar-emoji">${acc.avatar || '👨‍🍳'}</span>`;
+      }
+
+      // Stats
+      document.getElementById('profileToquesVal').textContent = `${gkState.toques || 0} 👨‍🍳`;
+      document.getElementById('profileCollectionVal').textContent = `${(gkState.unlockedCards || []).length} / ${RECIPES_DB.length}`;
+      document.getElementById('profileCookedVal').textContent = `${gkState.cookedCount || 0}`;
+      document.getElementById('profileFavsVal').textContent = `${(gkState.favorites || []).length} ⭐`;
+
+      // Top 5 & Catégories
+      renderTop5Slots();
+      renderCustomCategories();
+    }
+
+    // TOP 5 RENDER
+    function renderTop5Slots() {
+      const container = document.getElementById('top5Grid');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (!gkState.top5Cards) gkState.top5Cards = [null, null, null, null, null];
+
+      for (let i = 0; i < 5; i++) {
+        const cardId = gkState.top5Cards[i];
+        const card = cardId ? RECIPES_DB.find(r => r.id === cardId) : null;
+
+        const slot = document.createElement('div');
+        slot.className = `top-slot-card ${card ? 'filled' : ''}`;
+
+        const rankClass = i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' : ''));
+        const medalEmoji = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `${i + 1}`));
+
+        if (card) {
+          slot.innerHTML = `
+            <div class="top-slot-rank-badge ${rankClass}">${medalEmoji}</div>
+            <button class="btn-remove-slot" title="Retirer" onclick="removeTop5Card(${i}, event)">✕</button>
+            <img src="${card.image}" class="top-slot-img">
+            <div class="top-slot-info">
+              <div class="top-slot-title">${card.flag} ${card.name}</div>
+              <div class="top-slot-sub">${card.rarity} • ${card.country}</div>
+            </div>
+          `;
+          slot.onclick = () => openCardPickerForTop5(i);
+        } else {
+          slot.innerHTML = `
+            <div class="top-slot-rank-badge ${rankClass}">${medalEmoji}</div>
+            <div class="slot-empty-prompt">
+              <span>➕</span>
+              <div>Slot #${i + 1}</div>
+            </div>
+          `;
+          slot.onclick = () => openCardPickerForTop5(i);
+        }
+
+        container.appendChild(slot);
+      }
+    }
+
+    function openCardPickerForTop5(index) {
+      targetSlotType = 'top5';
+      targetSlotIndex = index;
+      document.getElementById('cardPickerModalTitle').textContent = `Choisir la Recette #${index + 1}`;
+      populateUnlockedCardsPicker();
+      document.getElementById('cardPickerModal').style.display = 'flex';
+    }
+
+    function removeTop5Card(index, e) {
+      e.stopPropagation();
+      gkState.top5Cards[index] = null;
+      saveActiveUserState();
+      renderTop5Slots();
+    }
+
+    // CATÉGORIES DE CLASSEMENT PERSONNALISÉES
+    function renderCustomCategories() {
+      const container = document.getElementById('customRankingsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (!gkState.customRankings) gkState.customRankings = [];
+
+      gkState.customRankings.forEach(cat => {
+        const catBox = document.createElement('div');
+        catBox.className = 'custom-ranking-category';
+
+        let cardsHtml = '';
+        const slotsCount = 5;
+        for (let i = 0; i < slotsCount; i++) {
+          const cardId = cat.cards[i];
+          const card = cardId ? RECIPES_DB.find(r => r.id === cardId) : null;
+
+          if (card) {
+            cardsHtml += `
+              <div class="top-slot-card filled" style="height:250px;" onclick="openCardPickerForCategory('${cat.id}', ${i})">
+                <div class="top-slot-rank-badge">${i + 1}</div>
+                <button class="btn-remove-slot" onclick="removeCategoryCard('${cat.id}', ${i}, event)">✕</button>
+                <img src="${card.image}" class="top-slot-img" style="height:130px;">
+                <div class="top-slot-info">
+                  <div class="top-slot-title">${card.name}</div>
+                  <div class="top-slot-sub">${card.rarity}</div>
+                </div>
+              </div>
+            `;
+          } else {
+            cardsHtml += `
+              <div class="top-slot-card" style="height:250px;" onclick="openCardPickerForCategory('${cat.id}', ${i})">
+                <div class="top-slot-rank-badge">${i + 1}</div>
+                <div class="slot-empty-prompt"><span>➕</span><div>Slot</div></div>
+              </div>
+            `;
+          }
+        }
+
+        catBox.innerHTML = `
+          <div class="category-header">
+            <h3>📑 ${cat.title}</h3>
+            <button class="btn-delete-cat" onclick="deleteRankingCategory('${cat.id}')">Supprimer ce classement</button>
+          </div>
+          <div class="top5-grid" style="margin-bottom:0;">
+            ${cardsHtml}
+          </div>
+        `;
+        container.appendChild(catBox);
+      });
+    }
+
+    function promptCreateRankingCategory() {
+      const name = prompt("Nom de votre nouveau classement de profil (ex: Mes Plats Épicés Préférés) :");
+      if (!name || !name.trim()) return;
+
+      if (!gkState.customRankings) gkState.customRankings = [];
+      gkState.customRankings.push({
+        id: 'cat_' + Date.now(),
+        title: name.trim(),
+        cards: [null, null, null, null, null]
+      });
+
+      saveActiveUserState();
+      renderCustomCategories();
+    }
+
+    function deleteRankingCategory(id) {
+      if (!confirm("Supprimer ce classement ?")) return;
+      gkState.customRankings = gkState.customRankings.filter(c => c.id !== id);
+      saveActiveUserState();
+      renderCustomCategories();
+    }
+
+    function openCardPickerForCategory(catId, index) {
+      targetSlotType = 'category';
+      targetCategoryId = catId;
+      targetSlotIndex = index;
+      document.getElementById('cardPickerModalTitle').textContent = `Assigner la recette au slot #${index + 1}`;
+      populateUnlockedCardsPicker();
+      document.getElementById('cardPickerModal').style.display = 'flex';
+    }
+
+    function removeCategoryCard(catId, index, e) {
+      e.stopPropagation();
+      const cat = gkState.customRankings.find(c => c.id === catId);
+      if (cat) {
+        cat.cards[index] = null;
+        saveActiveUserState();
+        renderCustomCategories();
+      }
+    }
+
+    // MODAL DE SÉLECTION DE CARTES
+    function populateUnlockedCardsPicker() {
+      const grid = document.getElementById('unlockedCardsPickerGrid');
+      grid.innerHTML = '';
+
+      const unlocked = RECIPES_DB.filter(r => (gkState.unlockedCards || []).includes(r.id));
+      if (unlocked.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; color:#64748b; text-align:center;">Vous n'avez pas encore débloqué de recettes.</p>`;
+        return;
+      }
+
+      unlocked.forEach(card => {
+        const item = document.createElement('div');
+        item.className = 'card-picker-item';
+        item.innerHTML = `
+          <img src="${card.image}">
+          <span>${card.flag} ${card.name}</span>
+        `;
+        item.onclick = () => selectCardForTargetSlot(card.id);
+        grid.appendChild(item);
+      });
+    }
+
+    function selectCardForTargetSlot(cardId) {
+      if (targetSlotType === 'top5') {
+        gkState.top5Cards[targetSlotIndex] = cardId;
+        renderTop5Slots();
+      } else if (targetSlotType === 'category') {
+        const cat = gkState.customRankings.find(c => c.id === targetCategoryId);
+        if (cat) cat.cards[targetSlotIndex] = cardId;
+        renderCustomCategories();
+      }
+
+      saveActiveUserState();
+      closeCardPickerModal();
+    }
+
+    function closeCardPickerModal() {
+      document.getElementById('cardPickerModal').style.display = 'none';
+    }
+
+    // MODAL AVATAR & BANNIÈRE
+    function openAvatarPickerModal() {
+      populateCardPickerForImages('avatarCardPickerGrid', (cardImg) => {
+        gkState.profileAvatar = cardImg;
+        saveActiveUserState();
+        renderProfileView();
+        closeAvatarPickerModal();
+      });
+      document.getElementById('avatarPickerModal').style.display = 'flex';
+    }
+
+    function closeAvatarPickerModal() {
+      document.getElementById('avatarPickerModal').style.display = 'none';
+    }
+
+    function setAvatarEmoji(emoji) {
+      gkState.profileAvatar = emoji;
+      const acc = GK_AUTH.getActiveUser();
+      if (acc) {
+        acc.avatar = emoji;
+        const db = GK_AUTH.getUsersDB();
+        db[acc.username.toLowerCase()] = acc;
+        GK_AUTH.saveUsersDB(db);
+      }
+      saveActiveUserState();
+      renderProfileView();
+      updateTopbarsAndSidebars();
+      closeAvatarPickerModal();
+    }
+
+    function handleCustomAvatarUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        gkState.profileAvatar = event.target.result;
+        saveActiveUserState();
+        renderProfileView();
+        closeAvatarPickerModal();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openBannerPickerModal() {
+      populateCardPickerForImages('bannerCardPickerGrid', (cardImg) => {
+        gkState.profileBanner = cardImg;
+        saveActiveUserState();
+        renderProfileView();
+        closeBannerPickerModal();
+      });
+      document.getElementById('bannerPickerModal').style.display = 'flex';
+    }
+
+    function closeBannerPickerModal() {
+      document.getElementById('bannerPickerModal').style.display = 'none';
+    }
+
+    function setBannerPreset(url) {
+      gkState.profileBanner = url;
+      saveActiveUserState();
+      renderProfileView();
+      closeBannerPickerModal();
+    }
+
+    function handleCustomBannerUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        gkState.profileBanner = event.target.result;
+        saveActiveUserState();
+        renderProfileView();
+        closeBannerPickerModal();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function populateCardPickerForImages(containerId, onSelect) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
+      const unlocked = RECIPES_DB.filter(r => (gkState.unlockedCards || []).includes(r.id));
+      unlocked.forEach(card => {
+        const item = document.createElement('div');
+        item.className = 'card-picker-item';
+        item.innerHTML = `<img src="${card.image}"><span>${card.name}</span>`;
+        item.onclick = () => onSelect(card.image);
+        container.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>
