@@ -2,11 +2,11 @@
 // 1. BASE DE DONNÉES COMPLÈTE DU MONDE
 // ==========================================
 const RECIPES_DB = [
-    // MYTHIQUE (2 Recettes disponibles pour rotation)
+    // MYTHIQUE (Obj: ~1 par mois)
     { id: "m1", name: "Wagyu A5 & Truffes Blanches", country: "Japon 🇯🇵", rarity: "MYTHIC", icon: "👑", reward: 1500 },
     { id: "m2", name: "Caviar Beluga Royal Impérial", country: "Monde 🌍", rarity: "MYTHIC", icon: "💎", reward: 1600 },
 
-    // LÉGENDAIRE (5 Recettes pour rotation de 3)
+    // LÉGENDAIRE (Obj: ~3 par mois)
     { id: "l1", name: "Canard Laqué de Pékin", country: "Chine 🇨🇳", rarity: "LEGENDARY", icon: "🦆", reward: 600 },
     { id: "l2", name: "Pâté en Croûte Richelieu", country: "France 🇫🇷", rarity: "LEGENDARY", icon: "🥧", reward: 650 },
     { id: "l3", name: "Fugu Sashimi d'Exception", country: "Japon 🇯🇵", rarity: "LEGENDARY", icon: "🐡", reward: 620 },
@@ -33,15 +33,18 @@ const RECIPES_DB = [
 ];
 
 // ==========================================
-// 2. ÉCONOMIE DU JOUEUR & QUOTA / PITY
+// 2. ÉCONOMIE & QUOTAS MENSUELS RÉALISTES
 // ==========================================
+const PITY_LEGENDARY_MAX = 40;  // 40 packs = ~3 par mois
+const PITY_MYTHIC_MAX = 120;    // 120 packs = ~1 par mois
+
 let player = JSON.parse(localStorage.getItem('gk_chef_v6')) || {
     toques: 0,
     unlockedCards: ["c1"],
-    cardsAvailable: 10, // Démarre au MAX direct (10 cartes)
+    cardsAvailable: 10,
     lastRefillTime: Date.now(),
-    legendaryPity: 0, // Garanti tous les 5 packs (25 cartes)
-    mythicPity: 0,    // Garanti tous les 20 packs (100 cartes)
+    legendaryPity: 0,
+    mythicPity: 0,
     cookedCount: 0
 };
 
@@ -70,19 +73,19 @@ function updatePityUI() {
     const legFill = document.getElementById('pity-leg-fill');
     const legTxt = document.getElementById('pity-leg-text');
     if (legFill && legTxt) {
-        legFill.style.width = `${(player.legendaryPity / 5) * 100}%`;
-        legTxt.innerText = `${player.legendaryPity} / 5 Packs`;
+        legFill.style.width = `${Math.min((player.legendaryPity / PITY_LEGENDARY_MAX) * 100, 100)}%`;
+        legTxt.innerText = `${player.legendaryPity} / ${PITY_LEGENDARY_MAX} Packs`;
     }
 
     const mytFill = document.getElementById('pity-myt-fill');
     const mytTxt = document.getElementById('pity-myt-text');
     if (mytFill && mytTxt) {
-        mytFill.style.width = `${(player.mythicPity / 20) * 100}%`;
-        mytTxt.innerText = `${player.mythicPity} / 20 Packs`;
+        mytFill.style.width = `${Math.min((player.mythicPity / PITY_MYTHIC_MAX) * 100, 100)}%`;
+        mytTxt.innerText = `${player.mythicPity} / ${PITY_MYTHIC_MAX} Packs`;
     }
 }
 
-// RECHARGE DES CARTES (10 MAX / HEURE)
+// RECHARGE DES CARTES (1 carte toutes les 6 minutes = 10 max / heure)
 function tickRechargeTimer() {
     const REFILL_COOLDOWN = 6 * 60 * 1000;
     const now = Date.now();
@@ -111,8 +114,7 @@ function tickRechargeTimer() {
 setInterval(tickRechargeTimer, 1000);
 
 // ==========================================
-// 3. SYSTÈME DE TAUX DU JOUR (ROTATION QUOTIDIENNE)
-// 1 MYTHIQUE + 3 LÉGENDAIRES MAX
+// 3. TAUX DU JOUR (ROTATION JOURNALIÈRE)
 // ==========================================
 let dailyBoosted = { mythic: null, legendaries: [] };
 
@@ -127,14 +129,14 @@ function calculateDailyBoosts() {
     // 1 MYTHIQUE DU JOUR (Boost entre +0.1% et +1.0%)
     const mythics = RECIPES_DB.filter(r => r.rarity === "MYTHIC");
     const pickedMythic = mythics[seed % mythics.length];
-    const mythicBoost = ((seed % 10) / 10 + 0.1).toFixed(1); // entre 0.1% et 1.0%
+    const mythicBoost = ((seed % 10) / 10 + 0.1).toFixed(1);
 
     // 3 LÉGENDAIRES DU JOUR (Boost entre +1.0% et +10.0%)
     const legendaries = RECIPES_DB.filter(r => r.rarity === "LEGENDARY");
     const pickedLegendaries = [];
     for (let i = 0; i < 3; i++) {
         const item = legendaries[(seed + i * 2) % legendaries.length];
-        const boostVal = (((seed * (i + 1)) % 91) / 10 + 1.0).toFixed(1); // entre 1.0% et 10.0%
+        const boostVal = (((seed * (i + 1)) % 91) / 10 + 1.0).toFixed(1);
         pickedLegendaries.push({ ...item, boost: boostVal });
     }
 
@@ -149,7 +151,6 @@ function renderDailyRateUpUI() {
     if (!container) return;
     container.innerHTML = "";
 
-    // Afficher la Mythique
     const m = dailyBoosted.mythic;
     container.innerHTML += `
         <div class="rateup-item MYTHIC">
@@ -162,7 +163,6 @@ function renderDailyRateUpUI() {
         </div>
     `;
 
-    // Afficher les 3 Légendaires
     dailyBoosted.legendaries.forEach(l => {
         container.innerHTML += `
             <div class="rateup-item LEGENDARY">
@@ -177,7 +177,6 @@ function renderDailyRateUpUI() {
     });
 }
 
-// Compte à rebours avant minuit
 function tickDailyReset() {
     const now = new Date();
     const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
@@ -193,13 +192,13 @@ function tickDailyReset() {
 setInterval(tickDailyReset, 1000);
 
 // ==========================================
-// 4. TIRAGE RÉEL AVEC QUOTA GARANTI (100% ÉPIQUE)
+// 4. TIRAGES AVEC QUOTAS RÉALISTES
 // ==========================================
 let currentDrawnCards = [];
 
 function triggerPull5() {
     if (player.cardsAvailable < 5) {
-        alert("Pas assez de cartes !");
+        alert("Pas assez de cartes disponibles !");
         return;
     }
 
@@ -211,35 +210,34 @@ function triggerPull5() {
     currentDrawnCards = [];
     let hasEpicOrBetter = false;
 
-    // Tirage des 5 cartes
     for (let i = 0; i < 5; i++) {
         let forcedRarity = null;
 
-        // PITY MYTHIQUE (tous les 20 paquets)
-        if (player.mythicPity >= 20) {
+        // PITY MYTHIQUE (Garanti à 120 Packs = ~1 par mois)
+        if (player.mythicPity >= PITY_MYTHIC_MAX) {
             forcedRarity = "MYTHIC";
             player.mythicPity = 0;
         }
-        // PITY LÉGENDAIRE (tous les 5 paquets)
-        else if (player.legendaryPity >= 5 && i === 4) {
+        // PITY LÉGENDAIRE (Garanti à 40 Packs = ~3 par mois)
+        else if (player.legendaryPity >= PITY_LEGENDARY_MAX && i === 4) {
             forcedRarity = "LEGENDARY";
             player.legendaryPity = 0;
         }
-        // QUOTA ÉPIQUE OBLIGATOIRE (Si au 5ème slot on a eu que Commun/Rare)
+        // QUOTA ÉPIQUE OBLIGATOIRE (100% garanti par paquet)
         else if (i === 4 && !hasEpicOrBetter) {
-            forcedRarity = "EPIC"; // 100% GARANTI !
+            forcedRarity = "EPIC";
         }
 
         let rarity = forcedRarity;
         if (!rarity) {
             const roll = Math.random() * 100;
-            const mythicProb = 1.0 + parseFloat(dailyBoosted.mythic.boost);
-            const legProb = 4.0 + 3.0; // Taux boosté
+            const mythicProb = 0.15 + (parseFloat(dailyBoosted.mythic.boost) * 0.1); // ~0.25%
+            const legProb = 1.8; // ~1.8%
 
             if (roll < mythicProb) rarity = "MYTHIC";
             else if (roll < mythicProb + legProb) rarity = "LEGENDARY";
-            else if (roll < mythicProb + legProb + 15.0) rarity = "EPIC";
-            else if (roll < 55.0) rarity = "RARE";
+            else if (roll < mythicProb + legProb + 12.0) rarity = "EPIC";
+            else if (roll < 50.0) rarity = "RARE";
             else rarity = "COMMON";
         }
 
@@ -247,18 +245,17 @@ function triggerPull5() {
             hasEpicOrBetter = true;
         }
 
-        // Choix de la carte dans la catégorie (favorise les cartes du jour !)
         let pickedCard = null;
         if (rarity === "MYTHIC") {
-            pickedCard = (Math.random() < 0.7) 
+            pickedCard = (Math.random() < 0.75) 
                 ? dailyBoosted.mythic 
                 : RECIPES_DB.filter(r => r.rarity === "MYTHIC")[0];
-            player.mythicPity = 0; // Reset pity si obtenu
+            player.mythicPity = 0; // Réinitialise la pity si tombé avant
         } else if (rarity === "LEGENDARY") {
             pickedCard = (Math.random() < 0.75) 
                 ? dailyBoosted.legendaries[Math.floor(Math.random() * dailyBoosted.legendaries.length)]
                 : RECIPES_DB.filter(r => r.rarity === "LEGENDARY")[0];
-            player.legendaryPity = 0; // Reset pity si obtenu
+            player.legendaryPity = 0; // Réinitialise la pity si tombé avant
         } else {
             const pool = RECIPES_DB.filter(r => r.rarity === rarity);
             pickedCard = pool[Math.floor(Math.random() * pool.length)];
@@ -334,7 +331,6 @@ function getRarityColor(rarity) {
     }
 }
 
-// Initialisation globale
 document.addEventListener("DOMContentLoaded", () => {
     calculateDailyBoosts();
     updateSidebarHUD();
