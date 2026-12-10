@@ -1,250 +1,245 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Rajdhani:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Rajdhani:wght@600;700;800&display=swap');
 
 :root {
-    --bg-main: #0d1117;
-    --bg-card: #161b22;
-    --bg-card-hover: #1c2128;
-    --border: #30363d;
-    --text: #f0f6fc;
-    --text-muted: #8b949e;
+    --bg-body: #090d12;
+    --bg-sidebar: #11161d;
+    --bg-card: #161c24;
+    --border: #262f3d;
     --accent: #f59e0b;
+    --accent-glow: rgba(245, 158, 11, 0.4);
     
-    /* Couleurs de Rareté WikiMaster */
-    --common: #8b949e;
-    --rare: #3b82f6;
-    --epic: #a855f7;
-    --legendary: #eab308;
-    --mythic: #ef4444;
+    --common: #718093;
+    --rare: #0984e3;
+    --epic: #a55eea;
+    --legendary: #f1c40f;
+    --mythic: #eb2f06;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
 
 body {
-    background-color: var(--bg-main);
-    color: var(--text);
-    min-height: 100vh;
+    background-color: var(--bg-body);
+    color: #f1f2f6;
     display: flex;
-    flex-direction: column;
+    min-height: 100vh;
 }
 
-/* NAVBAR WIKIMASTER */
-header {
-    background: #161b22;
+/* 1. BARRE LATÉRALE À GAUCHE (SIDEBAR WIKIMASTER) */
+aside.sidebar {
+    width: 270px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.brand-box {
+    padding: 1.8rem 1.4rem;
     border-bottom: 1px solid var(--border);
-    padding: 0.8rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 10px var(--accent-glow));
+}
+
+.brand-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-links a {
+    color: #8b9bb0;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #ffffff;
+    background: #1c2430;
+    border-left: 4px solid var(--accent);
+}
+
+/* HUD DU JOUEUR (EN BAS DE LA SIDEBAR) */
+.user-hud {
+    padding: 1.4rem;
+    border-top: 1px solid var(--border);
+    background: #0d1217;
+}
+
+.hud-stat-pill {
+    background: #161c24;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.brand {
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 1.6rem;
     font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 1px;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 10px;
 }
 
-nav { display: flex; gap: 8px; }
-
-nav a {
-    color: var(--text-muted);
-    text-decoration: none;
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    transition: all 0.2s;
+/* 2. CONTENU PRINCIPAL À DROITE */
+main.main-content {
+    margin-left: 270px;
+    flex: 1;
+    padding: 2.5rem 3rem;
+    max-width: 1200px;
 }
 
-nav a:hover, nav a.active {
-    color: var(--text);
-    background: #21262d;
-}
-
-nav a.active { border-bottom: 2px solid var(--accent); }
-
-.hud {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.hud-item {
-    background: #21262d;
+/* BANNIÈRE DE TIRAGE STYLE WIKIMASTER */
+.pull-banner {
+    background: linear-gradient(180deg, #161c24 0%, #10141a 100%);
     border: 1px solid var(--border);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #e6edf3;
-}
-
-.container {
-    max-width: 1100px;
-    margin: 2rem auto;
-    padding: 0 1.5rem;
-    width: 100%;
-}
-
-/* BANNIÈRE DE GACHA / PULLS */
-.banner-box {
-    background: linear-gradient(180deg, #1f242c 0%, #161b22 100%);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 2.5rem;
     text-align: center;
     position: relative;
-    overflow: hidden;
-    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 2.5rem;
 }
 
 .banner-title {
     font-family: 'Rajdhani', sans-serif;
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 6px;
     color: #fff;
 }
 
-.rates-tag {
+.rarity-tags {
     display: flex;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
     margin: 1rem 0 2rem 0;
     flex-wrap: wrap;
 }
 
-.rate-badge {
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    font-weight: 700;
+.rarity-badge {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 800;
     text-transform: uppercase;
 }
 
-/* BOUTONS STYLE JEU */
-.btn {
+/* VRAIE CARTE HOLOGRAPHIQUE 3D DANS LA BANNIÈRE */
+.showcase-card-container {
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+    margin: 1.8rem 0;
+}
+
+.showcase-card {
+    width: 220px;
+    height: 310px;
+    background: linear-gradient(135deg, #1f2733 0%, #0f141a 100%);
+    border: 3px solid var(--legendary);
+    border-radius: 14px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 35px var(--accent-glow), inset 0 0 15px rgba(241, 196, 15, 0.3);
+    animation: floatCard 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatCard {
+    0% { transform: translateY(0) rotateY(-8deg); }
+    100% { transform: translateY(-12px) rotateY(8deg); }
+}
+
+.showcase-art {
+    font-size: 4.8rem;
+    margin: 10px 0;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.6));
+}
+
+/* BOUTONS D'ACTION */
+.btn-pull {
     background: var(--accent);
     color: #000;
     border: none;
-    padding: 12px 28px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 1rem;
+    font-weight: 800;
+    font-size: 1.15rem;
+    padding: 15px 40px;
+    border-radius: 10px;
     cursor: pointer;
+    box-shadow: 0 4px 20px var(--accent-glow);
     transition: transform 0.1s, filter 0.2s;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
 }
-.btn:hover { filter: brightness(1.15); }
-.btn:active { transform: scale(0.97); }
-.btn:disabled { background: #30363d; color: #8b949e; cursor: not-allowed; filter: none; }
 
-.btn-secondary { background: #21262d; color: var(--text); border: 1px solid var(--border); }
-.btn-secondary:hover { background: #30363d; }
-.btn-danger { background: #dc2626; color: #fff; }
+.btn-pull:hover { filter: brightness(1.15); transform: translateY(-2px); }
+.btn-pull:active { transform: scale(0.97); }
+.btn-pull:disabled { background: #344050; color: #718093; cursor: not-allowed; box-shadow: none; }
 
-/* GRILLE DU RÉSULTAT DU PULL (5 CARTES) */
-.pull-results-grid {
+/* GRILLE DU RÉSULTAT DU PULL */
+.pull-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
+    gap: 18px;
     margin: 2rem 0;
 }
 
-/* CARTE RECETTE */
-.recipe-card {
+.card-item {
     background: var(--bg-card);
     border: 2px solid var(--border);
-    border-radius: 10px;
-    padding: 1rem;
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    position: relative;
+    justify-content: space-between;
+    min-height: 270px;
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
-    min-height: 260px;
-    justify-content: space-between;
 }
 
-.recipe-card:hover { transform: translateY(-4px); }
+.card-item:hover { transform: translateY(-5px); }
 
-/* BORDURES LUMINEUSES RARETÉS */
-.recipe-card.COMMON { border-color: var(--common); }
-.recipe-card.RARE { border-color: var(--rare); box-shadow: 0 0 15px rgba(59, 130, 246, 0.3); }
-.recipe-card.EPIC { border-color: var(--epic); box-shadow: 0 0 18px rgba(168, 85, 247, 0.35); }
-.recipe-card.LEGENDARY { border-color: var(--legendary); box-shadow: 0 0 25px rgba(234, 179, 8, 0.5); }
-.recipe-card.MYTHIC { border-color: var(--mythic); box-shadow: 0 0 30px rgba(239, 68, 68, 0.6); animation: mythicGlow 1.5s infinite alternate; }
+/* Raretés Bordures Lumineuses */
+.card-item.COMMON { border-color: var(--common); }
+.card-item.RARE { border-color: var(--rare); box-shadow: 0 0 18px rgba(9, 132, 227, 0.4); }
+.card-item.EPIC { border-color: var(--epic); box-shadow: 0 0 20px rgba(165, 94, 234, 0.45); }
+.card-item.LEGENDARY { border-color: var(--legendary); box-shadow: 0 0 25px rgba(241, 196, 15, 0.5); }
+.card-item.MYTHIC { border-color: var(--mythic); box-shadow: 0 0 35px rgba(235, 47, 6, 0.7); animation: mythicPulse 1.5s infinite alternate; }
 
-@keyframes mythicGlow {
-    from { box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
-    to { box-shadow: 0 0 35px rgba(239, 68, 68, 0.9); }
+@keyframes mythicPulse {
+    from { box-shadow: 0 0 20px rgba(235, 47, 6, 0.4); }
+    to { box-shadow: 0 0 40px rgba(235, 47, 6, 0.9); }
 }
 
-.card-hidden {
-    background: repeating-linear-gradient(45deg, #161b22, #161b22 10px, #1f242c 10px, #1f242c 20px);
-    border-color: #30363d !important;
-    box-shadow: none !important;
-}
-
-.card-icon { font-size: 3.8rem; margin: 0.8rem 0; }
-.card-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
-.card-country { font-size: 0.85rem; color: var(--text-muted); }
-
-/* FILTRES COLLECTION */
-.filters {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
-}
-
-.filter-btn {
-    background: #161b22;
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    padding: 6px 14px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-.filter-btn.active, .filter-btn:hover { background: #21262d; color: var(--text); border-color: var(--text-muted); }
-
-/* CUISINE PLAN DE TRAVAIL */
-.kitchen-workstation {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 2.5rem;
-    text-align: center;
-}
-
-.meter {
-    width: 100%;
-    max-width: 450px;
-    height: 24px;
-    background: #21262d;
-    border-radius: 12px;
-    margin: 1.5rem auto;
-    overflow: hidden;
-    border: 1px solid var(--border);
-}
-
-.meter-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--accent);
-    transition: width 0.15s ease;
+.card-item.hidden-face {
+    background: repeating-linear-gradient(45deg, #131820, #131820 10px, #1a222c 10px, #1a222c 20px);
+    border-color: #344050;
+    box-shadow: none;
 }
