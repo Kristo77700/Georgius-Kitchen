@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Georgius Kitchen - Paramètres</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="brand">🍳 GEORGIUS KITCHEN</a>
+        <nav>
+            <a href="index.html">🎁 Tirages (Pulls)</a>
+            <a href="recettes.html">📖 Collection</a>
+            <a href="quetes.html">🏆 Quêtes</a>
+            <a href="parametres.html" class="active">⚙️ Paramètres</a>
+        </nav>
+        <div class="hud">
+            <div class="hud-item" id="hud-toques">0 👨‍🍳</div>
+        </div>
+    </header>
+
+    <div class="container" style="max-width: 600px;">
+        <h2 style="margin-bottom: 1.5rem;">⚙️ Paramètres & Sauvegarde</h2>
+
+        <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:25px;">
+            <div style="margin-bottom: 25px;">
+                <h3 style="margin-bottom: 8px;">Gestion des Données</h3>
+                <p style="color:#8b949e; font-size:0.9rem; margin-bottom:15px;">
+                    Vous pouvez réinitialiser l'ensemble de vos cartes, boosters et toques pour repartir de zéro.
+                </p>
+                <button class="btn btn-danger" onclick="hardReset()">
+                    ⚠️ Effacer la sauvegarde et recommencer
+                </button>
+            </div>
+
+            <hr style="border:0; border-top:1px solid #30363d; margin: 25px 0;">
+
+            <div>
+                <h3 style="margin-bottom: 8px;">À Propos du Jeu</h3>
+                <p style="color:#8b949e; font-size:0.9rem;">
+                    Georgius Kitchen est un jeu de cuisine et de collection de recettes inspiré du système de tirage WikiMaster.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function hardReset() {
+            if (confirm("Êtes-vous sûr de vouloir tout réinitialiser ? Toutes vos cartes seront perdues !")) {
+                localStorage.removeItem('gk_game_save');
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+</html>
