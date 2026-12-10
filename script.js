@@ -1,352 +1,279 @@
 /**
- * GEORGIUS KITCHEN - SCRIPT PRINCIPAL
- * Version: 7.1.0
- * Système de Gacha Réaliste + Cuisine Interactive + Quotas + 10 Paquets Max
+ * GEORGIUS KITCHEN - MOTEUR DU JEU
+ * Recettes réelles du monde entier + Photographies Gastronomiques HD
+ * 10 Paquets Max (Recharge 1 paquet / 10 min) + Quotas & Pity
  */
 
 // ==========================================
-// 1. BASE DE DONNÉES DES RECETTES
+// 1. BASE DE DONNÉES DES VRAIES RECETTES DU MONDE
 // ==========================================
 const RECIPES_DB = [
-    // --- MYTHIC (Rouge / Feu divin) ---
+    // --- MYTHIC (Prestige Mondial) ---
     {
         id: "m1",
         title: "Bœuf Wellington Royal & Jus Truffé",
+        origin: "Royaume-Uni / France",
         rarity: "MYTHIC",
         toques: 1500,
         prepTime: "2h 30m",
-        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
-        quote: "L'art ultime de la pâte feuilletée dorée et du filet pur.",
-        ingredients: ["Filet de Bœuf Black Angus", "Pâte Feuilletée Pure Beurre", "Duxelles de Cèpes & Truffe Noire", "Jambon de Parme AOP", "Dorure à l'œuf bio"],
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80",
+        quote: "Filet pur de bœuf enrobé de duxelles de cèpes et pâte feuilletée dorée.",
+        ingredients: ["Cœur de filet de bœuf Black Angus", "Pâte feuilletée pure beurre", "Duxelles de truffe noire & cèpes", "Jambon de Parme AOP", "Dorure jaune d'œuf bio"],
         steps: [
-            { desc: "Saisir le filet à feu vif sur chaque face pendant 2 min pour emprisonner les sucs.", actionType: "sear" },
-            { desc: "Hacher finement les cèpes et la truffe pour préparer une duxelles bien sèche.", actionType: "cut" },
-            { desc: "Enrouler le filet refroidi dans le jambon de Parme et la duxelles serrée.", actionType: "roll" },
-            { desc: "Badigeonner au jaune d'œuf et tracer des croisillons réguliers.", actionType: "paint" },
-            { desc: "Enfourner à 200°C jusqu'à atteindre précisément 52°C à cœur (cuisson rosée).", actionType: "bake" }
+            { desc: "Saisir le filet de bœuf 2 min par face à la poêle très chaude pour emprisonner les sucs.", actionType: "sear" },
+            { desc: "Préparer une duxelles fine de champignons et truffe noire bien asséchée.", actionType: "cut" },
+            { desc: "Rouler le filet fermement dans le jambon de Parme et la pâte feuilletée.", actionType: "roll" },
+            { desc: "Cuire à 200°C jusqu'à atteindre précisément 52°C à cœur pour une chair rosée.", actionType: "bake" }
         ]
     },
     {
         id: "m2",
-        title: "Soufflé Flambé Grand Marnier & Or",
+        title: "Canard Laqué Impérial de Pékin",
+        origin: "Chine (Pékin)",
         rarity: "MYTHIC",
-        toques: 1350,
-        prepTime: "1h 15m",
-        image: "https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=600&q=80",
-        quote: "Une colonne aérienne dressée vers le ciel, flambée minute.",
-        ingredients: ["Liqueur Grand Marnier Centenaire", "Blancs d'œufs fermiers montés", "Feuilles d'Or 24 carats", "Crème Pâtissière Vanille Bourbon", "Zestes d'oranges amères"],
+        toques: 1450,
+        prepTime: "3h 00m",
+        image: "https://images.unsplash.com/photo-1518492104633-130d0cc84637?auto=format&fit=crop&w=700&q=80",
+        quote: "Peau soufflée croustillante laquée au maltose et galettes de blé fines.",
+        ingredients: ["Canard entier de Barbarie", "Sirop de maltose et vinaigre de riz", "Épice cinq-parfums", "Galettes fines de blé maison", "Concombre et ciboule en julienne"],
         steps: [
-            { desc: "Chemiser les ramequins de beurre pommade avec des mouvements verticaux stricts.", actionType: "butter" },
-            { desc: "Monter les blancs en neige ferme avec une pincée de sucre pour serrer.", actionType: "whisk" },
-            { desc: "Incorporer délicatement les blancs à la crème parfumée sans casser les bulles d'air.", actionType: "fold" },
-            { desc: "Cuire 14 min à 190°C sans jamais ouvrir la porte du four.", actionType: "bake" },
-            { desc: "Flamber au Grand Marnier fumant dès la sortie et poser la feuille d'or.", actionType: "flame" }
+            { desc: "Échauder la peau du canard à l'eau bouillante puis badigeonner au maltose.", actionType: "baste" },
+            { desc: "Suspendre le canard 24h dans un courant d'air frais pour sécher la peau.", actionType: "dry" },
+            { desc: "Rôtir au four suspendu à bois d'arbre fruitier jusqu'à laquage acajou.", actionType: "roast" },
+            { desc: "Découper 108 fines lamelles de peau croustillante et chair fondante.", actionType: "carve" }
+        ]
+    },
+    {
+        id: "m3",
+        title: "Bœuf Wagyu A5 de Kobe & Ail Croustillant",
+        origin: "Japon (Kobe)",
+        rarity: "MYTHIC",
+        toques: 1400,
+        prepTime: "40m",
+        image: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=700&q=80",
+        quote: "Persillage de grade A5 fondant à la température du palais sur teppanyaki.",
+        ingredients: ["Faux-filet de bœuf Wagyu de Kobe A5", "Sel marin d'Okinawa", "Chips d'ail frites", "Wasabi frais râpé à la peau de requin", "Sauce ponzu artisanale"],
+        steps: [
+            { desc: "Tailler la pièce de Kobe en cubes réguliers de 2 cm.", actionType: "cut" },
+            { desc: "Saisir sur la plaque teppanyaki 30 secondes par face sans matière grasse.", actionType: "sear" },
+            { desc: "Dresser avec les éclats d'ail doré et une pointe de wasabi frais.", actionType: "plate" }
         ]
     },
 
-    // --- LEGENDAIRE (Or) ---
+    // --- LEGENDAIRE (Grands Classiques Mondiaux) ---
     {
         id: "l1",
-        title: "Homard Bleu Rôti au Beurre Blanc Corallien",
+        title: "Tacos de Birria de Res & Consomé Épicé",
+        origin: "Mexique (Jalisco)",
         rarity: "LEGENDAIRE",
         toques: 850,
-        prepTime: "50m",
-        image: "https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&w=600&q=80",
-        quote: "La noblesse de la côte bretonne dans une émulsion nacrée.",
-        ingredients: ["Homard Bleu Breton vivant", "Échalotes de Roscoff", "Vin Blanc Muscadet Sèvre & Maine", "Beurre doux de baratte", "Corail de homard"],
+        prepTime: "2h",
+        image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=700&q=80",
+        quote: "Tortillas dorées dans la graisse de bœuf, garnies de viande effilochée et fromage fondant.",
+        ingredients: ["Paleron de bœuf mijoté", "Piments Guajillo & Ancho", "Fromage Oaxaca fondant", "Tortillas de maïs nixtamalisé", "Consomé mijoté aux herbes"],
         steps: [
-            { desc: "Fendre le homard en deux dans la longueur d'un geste net et précis.", actionType: "cut" },
-            { desc: "Réduire les échalotes ciselées avec le vin blanc jusqu'à quasi-évaporation.", actionType: "simmer" },
-            { desc: "Monter au beurre bien froid par parcelles au fouet à feu très doux.", actionType: "whisk" },
-            { desc: "Rôtir les demi-homards sous le grill avec une noisette de beurre d'estragon.", actionType: "bake" }
+            { desc: "Mijoter la viande avec la pâte de piments et les épices pendant 3 heures.", actionType: "simmer" },
+            { desc: "Tremper les tortillas dans le bouillon gras et les dorer à la plancha.", actionType: "sear" },
+            { desc: "Garnir de bœuf effiloché et fromage, plier et servir avec le consomé chaud.", actionType: "fold" }
         ]
     },
     {
         id: "l2",
-        title: "Risotto Acquerello à la Truffe d'Alba",
+        title: "Biryani Impérial d'Hyderabad au Safran",
+        origin: "Inde (Hyderabad)",
         rarity: "LEGENDAIRE",
-        toques: 780,
-        prepTime: "45m",
-        image: "https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?auto=format&fit=crop&w=600&q=80",
-        quote: "Une onde crémeuse 'all'onda' aux éclats de diamant blanc.",
-        ingredients: ["Riz Acquerello vieilli 1 an", "Truffe Blanche d'Alba", "Bouillon de Chapon clarifié", "Parmigiano Reggiano 36 mois", "Beurre d'Isigny AOP"],
+        toques: 820,
+        prepTime: "1h 45m",
+        image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80",
+        quote: "Riz basmati étuvé en couches scellées à la pâte (cuisson Dum) avec agneau mariné.",
+        ingredients: ["Riz Basmati extra-long", "Gigot d'agneau mariné au yaourt", "Pistils de safran du Cachemire", "Oignons frits croustillants (Birista)", "Garam Masala maison"],
         steps: [
-            { desc: "Nacrer le riz dans un filet d'huile d'olive jusqu'à translucidité des grains.", actionType: "sear" },
-            { desc: "Mouiller louche par louche avec le bouillon bouillant tout en remuant régulièrement.", actionType: "stir" },
-            { desc: "Mantecatura vigoureuse hors du feu avec le beurre glacé et le parmesan fraîchement râpé.", actionType: "whisk" },
-            { desc: "Râper la truffe blanche en lamelles translucides à la mandoline à table.", actionType: "cut" }
+            { desc: "Mariner la viande d'agneau dans les épices et le yaourt toute une nuit.", actionType: "marinate" },
+            { desc: "Monter en couches alternées riz mi-cuit, viande et infusion de safran.", actionType: "layer" },
+            { desc: "Sceller la cocotte avec un cordon de pâte et cuire à l'étouffée (Dum).", actionType: "bake" }
         ]
     },
     {
         id: "l3",
-        title: "Magret de Canard Laqué au Miel de Châtaignier",
+        title: "Tajine d'Agneau aux Pruneaux & Amandes",
+        origin: "Maroc",
         rarity: "LEGENDAIRE",
-        toques: 720,
-        prepTime: "40m",
-        image: "https://images.unsplash.com/photo-1514944298352-f6745143a571?auto=format&fit=crop&w=600&q=80",
-        quote: "Peau caramélisée croustillante et chair fondante et épicée.",
-        ingredients: ["Magret de Canard du Sud-Ouest", "Miel de châtaignier artisanal", "Étoile de badiane & Poivre de Sichuan", "Sauce Soja foncée", "Vinaigre de cidre fermier"],
+        toques: 790,
+        prepTime: "1h 30m",
+        image: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=700&q=80",
+        quote: "Alliance sucrée-salée raffinée de viande fondante, cannelle et graines de sésame.",
+        ingredients: ["Épaule d'agneau fermier", "Pruneaux confits au miel et cannelle", "Amandes émondées dorées", "Gingembre, curcuma et safran", "Graines de sésame torréfiées"],
         steps: [
-            { desc: "Quadriller la graisse du magret sans entamer la chair.", actionType: "cut" },
-            { desc: "Démarrer la cuisson côté peau à poêle froide pour faire fondre le gras.", actionType: "sear" },
-            { desc: "Badigeonner de la laque miel-épices et caraméliser sous le grill.", actionType: "paint" },
-            { desc: "Laisser reposer 7 minutes sous feuille d'aluminium avant de découper.", actionType: "rest" }
+            { desc: "Faire revenir la viande avec les oignons et les épices dans le plat en terre cuite.", actionType: "sear" },
+            { desc: "Cuire à feu doux avec un fond d'eau jusqu'à ce que la viande soit confite.", actionType: "simmer" },
+            { desc: "Caraméliser les pruneaux au miel et dresser avec les amandes croquantes.", actionType: "glaze" }
         ]
     },
     {
         id: "l4",
-        title: "Pavé de Saumon Sauvage en Croûte d'Herbes",
+        title: "Ceviche Classique de Bar au Lait de Tigre",
+        origin: "Pérou (Lima)",
         rarity: "LEGENDAIRE",
-        toques: 700,
-        prepTime: "35m",
-        image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80",
-        quote: "Une robe émeraude croustillante sur une chair moelleuse.",
-        ingredients: ["Pavé de Saumon d'Alaska", "Chapelure Panko", "Aneth, Cerfeuil & Persil plat", "Moutarde à l'ancienne", "Zeste de citron bio"],
+        toques: 750,
+        prepTime: "30m",
+        image: "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?auto=format&fit=crop&w=700&q=80",
+        quote: "Poisson cru ultra-frais mariné minute dans le jus de lime, piment Rocoto et coriandre.",
+        ingredients: ["Filet de bar sauvage ultra-frais", "Jus de lime fraîchement pressé (Leche de Tigre)", "Piment Ají Limo", "Oignon rouge émincé très fin", "Maïs Choclo & Patate douce"],
         steps: [
-            { desc: "Mixer les herbes fraîches avec le panko et une goutte d'huile pour obtenir un vert intense.", actionType: "blend" },
-            { desc: "Badigeonner le dessus du pavé d'une fine couche de moutarde.", actionType: "paint" },
-            { desc: "Presser fermement la panure d'herbes sur le poisson.", actionType: "press" },
-            { desc: "Cuire au four à 180°C pendant 12 minutes pour un cœur nacré.", actionType: "bake" }
-        ]
-    },
-    {
-        id: "l5",
-        title: "Tarte Tatin Caramélisée aux Pommes Confites",
-        rarity: "LEGENDAIRE",
-        toques: 680,
-        prepTime: "1h 10m",
-        image: "https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?auto=format&fit=crop&w=600&q=80",
-        quote: "Le caramel ambré qui enrobe des pommes fondantes à cœur.",
-        ingredients: ["Pommes Reinettes", "Beurre demi-sel", "Sucre blond de canne", "Pâte Brisée pur beurre", "Gousse de vanille"],
-        steps: [
-            { desc: "Réaliser un caramel ambré directement dans le moule en cuivre.", actionType: "caramel" },
-            { desc: "Dresser les quartiers de pommes bien serrés verticalement.", actionType: "arrange" },
-            { desc: "Recouvrir avec le disque de pâte et border les bords à l'intérieur.", actionType: "tuck" },
-            { desc: "Cuire 40 min à 180°C puis démouler encore chaud avec assurance.", actionType: "flip" }
+            { desc: "Tailler le bar en dés réguliers de 1.5 cm d'un geste net de couteau.", actionType: "cut" },
+            { desc: "Assaisonner de sel, d'ají limo et arroser du jus de lime 1 minute avant de servir.", actionType: "toss" },
+            { desc: "Dresser immédiatement avec la patate douce vapeur et le maïs choclo.", actionType: "plate" }
         ]
     },
 
-    // --- EPIC (Violet) ---
+    // --- EPIC (Spécialités Emblématiques) ---
     {
         id: "e1",
-        title: "Burger Gourmand Brioché au Morbier Fondu",
+        title: "Ramen Tonkotsu au Bouillon Velouté 18h",
+        origin: "Japon (Fukuoka)",
         rarity: "EPIC",
         toques: 450,
-        prepTime: "25m",
-        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
-        quote: "Pain brioché maison toasté, steak croustillant et coulée de morbier au lait cru.",
-        ingredients: ["Buns briochés artisanaux", "Steak haché de bœuf maturé 150g", "Morbier AOP affiné", "Oignons confits au cidre", "Sauce mayonnaise fumée"],
+        prepTime: "1h 30m",
+        image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80",
+        quote: "Bouillon d'os de porc émulsionné, nouilles alcalines fermes et œuf ajitsuke.",
+        ingredients: ["Nouilles ramen fraîches", "Bouillon riche d'os de porc", "Roulé de porc Chashu braisé", "Œuf mollet mariné au soja", "Huile d'ail noir Mayu"],
         steps: [
-            { desc: "Toaster les faces intérieures des buns au beurre clarifié.", actionType: "toast" },
-            { desc: "Saisir le steak sur plancha brûlante (1 min 30 par face).", actionType: "sear" },
-            { desc: "Déposer l'épaisse tranche de morbier sous une cloche pour le faire fondre.", actionType: "melt" },
-            { desc: "Monter le burger avec compotée d'oignons et sauce fumée.", actionType: "stack" }
+            { desc: "Pocher les nouilles fraîches dans l'eau bouillante pendant 70 secondes.", actionType: "boil" },
+            { desc: "Verser la sauce tare et le bouillon fumant émulsionné au fouet.", actionType: "pour" },
+            { desc: "Dresser les tranches de chashu, l'œuf mariné coupé et l'huile d'ail noir.", actionType: "plate" }
         ]
     },
     {
         id: "e2",
-        title: "Ramen Tonkotsu au Bouillon Velouté 12h",
+        title: "Pad Thaï aux Crevettes Tigrées & Tamarin",
+        origin: "Thaïlande (Bangkok)",
         rarity: "EPIC",
-        toques: 430,
-        prepTime: "1h 45m",
-        image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80",
-        quote: "Un bouillon riche et soyeux, œuf ajitsuke et chashu fondant.",
-        ingredients: ["Nouilles de blé alcalines", "Bouillon d'os de porc mijoté", "Porc Chashu braisé", "Œuf mollet mariné (Ajitsuke)", "Feuille de Nori & Huile d'ail noir"],
+        toques: 420,
+        prepTime: "30m",
+        image: "https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=700&q=80",
+        quote: "Nouilles de riz sautées au wok au goût fumé, pâte de tamarin et cacahuètes pilées.",
+        ingredients: ["Nouilles plates de riz", "Crevettes tigrées sauvages", "Pâte de tamarin pure", "Tofu ferme frit", "Cacahuètes torréfiées et germes de soja"],
         steps: [
-            { desc: "Chauffer les bols en grès avec de l'eau chaude.", actionType: "prep" },
-            { desc: "Cuire les nouilles fermes (katame) pendant précisément 75 secondes.", actionType: "boil" },
-            { desc: "Verser la tare shoyu puis fouetter le bouillon brûlant.", actionType: "pour" },
-            { desc: "Dresser les nouilles pliées, poser l'œuf coupé en deux et le porc torché.", actionType: "arrange" }
+            { desc: "Saisir les crevettes et le tofu au wok à très haute température.", actionType: "sear" },
+            { desc: "Ajouter les nouilles et la sauce tamarin-sucre de palme pour enrober.", actionType: "toss" },
+            { desc: "Pousser sur le côté, casser un œuf et mélanger vigoureusement.", actionType: "stir" }
         ]
     },
     {
         id: "e3",
-        title: "Carbonara Authentique au Guanciale Poivré",
+        title: "Bœuf Bourguignon à l'Ancienne & Pinot Noir",
+        origin: "France (Bourgogne)",
         rarity: "EPIC",
-        toques: 400,
-        prepTime: "20m",
-        image: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=600&q=80",
-        quote: "Aucune crème ! Juste jaunes d'œufs fermiers, pecorino et guanciale croustillant.",
-        ingredients: ["Spaghetti di Gragnano IGP", "Guanciale affiné", "Jaunes d'œufs frais de plein air", "Pecorino Romano râpé", "Poivre noir en grains torréfié"],
+        toques: 410,
+        prepTime: "2h 15m",
+        image: "https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=700&q=80",
+        quote: "Morceaux de bœuf fondants mijotés lentement au vin rouge avec lardons et champignons.",
+        ingredients: ["Gîte et paleron de bœuf charolais", "Vin rouge Pinot Noir de Bourgogne", "Lardons fumés au bois de hêtre", "Champignons de Paris dorés", "Petits oignons grelots glacés"],
         steps: [
-            { desc: "Dorer les lardons de guanciale à feu doux pour rendre tout le gras.", actionType: "crisp" },
-            { desc: "Battre les jaunes avec le pecorino et beaucoup de poivre pour créer la 'carbocreme'.", actionType: "whisk" },
-            { desc: "Égoutter les pâtes al dente et les enrober dans la graisse de guanciale.", actionType: "toss" },
-            { desc: "Hors du feu, verser la crème d'œufs avec un filet d'eau de cuisson pour créer une émulsion parfaite.", actionType: "emulsify" }
+            { desc: "Dorer les morceaux de viande de chaque côté puis singer avec la farine.", actionType: "sear" },
+            { desc: "Mouiller au vin rouge et mijoter 3 heures à très petits frémissements.", actionType: "simmer" },
+            { desc: "Ajouter la garniture de champignons et petits oignons au moment d'envoyer.", actionType: "finish" }
         ]
     },
     {
         id: "e4",
-        title: "Fondant Coulant au Chocolat Noir 70%",
+        title: "Baklava Croustillant aux Pistaches d'Antioche",
+        origin: "Turquie (Gaziantep)",
         rarity: "EPIC",
-        toques: 380,
-        prepTime: "25m",
-        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80",
-        quote: "Une croûte craquelée retenant un cœur de ganache liquide.",
-        ingredients: ["Chocolat noir Guanaja 70%", "Beurre doux", "Œufs entiers", "Sucre en poudre", "Farine fluide T45"],
+        toques: 390,
+        prepTime: "1h 10m",
+        image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=700&q=80",
+        quote: "40 couches de pâte filo translucide imbibées de sirop et pistaches émeraude.",
+        ingredients: ["Feuilles de pâte filo artisanale", "Pistaches vertes de Gaziantep", "Beurre clarifié (Sade Yağ)", "Sirop au sucre et eau de fleur d'oranger", "Pincée de cardamome"],
         steps: [
-            { desc: "Fondre le chocolat avec le beurre au bain-marie sans dépasser 45°C.", actionType: "melt" },
-            { desc: "Fouetter les œufs entiers avec le sucre jusqu'au ruban.", actionType: "whisk" },
-            { desc: "Incorporer le mélange chocolaté puis la farine tamisée à la spatule.", actionType: "fold" },
-            { desc: "Cuire exactement 8 minutes et 30 secondes à 200°C.", actionType: "bake" }
+            { desc: "Superposer les feuilles de filo beurrées au pinceau une à une.", actionType: "layer" },
+            { desc: "Déposer une épaisse couche de pistaches finement concassées.", actionType: "spread" },
+            { desc: "Cuire au four jusqu'à dorure ambrée et verser le sirop froid sur le plat chaud.", actionType: "bake" }
         ]
     },
 
-    // --- RARE (Bleu) ---
+    // --- RARE (Plats Traditionnels) ---
     {
         id: "r1",
-        title: "Poulet Rôti au Thym Frais & Ail en Chemise",
+        title: "Shakshuka aux Poivrons Rôtis & Œufs Coulants",
+        origin: "Moyen-Orient / Maghreb",
         rarity: "RARE",
         toques: 220,
-        prepTime: "1h",
-        image: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=600&q=80",
-        quote: "Peau dorée et croustillante, jus infusé aux herbes du jardin.",
-        ingredients: ["Poulet fermier Label Rouge", "Gousses d'ail rose", "Thym & Romarin frais", "Beurre pommade", "Gros sel gris"],
+        prepTime: "30m",
+        image: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=80",
+        quote: "Sauce tomate réduite aux poivrons, cumin torréfié et jaunes d'œufs coulants.",
+        ingredients: ["Tomates mûres concassées", "Poivrons rouges grillés", "Œufs fermiers plein air", "Cumin et paprika fumé", "Feuilles de coriandre fraîche"],
         steps: [
-            { desc: "Glisser du beurre aromatisé sous la peau des suprêmes.", actionType: "stuff" },
-            { desc: "Farcir le coffre de branches de thym et de gousses d'ail.", actionType: "stuff" },
-            { desc: "Arroser du jus toutes les 15 minutes au cours de la cuisson.", actionType: "baste" }
+            { desc: "Faire compoter les poivrons et tomates avec les épices dans la poêle.", actionType: "simmer" },
+            { desc: "Créer des puits dans la sauce et y casser délicatement les œufs.", actionType: "crack" },
+            { desc: "Couvrir 4 minutes pour cuire le blanc tout en gardant le jaune liquide.", actionType: "cover" }
         ]
     },
     {
         id: "r2",
-        title: "Velouté de Potimarron & Graines Torréfiées",
-        rarity: "RARE",
-        toques: 190,
-        prepTime: "30m",
-        image: "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=600&q=80",
-        quote: "Douceur de noisette automnale réchauffée d'un trait de crème.",
-        ingredients: ["Potimarron bio", "Bouillon de légumes", "Crème fraîche épaisse", "Graines de courge torréfiées", "Noix de muscade"],
-        steps: [
-            { desc: "Couper le potimarron en gros dés sans ôter la peau comestible.", actionType: "cut" },
-            { desc: "Cuire dans le bouillon à frémissement pendant 20 minutes.", actionType: "boil" },
-            { desc: "Mixer à pleine puissance avec la crème et râper la muscade.", actionType: "blend" }
-        ]
-    },
-    {
-        id: "r3",
-        title: "Quiche Lorraine Traditionnelle aux Lardons Fumés",
+        title: "Poulet Tikka Masala au Four Tandoori",
+        origin: "Inde / Royaume-Uni",
         rarity: "RARE",
         toques: 210,
         prepTime: "45m",
-        image: "https://images.unsplash.com/photo-1554998171-89445e31c52b?auto=format&fit=crop&w=600&q=80",
-        quote: "Appareil crémeux et lardons fumés au bois de hêtre.",
-        ingredients: ["Pâte brisée pur beurre", "Lardons fumés épais", "Crème fraîche épaisse", "Œufs entiers", "Poivre du moulin"],
+        image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80",
+        quote: "Morceaux de poulet grillés marinés aux épices dans une sauce tomate crémeuse.",
+        ingredients: ["Blancs de poulet fermier", "Yaourt grec et jus de citron", "Sauce tomate et crème fraîche", "Garam Masala et fenugrec", "Coriandre fraîche"],
         steps: [
-            { desc: "Faire suer les lardons à la poêle pour enlever l'excès de gras.", actionType: "crisp" },
-            { desc: "Fouetter les œufs avec la crème sans incorporer trop d'air.", actionType: "whisk" },
-            { desc: "Garnir le fond de tarte et cuire 35 min à 180°C.", actionType: "bake" }
-        ]
-    },
-    {
-        id: "r4",
-        title: "Tiramisu Vénitien au Mascarpone & Café Serré",
-        rarity: "RARE",
-        toques: 200,
-        prepTime: "30m",
-        image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80",
-        quote: "Biscuits savoiardi imbibés d'un expresso ristretto.",
-        ingredients: ["Biscuits à la cuillère", "Mascarpone", "Café expresso serré", "Cacao amer pur", "Jaunes d'œufs & Sucre"],
-        steps: [
-            { desc: "Imbiber rapidement les biscuits dans le café froid.", actionType: "dip" },
-            { desc: "Alterner couches de biscuits et crème onctueuse au mascarpone.", actionType: "layer" },
-            { desc: "Saupoudrer généreusement de cacao amer avant dégustation.", actionType: "dust" }
+            { desc: "Griller le poulet mariné sous une chaleur vive pour obtenir des bords noircis.", actionType: "grill" },
+            { desc: "Réduire la sauce tomate épicée avec la crème et les feuilles de fenugrec.", actionType: "simmer" },
+            { desc: "Plonger le poulet dans la sauce et servir avec des naans chauds.", actionType: "finish" }
         ]
     },
 
-    // --- COMMUN (Gris) ---
+    // --- COMMUN (Classiques du Quotidien) ---
     {
         id: "c1",
-        title: "Omelette Baveuse aux Fines Herbes",
+        title: "Guacamole Artisanal au Molcajete",
+        origin: "Mexique",
         rarity: "COMMUN",
         toques: 100,
-        prepTime: "10m",
-        image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80",
-        quote: "Le test fondamental de tout grand chef de brigade.",
-        ingredients: ["3 Œufs frais plein air", "Ciboulette & Persil ciselés", "Beurre doux", "Sel fin & Poivre blanc"],
+        prepTime: "15m",
+        image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80",
+        quote: "Avocats Hass écrasés au pilon de pierre volcanique, coriandre et jus de lime.",
+        ingredients: ["Avocats Hass mûrs à point", "Jus de lime fraîchement pressé", "Oignon blanc finement ciselé", "Coriandre fraîche", "Piment jalapeño haché"],
         steps: [
-            { desc: "Battre les œufs à la fourchette sans trop faire mousser.", actionType: "whisk" },
-            { desc: "Faire fondre le beurre noisette dans la poêle sans le brûler.", actionType: "heat" },
-            { desc: "Cuire à feu vif en remuant constamment pour créer des plis souples.", actionType: "stir" },
-            { desc: "Rouler délicatement l'omelette en fuseau brillant sur l'assiette.", actionType: "roll" }
+            { desc: "Écraser l'oignon, le piment et le sel dans le mortier en pierre.", actionType: "crush" },
+            { desc: "Ajouter la chair des avocats et écraser grossièrement à la fourchette.", actionType: "mash" },
+            { desc: "Incorporer la lime et la coriandre sans trop mélanger pour garder de la texture.", actionType: "toss" }
         ]
     },
     {
         id: "c2",
-        title: "Crêpes Dorées au Sucre Vanillé",
-        rarity: "COMMUN",
-        toques: 90,
-        prepTime: "15m",
-        image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=600&q=80",
-        quote: "Dentelle fine et croustillante sur les bords, fondante au centre.",
-        ingredients: ["Farine de froment", "Lait entier de ferme", "Œufs frais", "Beurre fondu", "Sucre vanillé"],
-        steps: [
-            { desc: "Mélanger les ingrédients au fouet pour éliminer tout grumeau.", actionType: "whisk" },
-            { desc: "Laisser reposer la pâte 30 minutes à température ambiante.", actionType: "rest" },
-            { desc: "Cuire chaque crêpe dans une poêle bien chaude légèrement huilée.", actionType: "flip" }
-        ]
-    },
-    {
-        id: "c3",
-        title: "Salade César Croustillante & Parmesan",
-        rarity: "COMMUN",
-        toques: 85,
-        prepTime: "15m",
-        image: "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?auto=format&fit=crop&w=600&q=80",
-        quote: "Cœur de romaine croquant, croûtons dorés à l'huile d'ail.",
-        ingredients: ["Laitue Romaine", "Croûtons de pain de campagne", "Copeaux de parmesan", "Sauce César à l'anchois", "Filet de citron"],
-        steps: [
-            { desc: "Laver et essorer méticuleusement les cœurs de romaine.", actionType: "wash" },
-            { desc: "Faire dorer les croûtons à l'huile d'olive avec une gousse d'ail écrasée.", actionType: "fry" },
-            { desc: "Enrober la salade de sauce et parsemer de généreux copeaux de parmesan.", actionType: "toss" }
-        ]
-    },
-    {
-        id: "c4",
-        title: "Pancakes Moelleux & Sirop d'Érable",
+        title: "Spaghetti Cacio e Pepe au Pecorino",
+        origin: "Italie (Rome)",
         rarity: "COMMUN",
         toques: 95,
         prepTime: "15m",
-        image: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=600&q=80",
-        quote: "Disques épais et spongieux parfaits pour absorber le sirop d'érable.",
-        ingredients: ["Farine T55", "Levure chimique", "Lait demi-écrémé", "Œuf entier", "Sirop d'érable pur"],
+        image: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=700&q=80",
+        quote: "La quintessence romaine : poivre noir torréfié et crème d'eau de cuisson et Pecorino.",
+        ingredients: ["Spaghetti de blé dur tréfilés au bronze", "Pecorino Romano AOP fraîchement râpé", "Poivre noir en grains entiers torréfié", "Gros sel marin pour l'eau"],
         steps: [
-            { desc: "Mélanger rapidement sans trop travailler pour garder des grumeaux légers.", actionType: "stir" },
-            { desc: "Verser une louche sur la poêle chaude jusqu'à apparition de bulles.", actionType: "pour" },
-            { desc: "Retourner d'un coup de poignet sec et dorer l'autre face 1 min.", actionType: "flip" }
+            { desc: "Torréfier le poivre noir concassé dans la poêle à sec jusqu'à parfum.", actionType: "toast" },
+            { desc: "Créer une crème de pecorino en mélangeant le fromage avec un peu d'eau de cuisson.", actionType: "whisk" },
+            { desc: "Mélanger énergiquement les pâtes al dente avec la crème hors du feu.", actionType: "toss" }
         ]
     }
 ];
 
 // ==========================================
-// 2. CONSTANTES DE JEU & ÉCONOMIE
+// 2. CONSTANTES DE JEU
 // ==========================================
-const STORAGE_KEY = "gk_chef_v8";
+const STORAGE_KEY = "gk_chef_v9";
+const MAX_PACKS = 10;                     // Capacité maximale = 10 paquets (50 cartes)
+const REFILL_INTERVAL = 10 * 60 * 1000;   // 1 paquet toutes les 10 minutes
+const PITY_LEGENDARY_MAX = 40;            // Pity Légendaire = 40 paquets
+const PITY_MYTHIC_MAX = 120;              // Pity Mythique = 120 paquets
 
-// PARAMÈTRES PAQUETS : 10 MAX !
-const MAX_PACKS = 10;
-const REFILL_INTERVAL = 10 * 60 * 1000; // 1 paquet (5 cartes) toutes les 10 minutes
-
-// QUOTAS & PITY (1 paquet = 5 cartes)
-const PITY_LEGENDARY_MAX = 40; // 1 légendaire garantie tous les 40 paquets max
-const PITY_MYTHIC_MAX = 120;   // 1 mythique garantie tous les 120 paquets max
-
-// Couleurs par rareté
-const RARITY_COLORS = {
-    MYTHIC: "#eb2f06",
-    LEGENDAIRE: "#f1c40f",
-    EPIC: "#a55eea",
-    RARE: "#0984e3",
-    COMMUN: "#718093"
-};
-
-// ==========================================
-// 3. ÉTAT DU JOUEUR (PERSISTANT)
-// ==========================================
 const DEFAULT_STATE = {
     toques: 0,
-    unlockedCards: ["c1"],
-    packsAvailable: 10, // Démarre toujours plein (10/10)
+    unlockedCards: ["c1", "c2"],
+    packsAvailable: 10, // Plein à 10/10 au départ
     lastRefillTime: Date.now(),
     legendaryPity: 0,
     mythicPity: 0,
@@ -360,7 +287,6 @@ function loadState() {
     if (!saved) return { ...DEFAULT_STATE };
     try {
         const parsed = JSON.parse(saved);
-        // Migration sécurisée si l'ancienne version avait packsAvailable < 10 ou invalide
         if (typeof parsed.packsAvailable !== "number") parsed.packsAvailable = MAX_PACKS;
         if (parsed.packsAvailable > MAX_PACKS) parsed.packsAvailable = MAX_PACKS;
         return { ...DEFAULT_STATE, ...parsed };
@@ -375,9 +301,9 @@ function saveState() {
 }
 
 // ==========================================
-// 4. MOTEUR AUDIO SYNTHÉTISÉ (Sans fichier externe)
+// 3. AUDIO SYNTHÉTISÉ WEB AUDIO
 // ==========================================
-const AudioFX = {
+const AudioEngine = {
     ctx: null,
     init() {
         if (!this.ctx) {
@@ -390,66 +316,48 @@ const AudioFX = {
         if (!this.ctx) return;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        osc.type = "sine";
         osc.frequency.setValueAtTime(320, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(800, this.ctx.currentTime + 0.12);
-        gain.gain.setValueAtTime(0.18, this.ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.12);
+        osc.frequency.exponentialRampToValueAtTime(700, this.ctx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.1);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start();
-        osc.stop(this.ctx.currentTime + 0.12);
+        osc.stop(this.ctx.currentTime + 0.1);
     },
-    playRarityReveal(rarity) {
+    playReveal(rarity) {
         this.init();
         if (!this.ctx) return;
         const freqs = {
-            COMMUN: [260, 330],
-            RARE: [330, 440, 550],
-            EPIC: [440, 554, 659, 880],
-            LEGENDAIRE: [523, 659, 784, 1046, 1318],
-            MYTHIC: [440, 554, 659, 880, 1108, 1760]
+            COMMUN: [300, 400],
+            RARE: [400, 500, 600],
+            EPIC: [500, 650, 800, 1000],
+            LEGENDAIRE: [600, 800, 1000, 1200, 1400],
+            MYTHIC: [500, 700, 900, 1200, 1500, 1800]
         }[rarity] || [440];
 
-        freqs.forEach((freq, idx) => {
+        freqs.forEach((freq, i) => {
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
-            osc.type = rarity === "MYTHIC" ? "sawtooth" : "triangle";
-            osc.frequency.setValueAtTime(freq, this.ctx.currentTime + idx * 0.08);
-            gain.gain.setValueAtTime(0.15, this.ctx.currentTime + idx * 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + idx * 0.08 + 0.35);
+            osc.type = rarity === "MYTHIC" ? "sawtooth" : "sine";
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime + i * 0.07);
+            gain.gain.setValueAtTime(0.12, this.ctx.currentTime + i * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + i * 0.07 + 0.3);
             osc.connect(gain);
             gain.connect(this.ctx.destination);
-            osc.start(this.ctx.currentTime + idx * 0.08);
-            osc.stop(this.ctx.currentTime + idx * 0.08 + 0.36);
-        });
-    },
-    playCookSuccess() {
-        this.init();
-        if (!this.ctx) return;
-        [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, this.ctx.currentTime + idx * 0.1);
-            gain.gain.setValueAtTime(0.2, this.ctx.currentTime + idx * 0.1);
-            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + idx * 0.1 + 0.4);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(this.ctx.currentTime + idx * 0.1);
-            osc.stop(this.ctx.currentTime + idx * 0.1 + 0.45);
+            osc.start(this.ctx.currentTime + i * 0.07);
+            osc.stop(this.ctx.currentTime + i * 0.07 + 0.31);
         });
     }
 };
 
 // ==========================================
-// 5. CALCUL DU RATE-UP QUOTIDIEN
+// 4. RATE-UP DU JOUR
 // ==========================================
 function getDailyRateUps() {
     const today = new Date();
     const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
-
-    function pseudoRandom(s) {
+    function rand(s) {
         const x = Math.sin(s) * 10000;
         return x - Math.floor(x);
     }
@@ -457,25 +365,21 @@ function getDailyRateUps() {
     const mythics = RECIPES_DB.filter(r => r.rarity === "MYTHIC");
     const legendaries = RECIPES_DB.filter(r => r.rarity === "LEGENDAIRE");
 
-    const mythicIndex = Math.floor(pseudoRandom(seed) * mythics.length);
-    const chosenMythic = mythics[mythicIndex] || mythics[0];
-    const mythicBoost = +(0.1 + pseudoRandom(seed + 1) * 0.9).toFixed(1); // +0.1% à +1.0%
+    const mythicChoice = mythics[Math.floor(rand(seed) * mythics.length)] || mythics[0];
+    const mythicBoost = +(0.2 + rand(seed + 1) * 0.8).toFixed(1);
 
-    // Choisir 3 Légendaires uniques
-    const legShuffled = [...legendaries].sort((a, b) => pseudoRandom(seed + a.id.charCodeAt(1)) - 0.5);
-    const chosenLegs = legShuffled.slice(0, 3).map((item, idx) => {
-        const boost = +(0.1 + pseudoRandom(seed + idx + 10) * 9.9).toFixed(1); // +0.1% à +10.0%
-        return { ...item, boostPercent: boost };
+    const legChoices = [...legendaries].sort((a,b) => rand(seed + a.id.charCodeAt(0)) - 0.5).slice(0, 3).map((l, i) => {
+        return { ...l, boostPercent: +(1.0 + rand(seed + i + 5) * 5.0).toFixed(1) };
     });
 
     return {
-        mythic: { ...chosenMythic, boostPercent: mythicBoost },
-        legendaries: chosenLegs
+        mythic: { ...mythicChoice, boostPercent: mythicBoost },
+        legendaries: legChoices
     };
 }
 
 // ==========================================
-// 6. GESTION DE LA RECHARGE D'ÉNERGIE (10 MAX)
+// 5. GESTION DE LA RECHARGE (10 MAX)
 // ==========================================
 function updateStamina() {
     const now = Date.now();
@@ -496,51 +400,44 @@ function updateStamina() {
 }
 
 function renderStaminaTimer() {
-    const timerElem = document.getElementById("packTimerDisplay");
-    const barElem = document.getElementById("staminaFill");
     const stockElem = document.getElementById("packStockDisplay");
-    const openPackBtn = document.getElementById("openPackBtn");
+    const barFill = document.getElementById("staminaFill");
+    const timerElem = document.getElementById("packTimerDisplay");
+    const openBtn = document.getElementById("openPackBtn");
 
-    if (stockElem) {
-        stockElem.textContent = `${playerState.packsAvailable} / ${MAX_PACKS}`;
-    }
+    if (stockElem) stockElem.textContent = `${playerState.packsAvailable} / ${MAX_PACKS}`;
+    if (barFill) barFill.style.width = `${(playerState.packsAvailable / MAX_PACKS) * 100}%`;
 
-    if (barElem) {
-        const pct = (playerState.packsAvailable / MAX_PACKS) * 100;
-        barElem.style.width = `${pct}%`;
-    }
-
-    if (openPackBtn) {
-        openPackBtn.disabled = playerState.packsAvailable < 1;
+    if (openBtn) {
+        openBtn.disabled = playerState.packsAvailable < 1;
         if (playerState.packsAvailable < 1) {
-            openPackBtn.innerHTML = `<span>⏳ RECHARGE EN COURS...</span>`;
+            openBtn.innerHTML = `<span>RECHARGE EN COURS (0 / ${MAX_PACKS})</span>`;
         } else {
-            openPackBtn.innerHTML = `<span>✨ OUVRIR 1 BOOSTER (5 CARTES)</span>`;
+            openBtn.innerHTML = `<span>OUVRIR 1 BOOSTER (5 CARTES)</span>`;
         }
     }
 
     if (timerElem) {
         if (playerState.packsAvailable >= MAX_PACKS) {
-            timerElem.innerHTML = `<span style="color:#2ed573;">● STOCK MAXIMUM (${MAX_PACKS}/${MAX_PACKS}) - PRÊT !</span>`;
+            timerElem.innerHTML = `<span style="color:#22c55e;">● STOCK MAXIMUM (${MAX_PACKS}/${MAX_PACKS}) - PRÊT !</span>`;
         } else {
             const now = Date.now();
             const elapsed = now - playerState.lastRefillTime;
             const remaining = Math.max(0, REFILL_INTERVAL - (elapsed % REFILL_INTERVAL));
             const mins = Math.floor(remaining / 60000);
             const secs = Math.floor((remaining % 60000) / 1000);
-            const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-            timerElem.innerHTML = `Prochain paquet (+5 cartes) dans : <strong>${timeStr}</strong>`;
+            timerElem.innerHTML = `Prochain booster (+5 cartes) dans : <strong>${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}</strong>`;
         }
     }
 }
 
 // ==========================================
-// 7. SYSTÈME DE TIRAGE (GACHA GÉORGIUS)
+// 6. SYSTÈME DE TIRAGE (GACHA)
 // ==========================================
-function rollSingleCard(isGuaranteedEpic = false) {
+function rollSingleCard(guaranteeEpic = false) {
     const rateUps = getDailyRateUps();
 
-    // 1. Vérification de la Pity Mythique (120 paquets)
+    // 1. Quota Mythique (120 boosters)
     if (playerState.mythicPity >= PITY_MYTHIC_MAX) {
         playerState.mythicPity = 0;
         playerState.legendaryPity = 0;
@@ -548,38 +445,36 @@ function rollSingleCard(isGuaranteedEpic = false) {
         return mythics[Math.floor(Math.random() * mythics.length)];
     }
 
-    // 2. Vérification de la Pity Légendaire (40 paquets)
+    // 2. Quota Légendaire (40 boosters)
     if (playerState.legendaryPity >= PITY_LEGENDARY_MAX) {
         playerState.legendaryPity = 0;
         const legs = RECIPES_DB.filter(r => r.rarity === "LEGENDAIRE");
         return legs[Math.floor(Math.random() * legs.length)];
     }
 
-    // 3. Calcul des probabilités de base
-    // Mythic: 0.2%, Legendary: 3.5%, Epic: 15.0%, Rare: 35.0%, Common: 46.3%
-    const rand = Math.random() * 100;
-
+    // 3. Tirage aléatoire standard
+    const roll = Math.random() * 100;
     let targetRarity = "COMMUN";
-    if (rand < 0.2) {
+
+    if (roll < 0.2) {
         targetRarity = "MYTHIC";
-    } else if (rand < 3.7) {
+    } else if (roll < 3.7) {
         targetRarity = "LEGENDAIRE";
-    } else if (rand < 18.7 || isGuaranteedEpic) {
+    } else if (roll < 18.7 || guaranteeEpic) {
         targetRarity = "EPIC";
-    } else if (rand < 53.7 && !isGuaranteedEpic) {
+    } else if (roll < 53.7 && !guaranteeEpic) {
         targetRarity = "RARE";
-    } else if (!isGuaranteedEpic) {
+    } else if (!guaranteeEpic) {
         targetRarity = "COMMUN";
     }
 
-    // Gestion du Rate-Up si Rareté = MYTHIC ou LEGENDAIRE
+    // Boost Rate-up
     if (targetRarity === "MYTHIC" && Math.random() < 0.5) {
         return RECIPES_DB.find(r => r.id === rateUps.mythic.id) || RECIPES_DB.find(r => r.rarity === "MYTHIC");
     }
-
     if (targetRarity === "LEGENDAIRE" && Math.random() < 0.6) {
-        const pickedLeg = rateUps.legendaries[Math.floor(Math.random() * rateUps.legendaries.length)];
-        return RECIPES_DB.find(r => r.id === pickedLeg.id) || RECIPES_DB.find(r => r.rarity === "LEGENDAIRE");
+        const picked = rateUps.legendaries[Math.floor(Math.random() * rateUps.legendaries.length)];
+        return RECIPES_DB.find(r => r.id === picked.id) || RECIPES_DB.find(r => r.rarity === "LEGENDAIRE");
     }
 
     const pool = RECIPES_DB.filter(r => r.rarity === targetRarity);
@@ -587,26 +482,19 @@ function rollSingleCard(isGuaranteedEpic = false) {
 }
 
 function openBoosterPack() {
-    if (playerState.packsAvailable < 1) {
-        alert("Stock de paquets épuisé ! Attendez la prochaine recharge de 10 minutes.");
-        return;
-    }
+    if (playerState.packsAvailable < 1) return;
 
-    // Consommer 1 paquet
     playerState.packsAvailable -= 1;
     playerState.mythicPity += 1;
     playerState.legendaryPity += 1;
 
-    // Générer exactement 5 cartes (1 garantie EPIC ou mieux)
+    // 5 cartes générées (1 carte garantie Épique ou mieux)
     const cards = [];
-    // Carte 1 : Garantie EPIC ou supérieur
     cards.push(rollSingleCard(true));
-    // Cartes 2 à 5 : Tirage standard
     for (let i = 0; i < 4; i++) {
         cards.push(rollSingleCard(false));
     }
 
-    // Mettre à jour les déblocages
     cards.forEach(card => {
         if (card.rarity === "MYTHIC") playerState.mythicPity = 0;
         if (card.rarity === "LEGENDAIRE") playerState.legendaryPity = 0;
@@ -616,150 +504,139 @@ function openBoosterPack() {
     });
 
     saveState();
-    displayPackModal(cards);
+    showRevealModal(cards);
 }
 
 // ==========================================
-// 8. AFFICHAGE MODAL DES 5 CARTES TIRÉES
+// 7. AFFICHAGE MODAL DES 5 CARTES
 // ==========================================
-function displayPackModal(cards) {
+function showRevealModal(cards) {
     const modal = document.getElementById("packRevealModal");
-    const container = document.getElementById("cardsRevealGrid");
-    if (!modal || !container) return;
+    const grid = document.getElementById("cardsRevealGrid");
+    if (!modal || !grid) return;
 
-    container.innerHTML = "";
+    grid.innerHTML = "";
     modal.classList.add("active");
 
     cards.forEach((card, idx) => {
         const cardElem = document.createElement("div");
         cardElem.className = `gacha-reveal-card rarity-${card.rarity.toLowerCase()}`;
-        cardElem.style.animationDelay = `${idx * 0.15}s`;
+        cardElem.style.animationDelay = `${idx * 0.1}s`;
 
         cardElem.innerHTML = `
-            <div class="card-inner">
-                <div class="card-front">
-                    <span class="card-badge ${card.rarity.toLowerCase()}">${card.rarity}</span>
-                    <img src="${card.image}" alt="${card.title}" class="card-img" />
-                    <h3 class="card-name">${card.title}</h3>
+            <div class="card-img-box">
+                <img src="${card.image}" alt="${card.title}">
+                <span class="card-rarity-pill">${card.rarity}</span>
+            </div>
+            <div class="card-details">
+                <div>
+                    <span class="card-origin-tag">${card.origin}</span>
+                    <h3>${card.title}</h3>
                     <p class="card-quote">"${card.quote}"</p>
-                    <div class="card-footer">
-                        <span>👨‍🍳 +${card.toques} Toques</span>
-                        <span>⏱️ ${card.prepTime}</span>
-                    </div>
+                </div>
+                <div class="card-stats">
+                    <span>+${card.toques} Toques</span>
+                    <span>${card.prepTime}</span>
                 </div>
             </div>
         `;
 
-        cardElem.addEventListener("click", () => {
-            AudioFX.playFlip();
-            AudioFX.playRarityReveal(card.rarity);
-        });
+        grid.appendChild(cardElem);
 
-        container.appendChild(cardElem);
-
-        // Déclencher le son automatiquement à l'apparition
         setTimeout(() => {
-            AudioFX.playRarityReveal(card.rarity);
-        }, idx * 160 + 100);
+            AudioEngine.playReveal(card.rarity);
+        }, idx * 120 + 80);
     });
 }
 
-function closePackModal() {
+function closeRevealModal() {
     const modal = document.getElementById("packRevealModal");
     if (modal) modal.classList.remove("active");
 }
 
 // ==========================================
-// 9. RENDU DU PANNEAU RATE-UP QUOTIDIEN
+// 8. CARTE 3D EN VEDETTE
 // ==========================================
-function renderRateUpPanel() {
-    const panel = document.getElementById("rateUpCardsContainer");
-    if (!panel) return;
+function setup3DCard() {
+    const card = document.getElementById("floatingPreviewCard");
+    const scene = document.getElementById("cardScene");
+    if (!card || !scene) return;
 
     const rateUps = getDailyRateUps();
-    panel.innerHTML = "";
+    const showcase = rateUps.mythic;
 
-    // 1. Carte Mythique en vedette
+    const img = card.querySelector(".showcase-img-wrap img");
+    const title = card.querySelector(".showcase-body h3");
+    const quote = card.querySelector(".showcase-quote");
+    const origin = card.querySelector(".showcase-origin-tag");
+    const toques = card.querySelector(".showcase-footer strong");
+
+    if (img) img.src = showcase.image;
+    if (title) title.textContent = showcase.title;
+    if (quote) quote.textContent = `"${showcase.quote}"`;
+    if (origin) origin.textContent = showcase.origin;
+    if (toques) toques.textContent = `+${showcase.toques} Toques`;
+
+    scene.addEventListener("mousemove", (e) => {
+        const rect = scene.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        card.style.transform = `perspective(1000px) rotateX(${-(y / (rect.height / 2)) * 12}deg) rotateY(${(x / (rect.width / 2)) * 12}deg)`;
+    });
+
+    scene.addEventListener("mouseleave", () => {
+        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+    });
+}
+
+function renderRateUpList() {
+    const container = document.getElementById("rateUpCardsContainer");
+    if (!container) return;
+
+    const rateUps = getDailyRateUps();
+    container.innerHTML = "";
+
     const m = rateUps.mythic;
     const mCard = document.createElement("div");
     mCard.className = "rateup-item mythic-highlight";
     mCard.innerHTML = `
-        <div class="rateup-boost-tag">+${m.boostPercent}% CHANCE</div>
-        <img src="${m.image}" alt="${m.title}" />
+        <img src="${m.image}" alt="${m.title}">
         <div class="rateup-info">
-            <span class="badge mythic">MYTHIQUE DU JOUR</span>
+            <span class="card-origin-tag">${m.origin}</span>
             <h4>${m.title}</h4>
-            <p>👨‍🍳 +${m.toques} Toques d'or</p>
+            <p>+${m.toques} Toques d'or</p>
         </div>
+        <div class="rateup-boost-tag">+${m.boostPercent}% RATE</div>
     `;
-    panel.appendChild(mCard);
+    container.appendChild(mCard);
 
-    // 2. Les 3 Légendaires en vedette
     rateUps.legendaries.forEach(leg => {
         const legCard = document.createElement("div");
         legCard.className = "rateup-item leg-item";
         legCard.innerHTML = `
-            <div class="rateup-boost-tag">+${leg.boostPercent}%</div>
-            <img src="${leg.image}" alt="${leg.title}" />
+            <img src="${leg.image}" alt="${leg.title}">
             <div class="rateup-info">
-                <span class="badge legendaire">LÉGENDAIRE</span>
+                <span class="card-origin-tag">${leg.origin}</span>
                 <h4>${leg.title}</h4>
-                <p>👨‍🍳 +${leg.toques} Toques</p>
+                <p>+${leg.toques} Toques</p>
             </div>
+            <div class="rateup-boost-tag">+${leg.boostPercent}%</div>
         `;
-        panel.appendChild(legCard);
+        container.appendChild(legCard);
     });
 }
 
 // ==========================================
-// 10. CARTE 3D FLOTTANTE INTERACTIVE
-// ==========================================
-function setupFloatingCardPreview() {
-    const card = document.getElementById("floatingPreviewCard");
-    const container = document.getElementById("cardScene");
-    if (!card || !container) return;
-
-    const rateUps = getDailyRateUps();
-    const showcaseRecipe = rateUps.mythic;
-
-    const badge = card.querySelector(".badge");
-    const title = card.querySelector("h3");
-    const img = card.querySelector(".showcase-img");
-    const quote = card.querySelector(".showcase-quote");
-    const val = card.querySelector(".toques-val");
-
-    if (badge) badge.textContent = showcaseRecipe.rarity;
-    if (title) title.textContent = showcaseRecipe.title;
-    if (img) img.src = showcaseRecipe.image;
-    if (quote) quote.textContent = `"${showcaseRecipe.quote}"`;
-    if (val) val.textContent = `+${showcaseRecipe.toques} Toques d'or`;
-
-    // Effet d'inclinaison 3D au curseur
-    container.addEventListener("mousemove", (e) => {
-        const rect = container.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        const rotateX = -(y / (rect.height / 2)) * 14;
-        const rotateY = (x / (rect.width / 2)) * 14;
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
-    });
-
-    container.addEventListener("mouseleave", () => {
-        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-    });
-}
-
-// ==========================================
-// 11. GESTION DU LIVRE DE RECETTES (recettes.html)
+// 9. LIVRE DE RECETTES (recettes.html)
 // ==========================================
 function renderRecipeBook() {
     const grid = document.getElementById("recipeBookGrid");
-    const countElem = document.getElementById("unlockedCount");
+    const countDisplay = document.getElementById("unlockedCount");
     if (!grid) return;
 
     grid.innerHTML = "";
-    if (countElem) {
-        countElem.textContent = `${playerState.unlockedCards.length} / ${RECIPES_DB.length}`;
+    if (countDisplay) {
+        countDisplay.textContent = `${playerState.unlockedCards.length} / ${RECIPES_DB.length}`;
     }
 
     RECIPES_DB.forEach(recipe => {
@@ -769,26 +646,19 @@ function renderRecipeBook() {
 
         if (isUnlocked) {
             card.innerHTML = `
-                <div class="card-glow"></div>
-                <span class="card-badge ${recipe.rarity.toLowerCase()}">${recipe.rarity}</span>
-                <img src="${recipe.image}" alt="${recipe.title}" class="card-img" />
+                <img src="${recipe.image}" alt="${recipe.title}">
                 <div class="card-content">
+                    <span class="card-origin-tag">${recipe.origin}</span>
                     <h3>${recipe.title}</h3>
-                    <p class="recipe-desc">"${recipe.quote}"</p>
-                    <div class="recipe-meta">
-                        <span>👨‍🍳 +${recipe.toques} Toques</span>
-                        <span>⏱️ ${recipe.prepTime}</span>
-                    </div>
-                    <a href="cuisine.html?id=${recipe.id}" class="cook-action-btn">🍳 CUISINER CETTE RECETTE</a>
+                    <p class="recipe-quote">"${recipe.quote}"</p>
+                    <a href="cuisine.html?id=${recipe.id}" class="cook-action-btn">CUISINER CE PLAT</a>
                 </div>
             `;
         } else {
             card.innerHTML = `
-                <div class="locked-overlay">
-                    <span class="lock-icon">🔒</span>
-                    <h4>RECETTE VERROUILLÉE</h4>
-                    <p>Obtenez cette carte dans un Booster de Cuisine pour débloquer sa préparation.</p>
-                    <span class="card-badge ${recipe.rarity.toLowerCase()}">${recipe.rarity}</span>
+                <div class="card-content">
+                    <h3>RECETTE VERROUILLÉE</h3>
+                    <p>À débloquer dans les tirages de booster.</p>
                 </div>
             `;
         }
@@ -797,120 +667,99 @@ function renderRecipeBook() {
 }
 
 // ==========================================
-// 12. GESTION DE LA CUISINE INTERACTIVE (cuisine.html)
+// 10. POSTE DE CUISINE (cuisine.html)
 // ==========================================
-let currentCookingRecipe = null;
-let currentStepIndex = 0;
+let currentRecipe = null;
+let currentStep = 0;
 
 function initCookingStation() {
     const params = new URLSearchParams(window.location.search);
-    const recipeId = params.get("id") || playerState.unlockedCards[0] || "c1";
-    currentCookingRecipe = RECIPES_DB.find(r => r.id === recipeId) || RECIPES_DB[0];
+    const id = params.get("id") || playerState.unlockedCards[0] || "c1";
+    currentRecipe = RECIPES_DB.find(r => r.id === id) || RECIPES_DB[0];
 
-    const titleElem = document.getElementById("stationRecipeTitle");
-    const badgeElem = document.getElementById("stationRecipeBadge");
-    const imgElem = document.getElementById("stationRecipeImg");
-    const ingList = document.getElementById("stationIngredientsList");
+    const title = document.getElementById("stationTitle");
+    const origin = document.getElementById("stationOrigin");
+    const img = document.getElementById("stationImg");
+    const ingList = document.getElementById("stationIngList");
 
-    if (titleElem) titleElem.textContent = currentCookingRecipe.title;
-    if (badgeElem) {
-        badgeElem.textContent = currentCookingRecipe.rarity;
-        badgeElem.className = `card-badge ${currentCookingRecipe.rarity.toLowerCase()}`;
-    }
-    if (imgElem) imgElem.src = currentCookingRecipe.image;
+    if (title) title.textContent = currentRecipe.title;
+    if (origin) origin.textContent = currentRecipe.origin;
+    if (img) img.src = currentRecipe.image;
 
     if (ingList) {
         ingList.innerHTML = "";
-        currentCookingRecipe.ingredients.forEach(ing => {
+        currentRecipe.ingredients.forEach(ing => {
             const li = document.createElement("li");
-            li.innerHTML = `<span>🥢</span> ${ing}`;
+            li.textContent = ing;
             ingList.appendChild(li);
         });
     }
 
-    currentStepIndex = 0;
-    renderCookingStep();
+    currentStep = 0;
+    renderStep();
 }
 
-function renderCookingStep() {
-    const container = document.getElementById("currentStepContainer");
-    const progressElem = document.getElementById("cookingProgressBar");
-    if (!container || !currentCookingRecipe) return;
+function renderStep() {
+    const container = document.getElementById("stepContainer");
+    const prog = document.getElementById("stationProgress");
+    if (!container || !currentRecipe) return;
 
-    const totalSteps = currentCookingRecipe.steps.length;
-    if (progressElem) {
-        progressElem.style.width = `${(currentStepIndex / totalSteps) * 100}%`;
-    }
+    const total = currentRecipe.steps.length;
+    if (prog) prog.style.width = `${(currentStep / total) * 100}%`;
 
-    if (currentStepIndex >= totalSteps) {
-        // Plat terminé !
-        const gain = currentCookingRecipe.toques;
-        playerState.toques += gain;
+    if (currentStep >= total) {
+        playerState.toques += currentRecipe.toques;
         playerState.cookedCount += 1;
         saveState();
-        AudioFX.playCookSuccess();
 
         container.innerHTML = `
-            <div class="cooking-success-box">
-                <h2>🎉 PLAT PARFAITEMENT DRESSÉ !</h2>
-                <p>Vous avez exécuté toutes les étapes avec la précision d'un Grand Chef.</p>
-                <div class="reward-gain">+${gain} TOQUES D'OR 👨‍🍳</div>
-                <div class="success-actions">
-                    <button class="primary-btn" onclick="initCookingStation()">🔄 REFAIRE CE PLAT</button>
-                    <a href="recettes.html" class="secondary-btn">📖 LIVRE DES RECETTES</a>
-                </div>
+            <div style="text-align: center; padding: 24px;">
+                <h2 style="color: #22c55e; margin-bottom: 10px;">RECETTE TERMINÉE AVEC SUCCÈS !</h2>
+                <p>Vous gagnez +${currentRecipe.toques} Toques d'Or.</p>
+                <button class="confirm-pack-btn" style="margin-top: 18px;" onclick="initCookingStation()">REFAIRE CE PLAT</button>
             </div>
         `;
         return;
     }
 
-    const step = currentCookingRecipe.steps[currentStepIndex];
+    const step = currentRecipe.steps[currentStep];
     container.innerHTML = `
-        <div class="cooking-step-card">
-            <div class="step-num">ÉTAPE ${currentStepIndex + 1} / ${totalSteps}</div>
-            <p class="step-desc">${step.desc}</p>
-            <div class="interactive-workstation">
-                <button class="action-trigger-btn" onclick="executeCurrentStep()">
-                    🔥 EXÉCUTER LE GESTE CULINAIRE
-                </button>
-            </div>
+        <div style="background: #161c2b; padding: 24px; border-radius: 12px; border: 1px solid #232a3d;">
+            <span style="color: #fbbf24; font-size: 12px; font-weight: 800;">ÉTAPE ${currentStep + 1} / ${total}</span>
+            <p style="font-size: 15px; margin: 12px 0 20px 0; color: #f8fafc;">${step.desc}</p>
+            <button class="gacha-pull-btn" style="max-width: 100%;" onclick="advanceStep()">EXÉCUTER LE GESTE</button>
         </div>
     `;
 }
 
-function executeCurrentStep() {
-    AudioFX.playFlip();
-    currentStepIndex++;
-    renderCookingStep();
+function advanceStep() {
+    AudioEngine.playFlip();
+    currentStep++;
+    renderStep();
 }
 
 // ==========================================
-// 13. UI GLOBALE & INITIALISATION
+// 11. UI GLOBALE & INITIALISATION
 // ==========================================
 function updateGlobalUI() {
     document.querySelectorAll(".toques-count").forEach(el => {
         el.textContent = playerState.toques.toLocaleString();
     });
-
     document.querySelectorAll(".pity-leg-count").forEach(el => {
         el.textContent = `${playerState.legendaryPity} / ${PITY_LEGENDARY_MAX}`;
     });
-
     document.querySelectorAll(".pity-mythic-count").forEach(el => {
         el.textContent = `${playerState.mythicPity} / ${PITY_MYTHIC_MAX}`;
     });
-
     renderStaminaTimer();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    // Calcul de l'énergie au démarrage
     updateStamina();
-    setInterval(updateStamina, 1000); // Mise à jour de l'horloge chaque seconde
+    setInterval(updateStamina, 1000);
 
-    // Initialisation des pages
-    renderRateUpPanel();
-    setupFloatingCardPreview();
+    renderRateUpList();
+    setup3DCard();
     renderRecipeBook();
 
     if (window.location.pathname.includes("cuisine.html")) {
@@ -919,14 +768,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     updateGlobalUI();
 
-    // Gestionnaire du bouton d'ouverture
-    const openPackBtn = document.getElementById("openPackBtn");
-    if (openPackBtn) {
-        openPackBtn.addEventListener("click", openBoosterPack);
-    }
+    const openBtn = document.getElementById("openPackBtn");
+    if (openBtn) openBtn.addEventListener("click", openBoosterPack);
 
     const closeBtn = document.getElementById("closeModalBtn");
-    if (closeBtn) {
-        closeBtn.addEventListener("click", closePackModal);
-    }
+    if (closeBtn) closeBtn.addEventListener("click", closeRevealModal);
 });
