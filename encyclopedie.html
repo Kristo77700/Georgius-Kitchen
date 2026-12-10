@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toutes les Recettes — Georgius Kitchen</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styles spécifiques au catalogue complet */
+        .card-rarity-column {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 5;
+            align-items: flex-start;
+        }
+
+        .card-count-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 14, 23, 0.92);
+            border: 1px solid rgba(255, 184, 0, 0.6);
+            color: #ffb800;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.78rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        .card-locked-state {
+            opacity: 0.65;
+            filter: grayscale(0.7);
+            border-color: rgba(255, 255, 255, 0.08) !important;
+            transition: all 0.3s ease;
+        }
+
+        .card-locked-state:hover {
+            opacity: 0.95;
+            filter: grayscale(0.2);
+            transform: translateY(-4px);
+        }
+
+        .card-locked-overlay-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(220, 38, 38, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .encyclopedia-stats-bar {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.9), rgba(15, 23, 42, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px 26px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .stat-encyclo-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .stat-encyclo-item i {
+            font-size: 1.8rem;
+        }
+
+        .stat-encyclo-meta small {
+            display: block;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            color: var(--text-muted, #94a3b8);
+            letter-spacing: 0.6px;
+        }
+
+        .stat-encyclo-meta strong {
+            font-size: 1.35rem;
+            font-family: 'Outfit', sans-serif;
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .secondary-filters-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .select-filter-styled {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .select-filter-styled:focus {
+            border-color: #0ea5e9;
+        }
+    </style>
+</head>
+<body class="sidebar-layout">
+
+    <!-- BARRE LATÉRALE PERMANENTE -->
+    <aside class="app-sidebar" id="main-sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">GEORGIUS</span>
+                <span class="brand-subtitle">KITCHEN GACHA</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-gem"></i>
+                <span>Tirages</span>
+            </a>
+            <a href="recettes.html" class="nav-link">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Mon Livre</span>
+            </a>
+            <a href="encyclopedie.html" class="nav-link active">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Toutes les Recettes</span>
+            </a>
+            <a href="cuisine.html" class="nav-link">
+                <i class="fa-solid fa-fire-burner"></i>
+                <span>La Cuisine</span>
+            </a>
+            <a href="trade.html" class="nav-link">
+                <i class="fa-solid fa-right-left"></i>
+                <span>Échanges (Trade)</span>
+            </a>
+            <a href="guilde.html" class="nav-link">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Guilde</span>
+            </a>
+            <a href="quetes.html" class="nav-link">
+                <i class="fa-solid fa-scroll"></i>
+                <span>Quêtes du Chef</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <span>Profil</span>
+            </a>
+            <a href="parametres.html" class="nav-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+
+        <!-- MINI PROFIL JOUEUR PERSISTANT -->
+        <div class="sidebar-user-card" id="sidebar-user-card">
+            <div class="user-avatar-badge" id="sidebar-user-avatar">👨‍🍳</div>
+            <div class="user-info-badge">
+                <span class="user-name-text" id="sidebar-username">Chef Invité</span>
+                <span class="user-role-text" id="sidebar-user-title">Commis de Cuisine</span>
+                <div class="user-mini-currencies">
+                    <span title="Toques d'Or"><i class="fa-solid fa-crown text-gold"></i> <strong id="sidebar-toques-count">0</strong></span>
+                    <span title="Boosters"><i class="fa-solid fa-box-open text-cyan"></i> <strong id="sidebar-packs-count">10/10</strong></span>
+                </div>
+            </div>
+            <button class="user-logout-btn" id="logout-btn" title="Se déconnecter">
+                <i class="fa-solid fa-power-off"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="app-main-content">
+
+        <!-- HEADER DE PAGE -->
+        <header class="page-top-bar">
+            <div class="page-title-group">
+                <h1 class="page-heading"><i class="fa-solid fa-book-open text-gold"></i> Grande Encyclopédie Gastronomique</h1>
+                <p class="page-subheading">Le répertoire complet des 30 chefs-d'œuvre culinaires de Georgius Kitchen. Découvrez leurs recettes, origines et raretés !</p>
+            </div>
+
+            <div class="quick-currencies-bar">
+                <div class="currency-pill">
+                    <i class="fa-solid fa-crown text-gold"></i>
+                    <span>Toques :</span>
+                    <strong id="header-toques">0</strong>
+                </div>
+                <div class="currency-pill">
+                    <i class="fa-solid fa-box-open text-cyan"></i>
+                    <span>Packs :</span>
+                    <strong id="header-packs">10/10</strong>
+                </div>
+            </div>
+        </header>
+
+        <!-- TABLEAU DE BORD DE L'ENCYCLOPÉDIE -->
+        <section class="encyclopedia-stats-bar mb-4">
+            <div class="stat-encyclo-item">
+                <i class="fa-solid fa-book text-gold"></i>
+                <div class="stat-encyclo-meta">
+                    <small>Recettes au Catalogue</small>
+                    <strong id="stat-total-encyclo">30 Plats</strong>
+                </div>
+            </div>
+
+            <div class="stat-encyclo-item">
+                <i class="fa-solid fa-circle-check text-green" style="color: #10b981;"></i>
+                <div class="stat-encyclo-meta">
+                    <small>Dans votre collection</small>
+                    <strong id="stat-user-owned">0 / 30</strong>
+                </div>
+            </div>
+
+            <div class="stat-encyclo-item">
+                <i class="fa-solid fa-trophy text-purple"></i>
+                <div class="stat-encyclo-meta">
+                    <small>Niveau d'Exploration</small>
+                    <strong id="stat-encyclo-pct">0%</strong>
+                </div>
+            </div>
+
+            <div class="stat-encyclo-item">
+                <i class="fa-solid fa-earth-americas text-cyan"></i>
+                <div class="stat-encyclo-meta">
+                    <small>Cuisines du Monde</small>
+                    <strong id="stat-countries-count">13 Pays</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRE DE RECHERCHE ET FILTRES RAPIDES -->
+        <section class="filters-toolbar mb-3">
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="encyclo-search-input" placeholder="Rechercher une recette, un ingrédient ou une contrée...">
+            </div>
+
+            <div class="rarity-filter-chips">
+                <button class="filter-chip active" data-filter="all">Toutes</button>
+                <button class="filter-chip" data-filter="common">Commune</button>
+                <button class="filter-chip" data-filter="rare">Rare</button>
+                <button class="filter-chip" data-filter="epic">Épique</button>
+                <button class="filter-chip" data-filter="legendary">Légendaire</button>
+                <button class="filter-chip" data-filter="mythic">Mythique</button>
+            </div>
+        </section>
+
+        <!-- FILTRES SECONDAIRES (PAYS & ÉTAT DE POSSESSION) -->
+        <section class="secondary-filters-bar mb-4">
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <label for="country-filter-select" style="font-size: 0.85rem; color: #94a3b8; font-weight: 600;">
+                    <i class="fa-solid fa-location-dot text-gold"></i> Pays :
+                </label>
+                <select id="country-filter-select" class="select-filter-styled">
+                    <option value="all">Tous les pays</option>
+                </select>
+
+                <label for="ownership-filter-select" style="font-size: 0.85rem; color: #94a3b8; font-weight: 600; margin-left: 10px;">
+                    <i class="fa-solid fa-filter text-cyan"></i> Statut :
+                </label>
+                <select id="ownership-filter-select" class="select-filter-styled">
+                    <option value="all">Toutes les recettes</option>
+                    <option value="owned">Possédées uniquement</option>
+                    <option value="locked">À débloquer uniquement</option>
+                </select>
+            </div>
+
+            <div style="font-size: 0.85rem; color: #94a3b8;">
+                Affichage de <strong class="text-gold" id="displayed-cards-count">30</strong> recettes
+            </div>
+        </section>
+
+        <!-- GRILLE DE TOUTES LES RECETTES DU JEU -->
+        <section class="recipe-grid" id="encyclopedia-recipes-container">
+            <!-- Rendu dynamique via JS -->
+        </section>
+
+    </main>
+
+    <!-- MODAL DÉTAILS DE RECETTE (POUR TOUTE RECETTE) -->
+    <div class="recipe-detail-modal-overlay" id="recipe-modal" style="display: none;">
+        <div class="recipe-detail-modal-card">
+            <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+            
+            <div class="modal-header-banner" id="modal-card-banner">
+                <div class="modal-rarity-badge" id="modal-rarity">Légendaire</div>
+                <div class="modal-copies-badge" id="modal-status-badge">Possédé : x1</div>
+                <h2 id="modal-title">Recette</h2>
+                <span class="modal-origin" id="modal-origin"><i class="fa-solid fa-earth-americas"></i> Origine</span>
+            </div>
+
+            <div class="modal-scroll-content">
+                <div class="modal-dish-preview-row">
+                    <img id="modal-dish-image" src="" alt="Photo du plat">
+                    <div class="modal-dish-quick-specs">
+                        <div class="spec-tile">
+                            <i class="fa-solid fa-clock"></i>
+                            <div>
+                                <small>Temps total</small>
+                                <strong id="modal-time">-- min</strong>
+                            </div>
+                        </div>
+                        <div class="spec-tile">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <div>
+                                <small>Difficulté</small>
+                                <strong id="modal-difficulty">★★★</strong>
+                            </div>
+                        </div>
+                        <div class="spec-tile">
+                            <i class="fa-solid fa-users"></i>
+                            <div>
+                                <small>Portions</small>
+                                <strong id="modal-servings">-- pers.</strong>
+                            </div>
+                        </div>
+                        <div class="spec-tile">
+                            <i class="fa-solid fa-fire"></i>
+                            <div>
+                                <small>Calories</small>
+                                <strong id="modal-calories">-- kcal</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-desc-box mt-3">
+                    <p id="modal-desc"></p>
+                </div>
+
+                <div class="modal-recipe-columns mt-3">
+                    <div class="ingredients-column">
+                        <h3><i class="fa-solid fa-basket-shopping text-gold"></i> Ingrédients</h3>
+                        <ul id="modal-ingredients-list" class="styled-ingredients-list"></ul>
+                    </div>
+                    <div class="steps-column">
+                        <h3><i class="fa-solid fa-list-ol text-cyan"></i> Méthode de Préparation</h3>
+                        <ol id="modal-steps-list" class="styled-steps-list"></ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer-actions">
+                <button class="btn-secondary" id="modal-btn-trade-link">
+                    <i class="fa-solid fa-right-left"></i> Voir les offres de troc
+                </button>
+                <a href="index.html" class="btn-primary" id="modal-btn-action-primary">
+                    <i class="fa-solid fa-gem"></i> Ouvrir des Boosters
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- SCRIPTS -->
+    <script src="script.js"></script>
+    <script>
+        let currentRarityFilter = 'all';
+        let currentCountryFilter = 'all';
+        let currentOwnershipFilter = 'all';
+        let searchQuery = '';
+        let activeSelectedRecipe = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initCountryDropdown();
+            renderEncyclopedia();
+            initListeners();
+            setupModal();
+        });
+
+        // Peupler le menu déroulant des pays
+        function initCountryDropdown() {
+            const select = document.getElementById('country-filter-select');
+            if (!select) return;
+
+            const countries = window.GK.COUNTRIES_LIST || [];
+            countries.forEach(country => {
+                const opt = document.createElement('option');
+                opt.value = country;
+                opt.textContent = country;
+                select.appendChild(opt);
+            });
+        }
+
+        // Rendu de toutes les recettes
+        function renderEncyclopedia() {
+            const container = document.getElementById('encyclopedia-recipes-container');
+            const currentUser = window.GK.getCurrentUser();
+            if (!container || !currentUser) return;
+
+            const allRecipes = window.GK.RECIPES_DB;
+            const ownedCount = window.GK.getOwnedDistinctCount();
+            const pct = Math.round((ownedCount / allRecipes.length) * 100);
+
+            // Mise à jour de la bannière statistique
+            document.getElementById('stat-total-encyclo').textContent = `${allRecipes.length} Plats`;
+            document.getElementById('stat-user-owned').textContent = `${ownedCount} / ${allRecipes.length}`;
+            document.getElementById('stat-encyclo-pct').textContent = `${pct}%`;
+            document.getElementById('stat-countries-count').textContent = `${(window.GK.COUNTRIES_LIST || []).length} Pays`;
+
+            // Filtrage dynamique
+            const filtered = allRecipes.filter(recipe => {
+                const count = window.GK.getCardQuantity(recipe.id);
+                const isOwned = count > 0;
+
+                // Rareté
+                const matchRarity = (currentRarityFilter === 'all') || (recipe.rarity === currentRarityFilter);
+                // Pays
+                const matchCountry = (currentCountryFilter === 'all') || (recipe.origin === currentCountryFilter);
+                // Possession
+                const matchOwnership = (currentOwnershipFilter === 'all') ||
+                                       (currentOwnershipFilter === 'owned' && isOwned) ||
+                                       (currentOwnershipFilter === 'locked' && !isOwned);
+                // Recherche texte
+                const q = searchQuery.toLowerCase();
+                const matchSearch = recipe.name.toLowerCase().includes(q) ||
+                                    recipe.origin.toLowerCase().includes(q) ||
+                                    recipe.description.toLowerCase().includes(q);
+
+                return matchRarity && matchCountry && matchOwnership && matchSearch;
+            });
+
+            document.getElementById('displayed-cards-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-book-card col-span-full">
+                        <i class="fa-solid fa-magnifying-glass fa-3x text-gold mb-3"></i>
+                        <h3>Aucune recette correspondante</h3>
+                        <p>Ajustez vos filtres de recherche ou sélectionnez un autre pays.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const rarityLabels = {
+                common: 'Commune',
+                rare: 'Rare',
+                epic: 'Épique',
+                legendary: 'Légendaire',
+                mythic: 'Mythique'
+            };
+
+            container.innerHTML = filtered.map(recipe => {
+                const count = window.GK.getCardQuantity(recipe.id);
+                const isOwned = count > 0;
+
+                return `
+                    <div class="recipe-book-card rarity-card-${recipe.rarity} ${!isOwned ? 'card-locked-state' : ''}" 
+                         onclick="openDetailModal('${recipe.id}')">
+                        
+                        <!-- Rareté & État de possession en haut à gauche -->
+                        <div class="card-rarity-column">
+                            <span class="rarity-badge rarity-${recipe.rarity}">
+                                ${rarityLabels[recipe.rarity]}
+                            </span>
+                            ${isOwned 
+                                ? `<span class="card-count-badge" title="Possédé en ${count} exemplaire(s)">x${count}</span>` 
+                                : `<span class="card-locked-overlay-badge"><i class="fa-solid fa-lock"></i> Verrouillée</span>`
+                            }
+                        </div>
+
+                        <!-- Badge Pays -->
+                        <span class="country-pill-badge">
+                            <i class="fa-solid fa-earth-americas"></i> ${recipe.origin}
+                        </span>
+
+                        <div class="card-image-wrapper">
+                            <img src="${recipe.image}" alt="${recipe.name}" class="card-thumb" loading="lazy">
+                        </div>
+
+                        <div class="card-content-block">
+                            <h3 class="card-dish-title">${recipe.name}</h3>
+                            <p class="card-dish-snippet">${recipe.description}</p>
+
+                            <div class="card-meta-tags">
+                                <span><i class="fa-solid fa-clock"></i> ${recipe.time}</span>
+                                <span><i class="fa-solid fa-fire"></i> ${recipe.calories} kcal</span>
+                            </div>
+                        </div>
+
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect">
+                                <i class="fa-solid ${isOwned ? 'fa-eye' : 'fa-lock-open'}"></i> 
+                                ${isOwned ? 'Voir la recette' : 'Consulter la fiche'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function initListeners() {
+            // Rareté
+            const chips = document.querySelectorAll('.filter-chip');
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    chips.forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    currentRarityFilter = chip.getAttribute('data-filter');
+                    renderEncyclopedia();
+                });
+            });
+
+            // Barre de recherche
+            const searchInput = document.getElementById('encyclo-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value.trim();
+                    renderEncyclopedia();
+                });
+            }
+
+            // Filtre Pays
+            const countrySelect = document.getElementById('country-filter-select');
+            if (countrySelect) {
+                countrySelect.addEventListener('change', (e) => {
+                    currentCountryFilter = e.target.value;
+                    renderEncyclopedia();
+                });
+            }
+
+            // Filtre Statut
+            const ownershipSelect = document.getElementById('ownership-filter-select');
+            if (ownershipSelect) {
+                ownershipSelect.addEventListener('change', (e) => {
+                    currentOwnershipFilter = e.target.value;
+                    renderEncyclopedia();
+                });
+            }
+        }
+
+        // Modal de consultation
+        function openDetailModal(recipeId) {
+            const recipe = window.GK.RECIPES_DB.find(r => r.id === recipeId);
+            if (!recipe) return;
+
+            activeSelectedRecipe = recipe;
+            const count = window.GK.getCardQuantity(recipe.id);
+            const isOwned = count > 0;
+
+            const rarityLabels = {
+                common: 'Commune',
+                rare: 'Rare',
+                epic: 'Épique',
+                legendary: 'Légendaire',
+                mythic: 'Mythique'
+            };
+
+            document.getElementById('modal-rarity').textContent = rarityLabels[recipe.rarity];
+            document.getElementById('modal-rarity').className = `modal-rarity-badge rarity-${recipe.rarity}`;
+            
+            const statusBadge = document.getElementById('modal-status-badge');
+            if (isOwned) {
+                statusBadge.textContent = `Dans votre collection : x${count}`;
+                statusBadge.style.background = 'rgba(16, 185, 129, 0.25)';
+                statusBadge.style.color = '#10b981';
+                statusBadge.style.border = '1px solid #10b981';
+            } else {
+                statusBadge.textContent = 'Non obtenue';
+                statusBadge.style.background = 'rgba(239, 68, 68, 0.25)';
+                statusBadge.style.color = '#ef4444';
+                statusBadge.style.border = '1px solid #ef4444';
+            }
+
+            document.getElementById('modal-title').textContent = recipe.name;
+            document.getElementById('modal-origin').innerHTML = `<i class="fa-solid fa-earth-americas"></i> ${recipe.origin}`;
+            document.getElementById('modal-dish-image').src = recipe.image;
+            document.getElementById('modal-time').textContent = recipe.time;
+            document.getElementById('modal-difficulty').textContent = '★'.repeat(recipe.difficulty) + '☆'.repeat(3 - recipe.difficulty);
+            document.getElementById('modal-servings').textContent = `${recipe.servings} pers.`;
+            document.getElementById('modal-calories').textContent = `${recipe.calories} kcal`;
+            document.getElementById('modal-desc').textContent = recipe.description;
+
+            // Ingrédients
+            const ingList = document.getElementById('modal-ingredients-list');
+            ingList.innerHTML = recipe.ingredients.map(ing => `<li><i class="fa-solid fa-check text-gold"></i> ${ing}</li>`).join('');
+
+            // Étapes
+            const stepsList = document.getElementById('modal-steps-list');
+            stepsList.innerHTML = recipe.steps.map(step => `<li>${step}</li>`).join('');
+
+            // Boutons d'action dans le modal
+            const primaryBtn = document.getElementById('modal-btn-action-primary');
+            if (isOwned) {
+                primaryBtn.innerHTML = `<i class="fa-solid fa-fire-burner"></i> Cuisiner ce plat`;
+                primaryBtn.href = `cuisine.html?id=${recipe.id}`;
+            } else {
+                primaryBtn.innerHTML = `<i class="fa-solid fa-gem"></i> Tirer dans les Boosters`;
+                primaryBtn.href = `index.html`;
+            }
+
+            document.getElementById('recipe-modal').style.display = 'flex';
+        }
+
+        function setupModal() {
+            const modal = document.getElementById('recipe-modal');
+            const closeBtn = document.getElementById('modal-close-btn');
+            const tradeLinkBtn = document.getElementById('modal-btn-trade-link');
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    modal.style.display = 'none';
+                });
+            }
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.style.display = 'none';
+            });
+
+            if (tradeLinkBtn) {
+                tradeLinkBtn.addEventListener('click', () => {
+                    if (activeSelectedRecipe) {
+                        window.location.href = `trade.html?search=${encodeURIComponent(activeSelectedRecipe.name)}`;
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
