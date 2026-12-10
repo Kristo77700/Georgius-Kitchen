@@ -1,7 +1,6 @@
 /**
  * GEORGIUS KITCHEN - MOTEUR DU JEU
- * Recettes réelles du monde entier + Photographies Gastronomiques HD
- * 10 Paquets Max (Recharge 1 paquet / 10 min) + Quotas & Pity
+ * Quotas Permanents (Strict Pity) + Compte à rebours de rotation en direct
  */
 
 // ==========================================
@@ -262,22 +261,27 @@ const RECIPES_DB = [
 ];
 
 // ==========================================
-// 2. CONSTANTES DE JEU
+// 2. CONSTANTES DE JEU & ÉCONOMIE
 // ==========================================
 const STORAGE_KEY = "gk_chef_v9";
-const MAX_PACKS = 10;                     // Capacité maximale = 10 paquets (50 cartes)
+const MAX_PACKS = 10;                     // Capacité = 10 paquets max (50 cartes)
 const REFILL_INTERVAL = 10 * 60 * 1000;   // 1 paquet toutes les 10 minutes
-const PITY_LEGENDARY_MAX = 40;            // Pity Légendaire = 40 paquets
-const PITY_MYTHIC_MAX = 120;              // Pity Mythique = 120 paquets
+
+// QUOTAS PERMANENTS (PITY STRICT)
+const PITY_LEGENDARY_MAX = 40;            // 40 paquets max pour 1 Légendaire garantie
+const PITY_MYTHIC_MAX = 120;              // 120 paquets max pour 1 Mythique garantie
 
 const DEFAULT_STATE = {
     toques: 0,
     unlockedCards: ["c1", "c2"],
-    packsAvailable: 10, // Plein à 10/10 au départ
+    packsAvailable: 10,
     lastRefillTime: Date.now(),
-    legendaryPity: 0,
-    mythicPity: 0,
-    cookedCount: 0
+    legendaryPity: 0,                     // Ne se reset JAMAIS sauf si Légendaire obtenue
+    mythicPity: 0,                        // Ne se reset JAMAIS sauf si Mythique obtenue
+    cookedCount: 0,
+    favorites: [],
+    customTags: ["Coups de cœur", "Plats mijotés", "À cuisiner"],
+    recipeTags: {}
 };
 
 let playerState = loadState();
@@ -301,7 +305,7 @@ function saveState() {
 }
 
 // ==========================================
-// 3. AUDIO SYNTHÉTISÉ WEB AUDIO
+// 3. AUDIO WEB AUDIO API
 // ==========================================
 const AudioEngine = {
     ctx: null,
@@ -352,7 +356,7 @@ const AudioEngine = {
 };
 
 // ==========================================
-// 4. RATE-UP DU JOUR
+// 4. RATE-UP DU JOUR & CHRONOMÈTRE DE ROTATION
 // ==========================================
 function getDailyRateUps() {
     const today = new Date();
@@ -376,6 +380,24 @@ function getDailyRateUps() {
         mythic: { ...mythicChoice, boostPercent: mythicBoost },
         legendaries: legChoices
     };
+}
+
+// Mise à jour de l'horloge de rotation en direct jusqu'à minuit
+function updateRotationCountdown() {
+    const timerElem = document.getElementById("dailyRotationTimer");
+    if (!timerElem) return;
+
+    const now = new Date();
+    const midnight = new Date(now);
+    midnight.setHours(24, 0, 0, 0); // Prochain minuit
+
+    const diff = Math.max(0, midnight - now);
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+    const timeStr = `${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+    timerElem.innerHTML = `<span>⏱️ DANS ${timeStr}</span>`;
 }
 
 // ==========================================
@@ -432,40 +454,26 @@ function renderStaminaTimer() {
 }
 
 // ==========================================
-// 6. SYSTÈME DE TIRAGE (GACHA)
+// 6. SYSTÈME DE TIRAGE (QUOTAS PERMANENTS STRICTS)
 // ==========================================
-function rollSingleCard(guaranteeEpic = false) {
+function rollSingleCard(forceRarity = null, guaranteeEpic = false) {
     const rateUps = getDailyRateUps();
 
-    // 1. Quota Mythique (120 boosters)
-    if (playerState.mythicPity >= PITY_MYTHIC_MAX) {
-        playerState.mythicPity = 0;
-        playerState.legendaryPity = 0;
-        const mythics = RECIPES_DB.filter(r => r.rarity === "MYTHIC");
-        return mythics[Math.floor(Math.random() * mythics.length)];
-    }
+    let targetRarity = forceRarity;
 
-    // 2. Quota Légendaire (40 boosters)
-    if (playerState.legendaryPity >= PITY_LEGENDARY_MAX) {
-        playerState.legendaryPity = 0;
-        const legs = RECIPES_DB.filter(r => r.rarity === "LEGENDAIRE");
-        return legs[Math.floor(Math.random() * legs.length)];
-    }
-
-    // 3. Tirage aléatoire standard
-    const roll = Math.random() * 100;
-    let targetRarity = "COMMUN";
-
-    if (roll < 0.2) {
-        targetRarity = "MYTHIC";
-    } else if (roll < 3.7) {
-        targetRarity = "LEGENDAIRE";
-    } else if (roll < 18.7 || guaranteeEpic) {
-        targetRarity = "EPIC";
-    } else if (roll < 53.7 && !guaranteeEpic) {
-        targetRarity = "RARE";
-    } else if (!guaranteeEpic) {
-        targetRarity = "COMMUN";
+    if (!targetRarity) {
+        const roll = Math.random() * 100;
+        if (roll < 0.2) {
+            targetRarity = "MYTHIC";
+        } else if (roll < 3.7) {
+            targetRarity = "LEGENDAIRE";
+        } else if (roll < 18.7 || guaranteeEpic) {
+            targetRarity = "EPIC";
+        } else if (roll < 53.7 && !guaranteeEpic) {
+            targetRarity = "RARE";
+        } else if (!guaranteeEpic) {
+            targetRarity = "COMMUN";
+        }
     }
 
     // Boost Rate-up
@@ -484,20 +492,45 @@ function rollSingleCard(guaranteeEpic = false) {
 function openBoosterPack() {
     if (playerState.packsAvailable < 1) return;
 
+    // Consommer 1 booster et incrémenter les quotas
     playerState.packsAvailable -= 1;
     playerState.mythicPity += 1;
     playerState.legendaryPity += 1;
 
-    // 5 cartes générées (1 carte garantie Épique ou mieux)
     const cards = [];
-    cards.push(rollSingleCard(true));
-    for (let i = 0; i < 4; i++) {
-        cards.push(rollSingleCard(false));
+
+    // GESTION DU QUOTA GARANTI (PITY)
+    if (playerState.mythicPity >= PITY_MYTHIC_MAX) {
+        // QUOTA MYTHIQUE ATTEINT : Carte 1 = Mythique forcée !
+        // SEUL le quota Mythique revient à 0, le quota Légendaire reste intact !
+        cards.push(rollSingleCard("MYTHIC"));
+        playerState.mythicPity = 0;
+    } else if (playerState.legendaryPity >= PITY_LEGENDARY_MAX) {
+        // QUOTA LÉGENDAIRE ATTEINT : Carte 1 = Légendaire forcée !
+        // SEUL le quota Légendaire revient à 0, le quota Mythique reste intact !
+        cards.push(rollSingleCard("LEGENDAIRE"));
+        playerState.legendaryPity = 0;
+    } else {
+        // Carte 1 standard : 100% garantie EPIC ou supérieure
+        cards.push(rollSingleCard(null, true));
     }
 
+    // Cartes 2 à 5 : tirages normaux
+    for (let i = 0; i < 4; i++) {
+        cards.push(rollSingleCard(null, false));
+    }
+
+    // VÉRIFICATION DES RESETS INDÉPENDANTS SI OBTENTION NATURELLE DANS LE PACK :
     cards.forEach(card => {
-        if (card.rarity === "MYTHIC") playerState.mythicPity = 0;
-        if (card.rarity === "LEGENDAIRE") playerState.legendaryPity = 0;
+        // Si le joueur tire une Mythique avant le quota -> SEUL le quota mythique se reset à 0
+        if (card.rarity === "MYTHIC") {
+            playerState.mythicPity = 0;
+        }
+        // Si le joueur tire une Légendaire avant le quota -> SEUL le quota légendaire se reset à 0
+        if (card.rarity === "LEGENDAIRE") {
+            playerState.legendaryPity = 0;
+        }
+
         if (!playerState.unlockedCards.includes(card.id)) {
             playerState.unlockedCards.push(card.id);
         }
@@ -508,7 +541,7 @@ function openBoosterPack() {
 }
 
 // ==========================================
-// 7. AFFICHAGE MODAL DES 5 CARTES
+// 7. MODAL DE RÉVÉLATION DU BOOSTER
 // ==========================================
 function showRevealModal(cards) {
     const modal = document.getElementById("packRevealModal");
@@ -521,7 +554,6 @@ function showRevealModal(cards) {
     cards.forEach((card, idx) => {
         const cardElem = document.createElement("div");
         cardElem.className = `gacha-reveal-card rarity-${card.rarity.toLowerCase()}`;
-        cardElem.style.animationDelay = `${idx * 0.1}s`;
 
         cardElem.innerHTML = `
             <div class="card-img-box">
@@ -555,7 +587,7 @@ function closeRevealModal() {
 }
 
 // ==========================================
-// 8. CARTE 3D EN VEDETTE
+// 8. AFFICHAGE DE LA CARTE 3D & RATE-UP
 // ==========================================
 function setup3DCard() {
     const card = document.getElementById("floatingPreviewCard");
@@ -627,119 +659,7 @@ function renderRateUpList() {
 }
 
 // ==========================================
-// 9. LIVRE DE RECETTES (recettes.html)
-// ==========================================
-function renderRecipeBook() {
-    const grid = document.getElementById("recipeBookGrid");
-    const countDisplay = document.getElementById("unlockedCount");
-    if (!grid) return;
-
-    grid.innerHTML = "";
-    if (countDisplay) {
-        countDisplay.textContent = `${playerState.unlockedCards.length} / ${RECIPES_DB.length}`;
-    }
-
-    RECIPES_DB.forEach(recipe => {
-        const isUnlocked = playerState.unlockedCards.includes(recipe.id);
-        const card = document.createElement("div");
-        card.className = `recipe-collection-card ${isUnlocked ? 'unlocked' : 'locked'} rarity-${recipe.rarity.toLowerCase()}`;
-
-        if (isUnlocked) {
-            card.innerHTML = `
-                <img src="${recipe.image}" alt="${recipe.title}">
-                <div class="card-content">
-                    <span class="card-origin-tag">${recipe.origin}</span>
-                    <h3>${recipe.title}</h3>
-                    <p class="recipe-quote">"${recipe.quote}"</p>
-                    <a href="cuisine.html?id=${recipe.id}" class="cook-action-btn">CUISINER CE PLAT</a>
-                </div>
-            `;
-        } else {
-            card.innerHTML = `
-                <div class="card-content">
-                    <h3>RECETTE VERROUILLÉE</h3>
-                    <p>À débloquer dans les tirages de booster.</p>
-                </div>
-            `;
-        }
-        grid.appendChild(card);
-    });
-}
-
-// ==========================================
-// 10. POSTE DE CUISINE (cuisine.html)
-// ==========================================
-let currentRecipe = null;
-let currentStep = 0;
-
-function initCookingStation() {
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get("id") || playerState.unlockedCards[0] || "c1";
-    currentRecipe = RECIPES_DB.find(r => r.id === id) || RECIPES_DB[0];
-
-    const title = document.getElementById("stationTitle");
-    const origin = document.getElementById("stationOrigin");
-    const img = document.getElementById("stationImg");
-    const ingList = document.getElementById("stationIngList");
-
-    if (title) title.textContent = currentRecipe.title;
-    if (origin) origin.textContent = currentRecipe.origin;
-    if (img) img.src = currentRecipe.image;
-
-    if (ingList) {
-        ingList.innerHTML = "";
-        currentRecipe.ingredients.forEach(ing => {
-            const li = document.createElement("li");
-            li.textContent = ing;
-            ingList.appendChild(li);
-        });
-    }
-
-    currentStep = 0;
-    renderStep();
-}
-
-function renderStep() {
-    const container = document.getElementById("stepContainer");
-    const prog = document.getElementById("stationProgress");
-    if (!container || !currentRecipe) return;
-
-    const total = currentRecipe.steps.length;
-    if (prog) prog.style.width = `${(currentStep / total) * 100}%`;
-
-    if (currentStep >= total) {
-        playerState.toques += currentRecipe.toques;
-        playerState.cookedCount += 1;
-        saveState();
-
-        container.innerHTML = `
-            <div style="text-align: center; padding: 24px;">
-                <h2 style="color: #22c55e; margin-bottom: 10px;">RECETTE TERMINÉE AVEC SUCCÈS !</h2>
-                <p>Vous gagnez +${currentRecipe.toques} Toques d'Or.</p>
-                <button class="confirm-pack-btn" style="margin-top: 18px;" onclick="initCookingStation()">REFAIRE CE PLAT</button>
-            </div>
-        `;
-        return;
-    }
-
-    const step = currentRecipe.steps[currentStep];
-    container.innerHTML = `
-        <div style="background: #161c2b; padding: 24px; border-radius: 12px; border: 1px solid #232a3d;">
-            <span style="color: #fbbf24; font-size: 12px; font-weight: 800;">ÉTAPE ${currentStep + 1} / ${total}</span>
-            <p style="font-size: 15px; margin: 12px 0 20px 0; color: #f8fafc;">${step.desc}</p>
-            <button class="gacha-pull-btn" style="max-width: 100%;" onclick="advanceStep()">EXÉCUTER LE GESTE</button>
-        </div>
-    `;
-}
-
-function advanceStep() {
-    AudioEngine.playFlip();
-    currentStep++;
-    renderStep();
-}
-
-// ==========================================
-// 11. UI GLOBALE & INITIALISATION
+// 9. UI GLOBALE & BOUCLE PRINCIPALE
 // ==========================================
 function updateGlobalUI() {
     document.querySelectorAll(".toques-count").forEach(el => {
@@ -756,16 +676,16 @@ function updateGlobalUI() {
 
 document.addEventListener("DOMContentLoaded", () => {
     updateStamina();
-    setInterval(updateStamina, 1000);
+    updateRotationCountdown();
+
+    // Boucle chaque seconde : stamina + compte à rebours de rotation
+    setInterval(() => {
+        updateStamina();
+        updateRotationCountdown();
+    }, 1000);
 
     renderRateUpList();
     setup3DCard();
-    renderRecipeBook();
-
-    if (window.location.pathname.includes("cuisine.html")) {
-        initCookingStation();
-    }
-
     updateGlobalUI();
 
     const openBtn = document.getElementById("openPackBtn");
