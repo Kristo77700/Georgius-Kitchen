@@ -3,147 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Georgius Kitchen - Tirages (Pulls)</title>
+    <title>Georgius Kitchen - Tirages & Gacha Culinaire</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="dark-theme">
 
-    <!-- BARRE LATÉRALE GAUCHE -->
-    <aside class="sidebar">
-        <div>
-            <div class="brand-box">
-                <span class="brand-logo">🍳</span>
-                <span class="brand-text">GEORGIUS</span>
+    <div class="app-layout">
+        <!-- BARRE LATÉRALE PERMANENTE -->
+        <aside class="sidebar">
+            <div class="brand-logo">
+                <span class="logo-icon">🍳</span>
+                <div class="brand-text">
+                    <h1>GEORGIUS</h1>
+                    <span class="brand-sub">KITCHEN RPG</span>
+                </div>
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">🎁 Tirages (Pulls)</a></li>
-                <li><a href="recettes.html">📖 Collection</a></li>
-                <li><a href="quetes.html">🏆 Quêtes</a></li>
-                <li><a href="parametres.html">⚙️ Paramètres</a></li>
-            </ul>
-        </div>
-        <div class="user-hud">
-            <div class="hud-stat-pill">
-                <span>Toques :</span>
-                <span id="hud-toques" style="color:var(--accent);">0 👨‍🍳</span>
-            </div>
-            <div class="hud-stat-pill">
-                <span>Paquets :</span>
-                <span id="hud-packs" style="color:#2ecc71;">2 / 2</span>
-            </div>
-        </div>
-    </aside>
 
-    <!-- CONTENU PRINCIPAL -->
-    <main class="main-content">
-        <div class="pull-layout-grid">
-            
-            <!-- COLONNE GAUCHE : BANNIÈRE DE TIRAGE -->
-            <div>
-                <div class="pull-banner">
-                    <h1 class="banner-title">BANNIÈRE GASTRONOMIQUE MONDIALE</h1>
-                    <p style="color: #8b9bb0;">Invoquez des cartes recettes authentiques de toutes les cultures du monde !</p>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active">
+                    <span class="nav-icon">✨</span>
+                    <span>Tirages (Pulls)</span>
+                </a>
+                <a href="recettes.html" class="nav-item">
+                    <span class="nav-icon">📖</span>
+                    <span>Livre de Recettes</span>
+                </a>
+                <a href="cuisine.html" class="nav-item">
+                    <span class="nav-icon">👨‍🍳</span>
+                    <span>Plan de Cuisine</span>
+                </a>
+                <a href="quetes.html" class="nav-item">
+                    <span class="nav-icon">📜</span>
+                    <span>Quêtes & Défis</span>
+                </a>
+                <a href="parametres.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Paramètres</span>
+                </a>
+            </nav>
 
-                    <div class="rarity-tags">
-                        <span class="rarity-badge" style="background:var(--common); color:#fff;">Commun 45%</span>
-                        <span class="rarity-badge" style="background:var(--rare); color:#fff;">Rare 35%</span>
-                        <span class="rarity-badge" style="background:var(--epic); color:#fff;">Épique (100% / Pack)</span>
-                        <span class="rarity-badge" style="background:var(--legendary); color:#000;">Légendaire UP</span>
-                        <span class="rarity-badge" style="background:var(--mythic); color:#fff;">Mythique UP</span>
+            <div class="sidebar-footer">
+                <div class="currency-badge">
+                    <span class="curr-icon">👨‍🍳</span>
+                    <div class="curr-val">
+                        <strong class="toques-count">0</strong>
+                        <small>Toques d'Or</small>
                     </div>
+                </div>
+            </div>
+        </aside>
 
-                    <!-- VRAIE CARTE 3D EN VEDETTE AU CENTRE -->
-                    <div class="showcase-card-container">
-                        <div class="showcase-card">
-                            <span class="rarity-badge" style="background:var(--legendary); color:#000;">LÉGENDAIRE DU JOUR</span>
-                            <div class="showcase-art">🦆</div>
-                            <div>
-                                <h3 style="font-size:1.1rem; color:#fff;">Canard Laqué</h3>
-                                <p style="font-size:0.85rem; color:#8b9bb0;">Chine 🇨🇳</p>
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div class="stamina-box">
+                    <div class="stamina-header">
+                        <span>⚡ BOOSTER PACKS</span>
+                        <strong id="packStockDisplay">10 / 10</strong>
+                    </div>
+                    <div class="stamina-bar-track">
+                        <div class="stamina-bar-fill" id="staminaFill"></div>
+                    </div>
+                </div>
+
+                <div class="pity-counters">
+                    <div class="pity-pill mythic-pity">
+                        <span class="pill-dot"></span>
+                        <span>Quota Mythique :</span>
+                        <strong class="pity-mythic-count">0 / 120</strong>
+                    </div>
+                    <div class="pity-pill leg-pity">
+                        <span class="pill-dot"></span>
+                        <span>Quota Légendaire :</span>
+                        <strong class="pity-leg-count">0 / 40</strong>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ZONE CENTRALE GACHA & RATE-UP -->
+            <div class="gacha-dashboard">
+                <!-- BANNIÈRE PRINCIPALE DE TIRAGE -->
+                <section class="pull-banner-section">
+                    <div class="pull-banner">
+                        <div class="banner-top-tags">
+                            <span class="banner-badge">SAISON CULINAIRE 1</span>
+                            <div class="rarity-rates-strip">
+                                <span class="rate-tag mythic">MYTHIC 0.2%</span>
+                                <span class="rate-tag leg">LÉG. 3.5%</span>
+                                <span class="rate-tag epic">ÉPIQUE 15% (100%/PACK)</span>
                             </div>
-                            <div style="color:var(--accent); font-weight:bold; font-size:0.9rem;">+600 👨‍🍳</div>
+                        </div>
+
+                        <!-- CARTE 3D EN RELIEF INTERACTIVE -->
+                        <div class="showcase-3d-scene" id="cardScene">
+                            <div class="showcase-3d-card" id="floatingPreviewCard">
+                                <div class="showcase-card-inner">
+                                    <div class="showcase-header">
+                                        <span class="badge mythic">MYTHIQUE</span>
+                                        <span class="sparkle-icon">✦</span>
+                                    </div>
+                                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Recette Vedette" class="showcase-img" />
+                                    <h3>Bœuf Wellington Royal</h3>
+                                    <p class="showcase-quote">"L'art ultime du filet pur et de la pâte feuilletée dorée."</p>
+                                    <div class="showcase-footer">
+                                        <span class="toques-val">+1500 Toques d'or</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="banner-controls">
+                            <p class="cooldown-notice" id="packTimerDisplay">
+                                Chargement de l'énergie...
+                            </p>
+                            
+                            <button class="gacha-pull-btn" id="openPackBtn">
+                                <span>✨ OUVRIR 1 BOOSTER (5 CARTES)</span>
+                            </button>
+                            <small class="guarantee-text">⭐ 1 Carte Épique (ou supérieure) 100% GARANTIE par booster</small>
                         </div>
                     </div>
+                </section>
 
-                    <!-- COMPTE À REBOURS : 1 PACK TOUTES LES 10 MIN -->
-                    <p id="cooldown-text" style="font-weight:bold; margin-bottom:1.5rem;">Calcul de la recharge...</p>
-
-                    <!-- BOUTON INVOQUER -->
-                    <button id="btn-pull-main" class="btn-pull" onclick="triggerPull5()">
-                        📦 OUVRIR LE PAQUET (5 CARTES)
-                    </button>
-                </div>
-
-                <!-- ZONE DU RÉSULTAT DU PACK (5 CARTES) -->
-                <div id="pull-stage" style="display: none; margin-top: 2rem;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                        <h2>Cartes Obtenues :</h2>
-                        <button class="btn-pull" style="padding:8px 20px; font-size:0.95rem; background:#262f3d; color:#fff;" onclick="revealAllPulls()">Tout Révéler ⚡</button>
+                <!-- PANNEAU LATÉRAL : RATE-UP QUOTIDIEN -->
+                <aside class="rateup-panel">
+                    <div class="rateup-header">
+                        <h3>🔥 RATE-UP DU JOUR</h3>
+                        <span class="daily-timer">RÉINITIALISATION À 00:00</span>
                     </div>
-                    <div id="pull-container" class="pull-grid"></div>
-                </div>
+                    <div class="rateup-list" id="rateUpCardsContainer">
+                        <!-- Rempli par JavaScript -->
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL DE RÉVÉLATION DU BOOSTER (5 CARTES) -->
+    <div class="gacha-reveal-modal" id="packRevealModal">
+        <div class="modal-backdrop" onclick="closePackModal()"></div>
+        <div class="modal-content">
+            <div class="reveal-header">
+                <h2>✨ CONTENU DU BOOSTER ✨</h2>
+                <p>Cliquez sur les cartes pour admirer leur présentation gastronomique</p>
+            </div>
+            
+            <div class="reveal-cards-grid" id="cardsRevealGrid">
+                <!-- 5 Cartes injectées en JS -->
             </div>
 
-            <!-- COLONNE DROITE : TAUX DU JOUR & QUOTAS / PITY -->
-            <div class="right-panel">
-                
-                <!-- TAUX DU JOUR -->
-                <div class="side-card">
-                    <div class="panel-header">
-                        <h3 style="font-size: 1.05rem;">🔥 Taux Boostés du Jour</h3>
-                    </div>
-                    <p style="font-size: 0.8rem; color:#8b9bb0; margin-bottom: 12px;">
-                        Rotation dans : <span id="daily-countdown" style="color:var(--accent); font-weight:bold;">--:--:--</span>
-                    </p>
-                    <div id="daily-rateup-container">
-                        <!-- Rempli par JavaScript (1 Mythique + 3 Légendaires) -->
-                    </div>
-                </div>
-
-                <!-- QUOTAS & GARANTIES -->
-                <div class="side-card">
-                    <div class="panel-header">
-                        <h3 style="font-size: 1.05rem;">🎯 Quotas & Garanties</h3>
-                    </div>
-
-                    <!-- Quota Épique -->
-                    <div class="pity-row">
-                        <div class="pity-label">
-                            <span style="color:var(--epic);">💜 Épique par Paquet :</span>
-                            <span style="color:#2ecc71;">100% Garanti ✅</span>
-                        </div>
-                        <div class="pity-bar-bg">
-                            <div class="pity-bar-fill" style="width:100%; background:var(--epic);"></div>
-                        </div>
-                    </div>
-
-                    <!-- Pity Légendaire -->
-                    <div class="pity-row">
-                        <div class="pity-label">
-                            <span style="color:var(--legendary);">💛 Légendaire (~3 / mois) :</span>
-                            <span id="pity-leg-text">0 / 40 Packs</span>
-                        </div>
-                        <div class="pity-bar-bg">
-                            <div id="pity-leg-fill" class="pity-bar-fill" style="background:var(--legendary);"></div>
-                        </div>
-                    </div>
-
-                    <!-- Pity Mythique -->
-                    <div class="pity-row">
-                        <div class="pity-label">
-                            <span style="color:var(--mythic);">❤️ Mythique (~1 / mois) :</span>
-                            <span id="pity-myt-text">0 / 120 Packs</span>
-                        </div>
-                        <div class="pity-bar-bg">
-                            <div id="pity-myt-fill" class="pity-bar-fill" style="background:var(--mythic);"></div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
+            <button class="confirm-pack-btn" id="closeModalBtn" onclick="closePackModal()">
+                ENCAISSER ET CONTINUER
+            </button>
         </div>
-    </main>
+    </div>
 
     <script src="script.js"></script>
 </body>
