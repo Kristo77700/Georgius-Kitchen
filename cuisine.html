@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Georgius Kitchen - En Cuisine !</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -18,38 +19,83 @@
         </div>
     </header>
 
-    <div class="container" id="kitchen-container">
-        <h2 id="recipe-title">Préparation de la recette</h2>
+    <div class="container">
+        <!-- En-tête de la recette -->
+        <div class="recipe-hud">
+            <div>
+                <h2 id="recipe-title" style="margin: 0;">Chargement...</h2>
+                <p id="step-desc" style="color: #636e72; font-size: 1.1rem; margin-top: 5px;">Consigne de l'étape...</p>
+            </div>
+            <div id="step-badge" class="badge">Étape 1/3</div>
+        </div>
 
-        <!-- Plan de travail -->
-        <div class="kitchen-bench">
+        <!-- ZONE DU JEU INTERACTIF -->
+        <div id="game-stage" class="game-stage">
             
-            <!-- Étape courante -->
-            <div style="background:#f1f2f6; padding: 15px; border-radius: 10px;">
-                <h3 id="step-number" style="margin: 0; color: var(--primary);">Étape 1 sur X</h3>
-                <p id="step-instruction" style="font-size: 1.3rem; margin: 10px 0; font-weight: bold;">Instructions...</p>
-            </div>
-
-            <!-- Ratelier d'ustensiles -->
-            <h4 style="margin-top: 25px;">1. Équipez le bon matériel :</h4>
-            <div class="utensils-rack">
-                <button class="tool-btn" onclick="selectTool('knife')">🔪 Couteau d'office</button>
-                <button class="tool-btn" onclick="selectTool('bowl')">🥣 Bol & Fouet</button>
-                <button class="tool-btn" onclick="selectTool('pan')">🍳 Poêle de cuisson</button>
-                <button class="tool-btn" onclick="selectTool('pot')">🍲 Casserole d'eau</button>
-            </div>
-
-            <!-- Espace d'Action -->
-            <h4>2. Cuisinez :</h4>
-            <div class="action-zone" id="action-zone">
-                <p id="tool-warning" style="color: #d63031;">⚠️ Prenez le bon ustensile ci-dessus pour commencer cette étape !</p>
-                
-                <div id="interactive-area" style="display: none; width: 100%;">
-                    <div class="progress-bar-container">
-                        <div class="progress-bar" id="action-progress"></div>
-                    </div>
-                    <button id="interactive-btn" class="big-action-btn" onclick="performAction()">ACTION</button>
+            <!-- MINI-JEU 1 : COUPE AU COUTEAU -->
+            <div id="mini-chop" class="minigame-screen" style="display: none;">
+                <div class="hint-bar">🔪 Glissez la souris sur les traits pointillés pour trancher !</div>
+                <div class="board-container" id="board-container">
+                    <canvas id="chopCanvas" width="700" height="380"></canvas>
                 </div>
+            </div>
+
+            <!-- MINI-JEU 2 : MÉLANGE CIRCULAIRE DANS LE BOL -->
+            <div id="mini-stir" class="minigame-screen" style="display: none;">
+                <div class="hint-bar">🥣 Cliquez et faites tourner la cuillère en rond dans le bol !</div>
+                <div class="bowl-area" id="bowlArea">
+                    <div class="bowl-circle">
+                        <div id="stir-food" class="stir-food">🌀</div>
+                        <div id="spoon-tool" class="spoon-tool">🥄</div>
+                    </div>
+                </div>
+                <div class="meter-wrapper">
+                    <label>Homogénéité du mélange :</label>
+                    <div class="progress-bar-bg">
+                        <div id="stir-progress" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MINI-JEU 3 : CUISSON POÊLE AVEC GESTION DU FEU -->
+            <div id="mini-fry" class="minigame-screen" style="display: none;">
+                <div class="hint-bar">🍳 Réglez le feu et sortez le plat pile dans la ZONE VERTE !</div>
+                
+                <div class="pan-station">
+                    <div class="pan-graphic" id="pan-graphic">
+                        <div id="pan-food" class="pan-food">🥩</div>
+                        <div id="smoke-fx" class="smoke-fx">💨</div>
+                    </div>
+                    
+                    <div class="heat-controls">
+                        <span>🔥 Puissance du feu :</span>
+                        <button type="button" class="heat-btn" onclick="setHeat(1)">Doux</button>
+                        <button type="button" class="heat-btn active" onclick="setHeat(2)">Moyen</button>
+                        <button type="button" class="heat-btn" onclick="setHeat(3)">Vif</button>
+                    </div>
+                </div>
+
+                <div class="meter-wrapper">
+                    <div class="gauge-target">
+                        <div class="target-zone"></div>
+                        <div id="cook-needle" class="cook-needle"></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:#636e72; margin-top:5px;">
+                        <span>Cru</span>
+                        <span style="color:#27ae60; font-weight:bold;">PARFAIT</span>
+                        <span style="color:#c0392b; font-weight:bold;">BRÛLÉ</span>
+                    </div>
+                </div>
+
+                <button id="serve-btn" class="big-cta-btn" onclick="stopCooking()">🍽️ SERVIR MAINTENANT !</button>
+            </div>
+
+            <!-- ÉCRAN DE RÉSULTAT ÉTAPE / PLAT -->
+            <div id="step-result" class="step-result" style="display: none;">
+                <h2 id="result-title">Parfait !</h2>
+                <div id="result-stars" class="stars-display">⭐⭐⭐</div>
+                <p id="result-text" style="font-size: 1.2rem; margin: 15px 0;">Excellente découpe !</p>
+                <button id="next-step-btn" class="big-cta-btn" onclick="nextStep()">Étape Suivante ➡️</button>
             </div>
 
         </div>
