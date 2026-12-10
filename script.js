@@ -1,47 +1,49 @@
 // ==========================================
-// 1. BASE DE DONNÉES COMPLÈTE DU MONDE
+// 1. BASE DE DONNÉES DU MONDE
 // ==========================================
 const RECIPES_DB = [
-    // MYTHIQUE (Obj: ~1 par mois)
+    // MYTHIQUE
     { id: "m1", name: "Wagyu A5 & Truffes Blanches", country: "Japon 🇯🇵", rarity: "MYTHIC", icon: "👑", reward: 1500 },
-    { id: "m2", name: "Caviar Beluga Royal Impérial", country: "Monde 🌍", rarity: "MYTHIC", icon: "💎", reward: 1600 },
+    { id: "m2", name: "Caviar Beluga Impérial", country: "Monde 🌍", rarity: "MYTHIC", icon: "💎", reward: 1600 },
 
-    // LÉGENDAIRE (Obj: ~3 par mois)
+    // LÉGENDAIRE
     { id: "l1", name: "Canard Laqué de Pékin", country: "Chine 🇨🇳", rarity: "LEGENDARY", icon: "🦆", reward: 600 },
     { id: "l2", name: "Pâté en Croûte Richelieu", country: "France 🇫🇷", rarity: "LEGENDARY", icon: "🥧", reward: 650 },
     { id: "l3", name: "Fugu Sashimi d'Exception", country: "Japon 🇯🇵", rarity: "LEGENDARY", icon: "🐡", reward: 620 },
     { id: "l4", name: "Homard Bleu Thermidor", country: "France 🇫🇷", rarity: "LEGENDARY", icon: "🦞", reward: 630 },
-    { id: "l5", name: "Tajine Impérial Safran & Agneau", country: "Maroc 🇲🇦", rarity: "LEGENDARY", icon: "🍲", reward: 580 },
+    { id: "l5", name: "Tajine Impérial Safran", country: "Maroc 🇲🇦", rarity: "LEGENDARY", icon: "🍲", reward: 580 },
 
-    // ÉPIQUE (100% GARANTI PAR PACK DE 5)
-    { id: "e1", name: "Bœuf Bourguignon Traditionnel", country: "France 🇫🇷", rarity: "EPIC", icon: "🥘", reward: 250 },
-    { id: "e2", name: "Paella Valencienne aux Fruits de Mer", country: "Espagne 🇪🇸", rarity: "EPIC", icon: "🥘", reward: 260 },
+    // ÉPIQUE (100% GARANTI PAR PACK)
+    { id: "e1", name: "Bœuf Bourguignon", country: "France 🇫🇷", rarity: "EPIC", icon: "🥘", reward: 250 },
+    { id: "e2", name: "Paella Valencienne", country: "Espagne 🇪🇸", rarity: "EPIC", icon: "🥘", reward: 260 },
     { id: "e3", name: "Biryani Impérial d'Agneau", country: "Inde 🇮🇳", rarity: "EPIC", icon: "🍚", reward: 240 },
     { id: "e4", name: "Peking Duck Bao Rôti", country: "Chine 🇨🇳", rarity: "EPIC", icon: "🥟", reward: 230 },
 
     // RARE
     { id: "r1", name: "Ramen Shoyu Traditionnel", country: "Japon 🇯🇵", rarity: "RARE", icon: "🍜", reward: 100 },
     { id: "r2", name: "Tacos de Birria Mexicains", country: "Mexique 🇲🇽", rarity: "RARE", icon: "🌮", reward: 110 },
-    { id: "r3", name: "Poulet Yassa au Citron Vert", country: "Sénégal 🇸🇳", rarity: "RARE", icon: "🍗", reward: 120 },
-    { id: "r4", name: "Pad Thaï Crevettes Épicées", country: "Thaïlande 🇹🇭", rarity: "RARE", icon: "🍤", reward: 115 },
+    { id: "r3", name: "Poulet Yassa au Citron", country: "Sénégal 🇸🇳", rarity: "RARE", icon: "🍗", reward: 120 },
+    { id: "r4", name: "Pad Thaï Crevettes", country: "Thaïlande 🇹🇭", rarity: "RARE", icon: "🍤", reward: 115 },
 
     // COMMUN
-    { id: "c1", name: "Pâtes Carbonara Originales", country: "Italie 🇮🇹", rarity: "COMMON", icon: "🍝", reward: 40 },
-    { id: "c2", name: "Guacamole Doux Fait-Maison", country: "Mexique 🇲🇽", rarity: "COMMON", icon: "🥑", reward: 40 },
-    { id: "c3", name: "Omelette Tamagoyaki Roulée", country: "Japon 🇯🇵", rarity: "COMMON", icon: "🍳", reward: 45 },
+    { id: "c1", name: "Pâtes Carbonara", country: "Italie 🇮🇹", rarity: "COMMON", icon: "🍝", reward: 40 },
+    { id: "c2", name: "Guacamole Fait-Maison", country: "Mexique 🇲🇽", rarity: "COMMON", icon: "🥑", reward: 40 },
+    { id: "c3", name: "Omelette Tamagoyaki", country: "Japon 🇯🇵", rarity: "COMMON", icon: "🍳", reward: 45 },
     { id: "c4", name: "Crêpe au Beurre Salé", country: "France 🇫🇷", rarity: "COMMON", icon: "🥞", reward: 35 }
 ];
 
 // ==========================================
-// 2. ÉCONOMIE & QUOTAS MENSUELS RÉALISTES
+// 2. ÉCONOMIE DU JOUEUR (MAX 2 PACKS = 10 CARTES EN STOCK)
 // ==========================================
-const PITY_LEGENDARY_MAX = 40;  // 40 packs = ~3 par mois
-const PITY_MYTHIC_MAX = 120;    // 120 packs = ~1 par mois
+const PITY_LEGENDARY_MAX = 40;  // ~3 par mois
+const PITY_MYTHIC_MAX = 120;    // ~1 par mois
+const MAX_PACKS = 2;            // 2 paquets de 5 cartes max en réserve
+const REFILL_INTERVAL = 10 * 60 * 1000; // 1 Paquet TOUTES LES 10 MINUTES !
 
-let player = JSON.parse(localStorage.getItem('gk_chef_v6')) || {
+let player = JSON.parse(localStorage.getItem('gk_chef_v7')) || {
     toques: 0,
     unlockedCards: ["c1"],
-    cardsAvailable: 10,
+    packsAvailable: 2, // Nouveau joueur : direct au max (2 packs = 10 cartes)
     lastRefillTime: Date.now(),
     legendaryPity: 0,
     mythicPity: 0,
@@ -49,22 +51,22 @@ let player = JSON.parse(localStorage.getItem('gk_chef_v6')) || {
 };
 
 function saveState() {
-    localStorage.setItem('gk_chef_v6', JSON.stringify(player));
+    localStorage.setItem('gk_chef_v7', JSON.stringify(player));
     updateSidebarHUD();
     updatePityUI();
 }
 
 function updateSidebarHUD() {
     const toquesEl = document.getElementById('hud-toques');
-    const cardsEl = document.getElementById('hud-cards');
+    const packsEl = document.getElementById('hud-packs');
     if (toquesEl) toquesEl.innerText = player.toques + " 👨‍🍳";
-    if (cardsEl) cardsEl.innerText = `${player.cardsAvailable} / 10`;
+    if (packsEl) packsEl.innerText = `${player.packsAvailable} / ${MAX_PACKS}`;
 
     const pullBtn = document.getElementById('btn-pull-main');
     if (pullBtn) {
-        pullBtn.disabled = player.cardsAvailable < 5;
-        pullBtn.innerText = player.cardsAvailable < 5 
-            ? "Cartes insuffisantes (Il en faut 5)" 
+        pullBtn.disabled = player.packsAvailable < 1;
+        pullBtn.innerText = player.packsAvailable < 1 
+            ? "Aucun Paquet (En attente de recharge)" 
             : "📦 OUVRIR LE PAQUET (5 CARTES)";
     }
 }
@@ -85,28 +87,29 @@ function updatePityUI() {
     }
 }
 
-// RECHARGE DES CARTES (1 carte toutes les 6 minutes = 10 max / heure)
+// ==========================================
+// 3. RECHARGE : 1 PAQUET TOUTES LES 10 MINUTES
+// ==========================================
 function tickRechargeTimer() {
-    const REFILL_COOLDOWN = 6 * 60 * 1000;
     const now = Date.now();
     const elapsed = now - player.lastRefillTime;
 
-    if (player.cardsAvailable < 10 && elapsed >= REFILL_COOLDOWN) {
-        player.cardsAvailable++;
+    if (player.packsAvailable < MAX_PACKS && elapsed >= REFILL_INTERVAL) {
+        player.packsAvailable++;
         player.lastRefillTime = now;
         saveState();
     }
 
     const timerBadge = document.getElementById('cooldown-text');
     if (timerBadge) {
-        if (player.cardsAvailable >= 10) {
-            timerBadge.innerText = "⚡ Stock de Cartes au MAXIMUM (10/10)";
+        if (player.packsAvailable >= MAX_PACKS) {
+            timerBadge.innerText = "⚡ Stock de Paquets au MAXIMUM (2/2)";
             timerBadge.style.color = "#2ecc71";
         } else {
-            const left = REFILL_COOLDOWN - (elapsed % REFILL_COOLDOWN);
+            const left = REFILL_INTERVAL - (elapsed % REFILL_INTERVAL);
             const m = Math.floor(left / 60000);
             const s = Math.floor((left % 60000) / 1000);
-            timerBadge.innerText = `⏳ +1 Carte disponible dans : ${m}m ${s < 10 ? '0' : ''}${s}s`;
+            timerBadge.innerText = `⏳ +1 Paquet dans : ${m}m ${s < 10 ? '0' : ''}${s}s`;
             timerBadge.style.color = "var(--accent)";
         }
     }
@@ -114,24 +117,20 @@ function tickRechargeTimer() {
 setInterval(tickRechargeTimer, 1000);
 
 // ==========================================
-// 3. TAUX DU JOUR (ROTATION JOURNALIÈRE)
+// 4. TAUX DU JOUR (ROTATION AUTOMATIQUE)
 // ==========================================
 let dailyBoosted = { mythic: null, legendaries: [] };
 
-function getDailySeed() {
-    const d = new Date();
-    return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-}
-
 function calculateDailyBoosts() {
-    const seed = getDailySeed();
+    const d = new Date();
+    const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
     
-    // 1 MYTHIQUE DU JOUR (Boost entre +0.1% et +1.0%)
+    // 1 MYTHIQUE DU JOUR (+0.1% à +1.0%)
     const mythics = RECIPES_DB.filter(r => r.rarity === "MYTHIC");
     const pickedMythic = mythics[seed % mythics.length];
     const mythicBoost = ((seed % 10) / 10 + 0.1).toFixed(1);
 
-    // 3 LÉGENDAIRES DU JOUR (Boost entre +1.0% et +10.0%)
+    // 3 LÉGENDAIRES DU JOUR (+1.0% à +10.0%)
     const legendaries = RECIPES_DB.filter(r => r.rarity === "LEGENDARY");
     const pickedLegendaries = [];
     for (let i = 0; i < 3; i++) {
@@ -192,17 +191,17 @@ function tickDailyReset() {
 setInterval(tickDailyReset, 1000);
 
 // ==========================================
-// 4. TIRAGES AVEC QUOTAS RÉALISTES
+// 5. OUVERTURE D'UN PACK (100% ÉPIQUE GARANTI)
 // ==========================================
 let currentDrawnCards = [];
 
 function triggerPull5() {
-    if (player.cardsAvailable < 5) {
-        alert("Pas assez de cartes disponibles !");
+    if (player.packsAvailable < 1) {
+        alert("Aucun paquet disponible !");
         return;
     }
 
-    player.cardsAvailable -= 5;
+    player.packsAvailable--;
     player.lastRefillTime = Date.now();
     player.legendaryPity++;
     player.mythicPity++;
@@ -213,17 +212,17 @@ function triggerPull5() {
     for (let i = 0; i < 5; i++) {
         let forcedRarity = null;
 
-        // PITY MYTHIQUE (Garanti à 120 Packs = ~1 par mois)
+        // PITY MYTHIQUE (120 Packs = ~1 par mois)
         if (player.mythicPity >= PITY_MYTHIC_MAX) {
             forcedRarity = "MYTHIC";
             player.mythicPity = 0;
         }
-        // PITY LÉGENDAIRE (Garanti à 40 Packs = ~3 par mois)
+        // PITY LÉGENDAIRE (40 Packs = ~3 par mois)
         else if (player.legendaryPity >= PITY_LEGENDARY_MAX && i === 4) {
             forcedRarity = "LEGENDARY";
             player.legendaryPity = 0;
         }
-        // QUOTA ÉPIQUE OBLIGATOIRE (100% garanti par paquet)
+        // QUOTA ÉPIQUE OBLIGATOIRE (100% garanti par pack !)
         else if (i === 4 && !hasEpicOrBetter) {
             forcedRarity = "EPIC";
         }
@@ -231,8 +230,8 @@ function triggerPull5() {
         let rarity = forcedRarity;
         if (!rarity) {
             const roll = Math.random() * 100;
-            const mythicProb = 0.15 + (parseFloat(dailyBoosted.mythic.boost) * 0.1); // ~0.25%
-            const legProb = 1.8; // ~1.8%
+            const mythicProb = 0.15 + (parseFloat(dailyBoosted.mythic.boost) * 0.1);
+            const legProb = 1.8;
 
             if (roll < mythicProb) rarity = "MYTHIC";
             else if (roll < mythicProb + legProb) rarity = "LEGENDARY";
@@ -247,15 +246,11 @@ function triggerPull5() {
 
         let pickedCard = null;
         if (rarity === "MYTHIC") {
-            pickedCard = (Math.random() < 0.75) 
-                ? dailyBoosted.mythic 
-                : RECIPES_DB.filter(r => r.rarity === "MYTHIC")[0];
-            player.mythicPity = 0; // Réinitialise la pity si tombé avant
+            pickedCard = (Math.random() < 0.75) ? dailyBoosted.mythic : RECIPES_DB.filter(r => r.rarity === "MYTHIC")[0];
+            player.mythicPity = 0;
         } else if (rarity === "LEGENDARY") {
-            pickedCard = (Math.random() < 0.75) 
-                ? dailyBoosted.legendaries[Math.floor(Math.random() * dailyBoosted.legendaries.length)]
-                : RECIPES_DB.filter(r => r.rarity === "LEGENDARY")[0];
-            player.legendaryPity = 0; // Réinitialise la pity si tombé avant
+            pickedCard = (Math.random() < 0.75) ? dailyBoosted.legendaries[Math.floor(Math.random() * dailyBoosted.legendaries.length)] : RECIPES_DB.filter(r => r.rarity === "LEGENDARY")[0];
+            player.legendaryPity = 0;
         } else {
             const pool = RECIPES_DB.filter(r => r.rarity === rarity);
             pickedCard = pool[Math.floor(Math.random() * pool.length)];
