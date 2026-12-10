@@ -8,52 +8,45 @@
 </head>
 <body>
 
-    <header>
-        <a href="index.html" class="brand">🍳 GEORGIUS KITCHEN</a>
-        <nav>
-            <a href="index.html">🎁 Tirages (Pulls)</a>
-            <a href="recettes.html">📖 Collection</a>
-            <a href="quetes.html">🏆 Quêtes</a>
-            <a href="parametres.html" class="active">⚙️ Paramètres</a>
-        </nav>
-        <div class="hud">
-            <div class="hud-item" id="hud-toques">0 👨‍🍳</div>
-        </div>
-    </header>
-
-    <div class="container" style="max-width: 600px;">
-        <h2 style="margin-bottom: 1.5rem;">⚙️ Paramètres & Sauvegarde</h2>
-
-        <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:25px;">
-            <div style="margin-bottom: 25px;">
-                <h3 style="margin-bottom: 8px;">Gestion des Données</h3>
-                <p style="color:#8b949e; font-size:0.9rem; margin-bottom:15px;">
-                    Vous pouvez réinitialiser l'ensemble de vos cartes, boosters et toques pour repartir de zéro.
-                </p>
-                <button class="btn btn-danger" onclick="hardReset()">
-                    ⚠️ Effacer la sauvegarde et recommencer
-                </button>
+    <aside class="sidebar">
+        <div>
+            <div class="brand-box">
+                <span class="brand-logo">🍳</span>
+                <span class="brand-text">GEORGIUS</span>
             </div>
-
-            <hr style="border:0; border-top:1px solid #30363d; margin: 25px 0;">
-
-            <div>
-                <h3 style="margin-bottom: 8px;">À Propos du Jeu</h3>
-                <p style="color:#8b949e; font-size:0.9rem;">
-                    Georgius Kitchen est un jeu de cuisine et de collection de recettes inspiré du système de tirage WikiMaster.
-                </p>
+            <ul class="nav-links">
+                <li><a href="index.html">🎁 Tirages (Pulls)</a></li>
+                <li><a href="recettes.html">📖 Collection</a></li>
+                <li><a href="quetes.html">🏆 Quêtes</a></li>
+                <li><a href="parametres.html" class="active">⚙️ Paramètres</a></li>
+            </ul>
+        </div>
+        <div class="user-hud">
+            <div class="hud-stat-pill">
+                <span>Toques :</span>
+                <span id="hud-toques" style="color:var(--accent);">0 👨‍🍳</span>
+            </div>
+            <div class="hud-stat-pill">
+                <span>Cartes dispo :</span>
+                <span id="hud-cards" style="color:#2ecc71;">10 / 10</span>
             </div>
         </div>
-    </div>
+    </aside>
+
+    <main class="main-content" style="max-width: 700px;">
+        <h2 style="margin-bottom: 1.5rem;">⚙️ Paramètres du Jeu</h2>
+
+        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:25px;">
+            <h3 style="margin-bottom:10px;">Gestion des Données</h3>
+            <p style="color:#8b9bb0; font-size:0.9rem; margin-bottom:20px;">
+                Réinitialisez entièrement votre partie si vous souhaitez recommencer à zéro avec 10 cartes de tirage.
+            </p>
+            <button class="btn-pull" style="background:#e74c3c; color:#fff;" onclick="if(confirm('Effacer toute votre progression ?')){localStorage.removeItem('gk_chef_v5'); location.href='index.html';}">
+                ⚠️ Réinitialiser Sauvegarde
+            </button>
+        </div>
+    </main>
 
     <script src="script.js"></script>
-    <script>
-        function hardReset() {
-            if (confirm("Êtes-vous sûr de vouloir tout réinitialiser ? Toutes vos cartes seront perdues !")) {
-                localStorage.removeItem('gk_game_save');
-                window.location.href = "index.html";
-            }
-        }
-    </script>
 </body>
 </html>
