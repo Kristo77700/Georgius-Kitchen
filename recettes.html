@@ -8,39 +8,50 @@
 </head>
 <body>
 
-    <header>
-        <a href="index.html" class="brand">🍳 GEORGIUS KITCHEN</a>
-        <nav>
-            <a href="index.html">🎁 Tirages (Pulls)</a>
-            <a href="recettes.html" class="active">📖 Collection</a>
-            <a href="quetes.html">🏆 Quêtes</a>
-            <a href="parametres.html">⚙️ Paramètres</a>
-        </nav>
-        <div class="hud">
-            <div class="hud-item" id="hud-toques">0 👨‍🍳</div>
-            <div class="hud-item">📦 Boosters : <span id="hud-boosters">2/2</span></div>
+    <aside class="sidebar">
+        <div>
+            <div class="brand-box">
+                <span class="brand-logo">🍳</span>
+                <span class="brand-text">GEORGIUS</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">🎁 Tirages (Pulls)</a></li>
+                <li><a href="recettes.html" class="active">📖 Collection</a></li>
+                <li><a href="quetes.html">🏆 Quêtes</a></li>
+                <li><a href="parametres.html">⚙️ Paramètres</a></li>
+            </ul>
         </div>
-    </header>
+        <div class="user-hud">
+            <div class="hud-stat-pill">
+                <span>Toques :</span>
+                <span id="hud-toques" style="color:var(--accent);">0 👨‍🍳</span>
+            </div>
+            <div class="hud-stat-pill">
+                <span>Cartes dispo :</span>
+                <span id="hud-cards" style="color:#2ecc71;">10 / 10</span>
+            </div>
+        </div>
+    </aside>
 
-    <div class="container">
+    <main class="main-content">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem;">
             <h2>📖 Livre de Recettes Débloquées</h2>
-            <div class="hud-item">Cartes Découvertes : <span id="collection-count">0 / 15</span></div>
+            <div style="background:#161c24; border:1px solid var(--border); padding:8px 18px; border-radius:20px; font-weight:bold;">
+                Possédées : <span id="collection-total" style="color:var(--accent);">0 / 15</span>
+            </div>
         </div>
 
-        <!-- FILTRES DE RARETÉ -->
-        <div class="filters">
-            <button class="filter-btn active" onclick="filterRarity('ALL')">Toutes</button>
-            <button class="filter-btn" onclick="filterRarity('COMMON')">Commune</button>
-            <button class="filter-btn" onclick="filterRarity('RARE')">Rare</button>
-            <button class="filter-btn" onclick="filterRarity('EPIC')">Épique</button>
-            <button class="filter-btn" onclick="filterRarity('LEGENDARY')">Légendaire</button>
-            <button class="filter-btn" onclick="filterRarity('MYTHIC')">Mythique</button>
+        <div style="display:flex; gap:10px; margin-bottom:1.5rem; flex-wrap:wrap;">
+            <button class="rarity-badge filter-btn active" style="background:#262f3d; color:#fff; cursor:pointer;" onclick="filterRarity('ALL', this)">Toutes</button>
+            <button class="rarity-badge filter-btn" style="background:var(--common); color:#fff; cursor:pointer;" onclick="filterRarity('COMMON', this)">Commune</button>
+            <button class="rarity-badge filter-btn" style="background:var(--rare); color:#fff; cursor:pointer;" onclick="filterRarity('RARE', this)">Rare</button>
+            <button class="rarity-badge filter-btn" style="background:var(--epic); color:#fff; cursor:pointer;" onclick="filterRarity('EPIC', this)">Épique</button>
+            <button class="rarity-badge filter-btn" style="background:var(--legendary); color:#000; cursor:pointer;" onclick="filterRarity('LEGENDARY', this)">Légendaire</button>
+            <button class="rarity-badge filter-btn" style="background:var(--mythic); color:#fff; cursor:pointer;" onclick="filterRarity('MYTHIC', this)">Mythique</button>
         </div>
 
-        <!-- GRILLE DE CARTES -->
-        <div id="collection-grid" class="pull-results-grid"></div>
-    </div>
+        <div id="collection-grid" class="pull-grid"></div>
+    </main>
 
     <script src="script.js"></script>
 </body>
