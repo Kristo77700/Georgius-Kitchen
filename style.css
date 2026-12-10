@@ -1,28 +1,29 @@
 :root {
-    --primary: #ff6b6b;
-    --secondary: #feca57;
-    --dark: #2d3436;
-    --light: #f7f1e3;
-    --success: #1dd1a1;
-    --heat: #ff7675;
+    --primary: #e67e22;
+    --secondary: #f1c40f;
+    --dark: #2c3e50;
+    --light: #f8f9fa;
+    --success: #2ecc71;
+    --danger: #e74c3c;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: var(--light);
+    background-color: #f0f2f5;
     color: var(--dark);
+    user-select: none;
 }
 
 header {
-    background-color: var(--primary);
+    background-color: #d35400;
     color: white;
     padding: 1rem 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
 
 nav a {
@@ -30,20 +31,24 @@ nav a {
     text-decoration: none;
     margin: 0 15px;
     font-weight: bold;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+}
+
+nav a:hover {
+    color: var(--secondary);
 }
 
 .stats {
-    background: rgba(0,0,0,0.2);
-    padding: 8px 15px;
-    border-radius: 20px;
+    background: rgba(0,0,0,0.25);
+    padding: 8px 18px;
+    border-radius: 30px;
     font-weight: bold;
 }
 
 .container {
-    max-width: 1000px;
+    max-width: 900px;
     margin: 2rem auto;
-    padding: 0 1rem;
+    padding: 0 15px;
 }
 
 .grid {
@@ -54,10 +59,13 @@ nav a {
 
 .card {
     background: white;
-    border-radius: 10px;
-    padding: 20px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
     border-top: 5px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 button {
@@ -69,7 +77,7 @@ button {
     cursor: pointer;
     font-weight: bold;
     font-size: 1rem;
-    transition: transform 0.1s;
+    transition: all 0.15s ease;
 }
 
 button:active {
@@ -77,75 +85,235 @@ button:active {
 }
 
 button:disabled {
-    background-color: #b2bec3;
+    background: #bdc3c7 !important;
     cursor: not-allowed;
 }
 
-/* PLAN DE TRAVAIL INTERACTIF */
-.kitchen-bench {
+/* ZONE DE JEU RÉEL */
+.recipe-hud {
     background: white;
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-    text-align: center;
-}
-
-.utensils-rack {
+    padding: 20px 25px;
+    border-radius: 14px 14px 0 0;
     display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin: 20px 0;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #edeff2;
 }
 
-.tool-btn {
-    background: #dfe6e9;
-    color: #2d3436;
-    border: 3px solid transparent;
-    padding: 15px 25px;
-    border-radius: 12px;
-    font-size: 1.2rem;
-    cursor: pointer;
+.badge {
+    background: #fdf2e9;
+    color: var(--primary);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 800;
 }
 
-.tool-btn.active {
-    border-color: var(--primary);
-    background: #ffeaa7;
-}
-
-.action-zone {
-    border: 3px dashed #b2bec3;
-    background: #fdfefe;
-    border-radius: 12px;
-    padding: 30px;
-    margin: 25px 0;
-    min-height: 180px;
+.game-stage {
+    background: #ffffff;
+    min-height: 480px;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
-.progress-bar-container {
-    width: 80%;
-    height: 25px;
-    background-color: #eee;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 15px 0;
-    border: 2px solid #ccc;
+.minigame-screen {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.progress-bar {
+.hint-bar {
+    background: #ebf5fb;
+    color: #2980b9;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+
+/* JEU 1 : PLANCHE À DÉCOUPER */
+.board-container {
+    background: #e0a96d;
+    border: 8px solid #b87333;
+    border-radius: 18px;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.15), 0 8px 16px rgba(0,0,0,0.1);
+    cursor: crosshair;
+}
+
+canvas {
+    display: block;
+}
+
+/* JEU 2 : BOL ET REMUAGE */
+.bowl-area {
+    margin: 15px 0;
+}
+
+.bowl-circle {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ecf0f1 60%, #bdc3c7 100%);
+    border: 12px solid #7f8c8d;
+    box-shadow: inset 0 10px 20px rgba(0,0,0,0.15), 0 10px 20px rgba(0,0,0,0.1);
+    position: relative;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bowl-circle:active {
+    cursor: grabbing;
+}
+
+.stir-food {
+    font-size: 5rem;
+    transition: transform 0.1s linear;
+}
+
+.spoon-tool {
+    position: absolute;
+    font-size: 4rem;
+    pointer-events: none;
+    top: 20px;
+    right: 20px;
+    transition: transform 0.05s ease;
+}
+
+/* JEU 3 : CUISSON POÊLE */
+.pan-station {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.pan-graphic {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, #34495e 65%, #1a252f 100%);
+    border: 14px solid #7f8c8d;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.pan-food {
+    font-size: 5rem;
+    transition: transform 0.3s;
+}
+
+.smoke-fx {
+    position: absolute;
+    top: -20px;
+    font-size: 2.5rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.heat-controls {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.heat-btn {
+    background: #ecf0f1;
+    color: var(--dark);
+    padding: 8px 16px;
+}
+
+.heat-btn.active {
+    background: #e74c3c;
+    color: white;
+}
+
+/* JAUGES DE TIMING ET PROGRESSION */
+.meter-wrapper {
+    width: 80%;
+    max-width: 450px;
+    margin: 20px 0;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 24px;
+    background: #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-bar-fill {
     width: 0%;
     height: 100%;
-    background-color: var(--success);
-    transition: width 0.2s;
+    background: var(--success);
+    transition: width 0.1s linear;
 }
 
-.big-action-btn {
-    font-size: 1.4rem;
-    padding: 15px 40px;
-    background-color: var(--secondary);
-    color: var(--dark);
-    box-shadow: 0 4px 0 #e1b12c;
+.gauge-target {
+    width: 100%;
+    height: 35px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #cbd5e1;
+}
+
+.target-zone {
+    position: absolute;
+    left: 65%;
+    width: 20%;
+    height: 100%;
+    background: #a8e6cf;
+    border-left: 3px dashed #27ae60;
+    border-right: 3px dashed #27ae60;
+}
+
+.cook-needle {
+    position: absolute;
+    left: 0%;
+    top: 0;
+    width: 8px;
+    height: 100%;
+    background: #2c3e50;
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+
+.big-cta-btn {
+    background: #27ae60;
+    font-size: 1.3rem;
+    padding: 16px 40px;
+    border-radius: 35px;
+    box-shadow: 0 6px 18px rgba(39, 174, 96, 0.35);
+}
+
+.big-cta-btn:hover {
+    background: #219d55;
+}
+
+/* RÉSULTAT */
+.step-result {
+    text-align: center;
+    padding: 40px;
+}
+
+.stars-display {
+    font-size: 3.5rem;
+    margin: 15px 0;
 }
