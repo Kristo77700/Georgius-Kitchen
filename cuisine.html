@@ -1,110 +1,557 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Georgius Kitchen - Plan de Cuisine Interactif</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cuisine du Chef | Georgius Kitchen</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .kitchen-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    /* PLAN DE TRAVAIL CENTRAL */
+    .station-panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-glow, rgba(255, 255, 255, 0.15));
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .station-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 16px;
+    }
+
+    .station-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .station-dish-hero {
+      display: flex;
+      gap: 20px;
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .station-dish-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.25);
+    }
+
+    .station-dish-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .station-dish-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .station-dish-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+
+    .ingredients-box {
+      background: rgba(2, 6, 23, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .ingredients-box h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .ingredients-checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .ingredient-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #f1f5f9;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* BARRE DE CUISSON & ACTIONS */
+    .cook-progress-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 14px;
+      background: rgba(2, 6, 23, 0.8);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #ff2a55);
+      box-shadow: 0 0 15px rgba(255, 42, 85, 0.8);
+      transition: width 0.1s linear;
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .btn-cook-action {
+      background: linear-gradient(135deg, #f59e0b, #ff2a55);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 25px rgba(255, 42, 85, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn-cook-action:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+      box-shadow: 0 12px 30px rgba(255, 42, 85, 0.5);
+    }
+
+    .btn-cook-action:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      filter: grayscale(40%);
+    }
+
+    /* SÉLECTEUR DE RECETTES À DROITE */
+    .recipes-picker-panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 700px;
+    }
+
+    .recipes-picker-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #fff;
+      margin: 0 0 4px 0;
+    }
+
+    .recipes-picker-header p {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin: 0;
+    }
+
+    .unlocked-recipes-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .unlocked-recipe-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .unlocked-recipe-item:hover {
+      background: rgba(30, 41, 59, 0.8);
+      border-color: #f59e0b;
+      transform: translateX(4px);
+    }
+
+    .unlocked-recipe-item.active {
+      border-color: #ff2a55;
+      background: rgba(255, 42, 85, 0.15);
+      box-shadow: 0 0 15px rgba(255, 42, 85, 0.2);
+    }
+
+    .unlocked-recipe-item img {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .unlocked-recipe-item .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .unlocked-recipe-item .item-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .unlocked-recipe-item .item-sub {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    .unlocked-recipe-item .item-reward {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #f59e0b;
+    }
+
+    @media (max-width: 992px) {
+      .kitchen-layout { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body class="dark-theme">
+<body>
 
-    <div class="app-layout">
-        <!-- BARRE LATÉRALE PERMANENTE (SIDEBAR) -->
-        <aside class="sidebar">
-            <div class="brand-logo">
-                <div class="brand-badge-icon">G</div>
-                <div class="brand-text">
-                    <h1>GEORGIUS</h1>
-                    <span class="brand-sub">KITCHEN RPG</span>
-                </div>
-            </div>
-
-            <nav class="nav-menu">
-                <a href="index.html" class="nav-item">
-                    <span class="nav-tag">PULLS</span>
-                    <span>Tirages Booster</span>
-                </a>
-                <a href="recettes.html" class="nav-item">
-                    <span class="nav-tag">LIVRE</span>
-                    <span>Recettes du Monde</span>
-                </a>
-                <a href="cuisine.html" class="nav-item active">
-                    <span class="nav-tag">POSTE</span>
-                    <span>Plan de Cuisine</span>
-                </a>
-                <a href="quetes.html" class="nav-item">
-                    <span class="nav-tag">DÉFIS</span>
-                    <span>Quêtes & Événements</span>
-                </a>
-                <a href="parametres.html" class="nav-item">
-                    <span class="nav-tag">RÉGLAGES</span>
-                    <span>Paramètres</span>
-                </a>
-            </nav>
-
-            <div class="sidebar-footer">
-                <div class="currency-badge">
-                    <span class="curr-pill">TOQUES</span>
-                    <div class="curr-val">
-                        <strong class="toques-count">0</strong>
-                        <small>Économie Culinaire</small>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-        <!-- ZONE DE PRÉPARATION CULINAIRE -->
-        <main class="main-content">
-            <header class="topbar">
-                <div>
-                    <h2 style="font-size: 22px; font-weight: 800; color: #fff;">POSTE DE CUISINE DU CHEF</h2>
-                    <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
-                        Exécutez chaque geste technique avec rigueur pour remporter vos Toques d'Or.
-                    </p>
-                </div>
-
-                <div class="stamina-box" style="min-width: 220px;">
-                    <div class="stamina-header">
-                        <span>AVANCEMENT DE LA RECETTE</span>
-                    </div>
-                    <div class="stamina-bar-track">
-                        <div class="stamina-bar-fill" id="stationProgress" style="width: 0%; background: linear-gradient(90deg, #f59e0b, #ea580c);"></div>
-                    </div>
-                </div>
-            </header>
-
-            <!-- POSTE DE TRAVAIL -->
-            <div style="display: grid; grid-template-columns: 360px 1fr; gap: 28px; margin-top: 10px;">
-                <!-- FICHE RECETTE EN COURS -->
-                <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column;">
-                    <div style="height: 220px; width: 100%; position: relative; overflow: hidden;">
-                        <img id="stationImg" src="" alt="Plat en cours" style="width: 100%; height: 100%; object-fit: cover;">
-                        <span id="stationOrigin" style="position: absolute; bottom: 12px; left: 12px; background: rgba(0,0,0,0.8); color: var(--accent-gold); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 4px; text-transform: uppercase;">
-                            ORIGINE
-                        </span>
-                    </div>
-
-                    <div style="padding: 20px;">
-                        <h3 id="stationTitle" style="font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 14px;">Titre de la recette</h3>
-                        
-                        <h4 style="font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">
-                            Ingrédients Nécessaires :
-                        </h4>
-                        <ul id="stationIngList" style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-secondary);">
-                            <!-- Rempli en JS -->
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- ZONE D'EXÉCUTION DES ÉTAPES -->
-                <div style="display: flex; flex-direction: column; justify-content: center;" id="stepContainer">
-                    <!-- Rempli en JS avec le descripteur d'étape et le bouton d'action -->
-                </div>
-            </div>
-        </main>
+  <!-- ==========================================
+       BARRE LATÉRALE PERMANENTE UNIFIÉE
+       ========================================== -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">👨‍🍳</span>
+      <div class="logo-text">
+        <h2>GEORGIUS</h2>
+        <span class="sub">KITCHEN</span>
+      </div>
     </div>
 
-    <script src="script.js"></script>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🎴</span>
+        <span>Tirages</span>
+      </a>
+      <a href="recettes.html" class="nav-item">
+        <span class="nav-icon">📖</span>
+        <span>Livre de Recettes</span>
+      </a>
+      <a href="cuisine.html" class="nav-item active">
+        <span class="nav-icon">🍳</span>
+        <span>La Cuisine</span>
+      </a>
+      <a href="quetes.html" class="nav-item">
+        <span class="nav-icon">📜</span>
+        <span>Quêtes du Chef</span>
+      </a>
+      <a href="profil.html" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Profil</span>
+      </a>
+      <a href="parametres.html" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span>Paramètres</span>
+      </a>
+    </nav>
+
+    <!-- WIDGET PROFIL SYNCHRONISÉ EN BAS -->
+    <div class="sidebar-user-card">
+      <div class="user-avatar-badge" id="sidebarUserAvatar">👨‍🍳</div>
+      <div class="user-info-text">
+        <div class="user-pseudo" id="sidebarUserName">Chef</div>
+        <div class="user-status"><span class="status-dot"></span> Connecté</div>
+      </div>
+      <button class="btn-logout" title="Se déconnecter" onclick="GK_AUTH.logout()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==========================================
+       CONTENU PRINCIPAL : LA CUISINE
+       ========================================== -->
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>🍳 Le Piano de Cuisson du Chef</h1>
+        <p>Préparez vos recettes débloquées et récoltez des Toques d'Or 👨‍🍳 pour bâtir votre renommée</p>
+      </div>
+      <div class="topbar-currency">
+        <div class="currency-badge">
+          <span class="badge-label">Boosters Prêts</span>
+          <span class="badge-val" id="sidebarPacks">10/10</span>
+        </div>
+        <div class="currency-badge">
+          <span class="badge-label">Toques d'Or</span>
+          <span class="badge-val" id="topbarToques">0 👨‍🍳</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="kitchen-layout">
+
+      <!-- POSTE DE CUISSON ACTIF -->
+      <section class="station-panel">
+        <div class="station-header">
+          <h2>🔥 Poste de Cuisson Actif</h2>
+          <span class="card-rarity-pill" id="activeDishRarity">MYTHIQUE</span>
+        </div>
+
+        <div class="station-dish-hero">
+          <img src="" alt="Recette en préparation" class="station-dish-img" id="activeDishImg">
+          <div class="station-dish-info">
+            <h3 class="station-dish-title" id="activeDishName">Sélectionnez une recette</h3>
+            <p class="station-dish-sub" id="activeDishMeta">Origine • Temps de cuisson</p>
+            <div style="font-size:0.85rem; font-weight:800; color:#f59e0b;" id="activeDishReward">+0 Toques d'Or</div>
+          </div>
+        </div>
+
+        <!-- LISTE DES INGRÉDIENTS REQUIS -->
+        <div class="ingredients-box">
+          <h4>Ingrédients Sélectionnés & Préparés</h4>
+          <div class="ingredients-checklist" id="activeDishIngredients">
+            <!-- Ingrédients injectés dynamiquement -->
+          </div>
+        </div>
+
+        <!-- BARRE DE PROGRESSION & ACTION -->
+        <div class="cook-progress-wrapper">
+          <div class="progress-label-row">
+            <span id="cookStatusText">En attente des ordres du Chef...</span>
+            <span id="cookTimerPct">0%</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="cookProgressBar"></div>
+          </div>
+        </div>
+
+        <button class="btn-cook-action" id="btnStartCooking" onclick="startCookingDish()">
+          <span>🔥 Lancer la Cuisson au Feu Sacré</span>
+        </button>
+      </section>
+
+      <!-- PANNEAU DES RECETTES DISPONIBLES À CUISINER -->
+      <aside class="recipes-picker-panel">
+        <div class="recipes-picker-header">
+          <h3>📖 Vos Recettes Débloquées</h3>
+          <p>Sélectionnez un plat pour l'envoyer au poste de travail</p>
+        </div>
+
+        <div class="unlocked-recipes-scroll" id="kitchenRecipesList">
+          <!-- Liste des cartes possédées -->
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    let currentSelectedRecipe = null;
+    let isCookingInProgress = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initKitchenView();
+    });
+
+    function initKitchenView() {
+      const unlocked = RECIPES_DB.filter(r => (gkState.unlockedCards || []).includes(r.id));
+      const listContainer = document.getElementById('kitchenRecipesList');
+      if (!listContainer) return;
+
+      listContainer.innerHTML = '';
+
+      if (unlocked.length === 0) {
+        listContainer.innerHTML = '<p style="color:#64748b; font-size:0.85rem;">Aucune recette débloquée pour l\'instant. Ouvrez des boosters dans les Tirages !</p>';
+        return;
+      }
+
+      unlocked.forEach((dish, idx) => {
+        const item = document.createElement('div');
+        item.className = `unlocked-recipe-item ${idx === 0 ? 'active' : ''}`;
+        item.id = `kitchen_item_${dish.id}`;
+        item.innerHTML = `
+          <img src="${dish.image}" alt="${dish.name}">
+          <div class="item-info">
+            <div class="item-title">${dish.flag} ${dish.name}</div>
+            <div class="item-sub">${dish.rarity} • ⏱️ ${dish.cookTime}</div>
+          </div>
+          <div class="item-reward">+${dish.toquesReward} 👨‍🍳</div>
+        `;
+        item.onclick = () => selectRecipeForKitchen(dish);
+        listContainer.appendChild(item);
+      });
+
+      // Sélection par défaut de la première
+      if (unlocked.length > 0) {
+        selectRecipeForKitchen(unlocked[0]);
+      }
+    }
+
+    function selectRecipeForKitchen(dish) {
+      if (isCookingInProgress) {
+        alert("Une cuisson est déjà en cours au piano !");
+        return;
+      }
+
+      currentSelectedRecipe = dish;
+
+      // Highlight UI
+      document.querySelectorAll('.unlocked-recipe-item').forEach(el => el.classList.remove('active'));
+      const targetEl = document.getElementById(`kitchen_item_${dish.id}`);
+      if (targetEl) targetEl.classList.add('active');
+
+      // Mettre à jour le poste
+      document.getElementById('activeDishName').textContent = `${dish.flag} ${dish.name}`;
+      document.getElementById('activeDishMeta').textContent = `${dish.country} • Temps estimé : ${dish.cookTime}`;
+      document.getElementById('activeDishReward').textContent = `Récompense : +${dish.toquesReward} Toques d'Or 👨‍🍳`;
+      document.getElementById('activeDishImg').src = dish.image;
+
+      const rarityPill = document.getElementById('activeDishRarity');
+      rarityPill.textContent = dish.rarity;
+      rarityPill.className = `card-rarity-pill ${dish.rarity.toLowerCase()}`;
+
+      // Ingrédients
+      const ingrBox = document.getElementById('activeDishIngredients');
+      ingrBox.innerHTML = '';
+      dish.ingredients.forEach(ingr => {
+        const span = document.createElement('div');
+        span.className = 'ingredient-item';
+        span.innerHTML = `<span>🌿</span> <span>${ingr}</span>`;
+        ingrBox.appendChild(span);
+      });
+
+      // Reset progress
+      document.getElementById('cookProgressBar').style.width = '0%';
+      document.getElementById('cookTimerPct').textContent = '0%';
+      document.getElementById('cookStatusText').textContent = 'Prêt à cuisiner !';
+      document.getElementById('btnStartCooking').disabled = false;
+      document.getElementById('btnStartCooking').innerHTML = '<span>🔥 Lancer la Cuisson au Feu Sacré</span>';
+    }
+
+    function startCookingDish() {
+      if (!currentSelectedRecipe || isCookingInProgress) return;
+
+      isCookingInProgress = true;
+      const btn = document.getElementById('btnStartCooking');
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳ Cuisson & Réduction en cours...</span>';
+
+      const bar = document.getElementById('cookProgressBar');
+      const pctLabel = document.getElementById('cookTimerPct');
+      const statusLabel = document.getElementById('cookStatusText');
+
+      let progress = 0;
+      const totalSteps = 40;
+      const intervalTime = 80; // environ 3.2 secondes de cuisson RPG interactive
+
+      statusLabel.textContent = 'Mijotage sous contrôle du Chef...';
+
+      const interval = setInterval(() => {
+        progress += (100 / totalSteps);
+        if (progress > 100) progress = 100;
+
+        bar.style.width = `${progress}%`;
+        pctLabel.textContent = `${Math.round(progress)}%`;
+
+        if (progress === 50) {
+          statusLabel.textContent = 'Assaisonnement parfait & dressage en cours...';
+        }
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          finishCookingDish();
+        }
+      }, intervalTime);
+    }
+
+    function finishCookingDish() {
+      isCookingInProgress = false;
+      const reward = currentSelectedRecipe.toquesReward;
+
+      // Mise à jour de l'état
+      gkState.toques = (gkState.toques || 0) + reward;
+      gkState.cookedCount = (gkState.cookedCount || 0) + 1;
+      saveActiveUserState();
+      updateTopbarsAndSidebars();
+
+      // Audio si dispo
+      if (GK_AUDIO) {
+        GK_AUDIO.playCardFlip('MYTHIC');
+      }
+
+      document.getElementById('cookStatusText').textContent = `✅ Plat dressé avec succès ! (+${reward} 👨‍🍳)`;
+      const btn = document.getElementById('btnStartCooking');
+      btn.disabled = false;
+      btn.innerHTML = '<span>✨ Cuisiner une Nouvelle Assiette</span>';
+    }
+  </script>
 </body>
 </html>
