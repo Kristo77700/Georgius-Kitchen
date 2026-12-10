@@ -1,352 +1,250 @@
-@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Quicksand:wght@600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Rajdhani:wght@600;700&display=swap');
 
 :root {
-    --gold: #fbc531;
-    --gold-glow: rgba(251, 197, 49, 0.6);
-    --primary: #e84118;
-    --dark: #1e272e;
-    --wood: #2d180b;
-    --common: #718093;
-    --rare: #0097e6;
-    --epic: #9c88ff;
-    --legendary: #e1b12c;
-    --mythic: #e84118;
+    --bg-main: #0d1117;
+    --bg-card: #161b22;
+    --bg-card-hover: #1c2128;
+    --border: #30363d;
+    --text: #f0f6fc;
+    --text-muted: #8b949e;
+    --accent: #f59e0b;
+    
+    /* Couleurs de Rareté WikiMaster */
+    --common: #8b949e;
+    --rare: #3b82f6;
+    --epic: #a855f7;
+    --legendary: #eab308;
+    --mythic: #ef4444;
 }
 
-* {
-    box-sizing: border-box;
-    font-family: 'Quicksand', sans-serif;
-    user-select: none;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
 
 body {
-    margin: 0;
-    padding: 0;
+    background-color: var(--bg-main);
+    color: var(--text);
     min-height: 100vh;
-    background: radial-gradient(circle at top, #353b48 0%, #1e272e 60%, #0b0d10 100%);
-    color: #f5f6fa;
-    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
-/* NAVBAR D'ARCADE */
+/* NAVBAR WIKIMASTER */
 header {
-    background: linear-gradient(180deg, #2f3640 0%, #181c22 100%);
-    border-bottom: 4px solid var(--gold);
-    padding: 12px 30px;
+    background: #161b22;
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-.game-logo {
-    font-family: 'Lilita One', cursive;
-    font-size: 2.2rem;
-    color: #fbc531;
-    text-shadow: 0 4px #c23616, 0 8px 15px rgba(0,0,0,0.5);
+.brand {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
     letter-spacing: 1px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-nav {
+nav { display: flex; gap: 8px; }
+
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+nav a:hover, nav a.active {
+    color: var(--text);
+    background: #21262d;
+}
+
+nav a.active { border-bottom: 2px solid var(--accent); }
+
+.hud {
     display: flex;
+    align-items: center;
     gap: 15px;
 }
 
-nav a {
-    font-family: 'Lilita One', cursive;
-    font-size: 1.2rem;
-    color: #dcdde1;
-    text-decoration: none;
-    padding: 8px 18px;
+.hud-item {
+    background: #21262d;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e6edf3;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    width: 100%;
+}
+
+/* BANNIÈRE DE GACHA / PULLS */
+.banner-box {
+    background: linear-gradient(180deg, #1f242c 0%, #161b22 100%);
+    border: 1px solid var(--border);
     border-radius: 12px;
-    background: #353b48;
-    box-shadow: 0 4px 0 #1e272e;
-    transition: all 0.15s ease;
-}
-
-nav a.active, nav a:hover {
-    background: #e84118;
-    color: white;
-    box-shadow: 0 4px 0 #c23616;
-    transform: translateY(-2px);
-}
-
-.hud-box {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.hud-pill {
-    background: #111418;
-    border: 2px solid var(--gold);
-    padding: 6px 16px;
-    border-radius: 30px;
-    font-family: 'Lilita One', cursive;
-    font-size: 1.2rem;
-    color: var(--gold);
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.8), 0 0 10px var(--gold-glow);
-}
-
-/* BOUTONS ARCADE 3D */
-.btn-3d {
-    font-family: 'Lilita One', cursive;
-    letter-spacing: 0.5px;
-    border: none;
-    cursor: pointer;
-    border-radius: 14px;
-    padding: 12px 28px;
-    font-size: 1.2rem;
-    color: white;
-    background: #e84118;
-    box-shadow: 0 6px 0 #c23616, 0 12px 20px rgba(0,0,0,0.4);
-    transition: all 0.1s;
-}
-
-.btn-3d:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 8px 0 #c23616, 0 16px 25px rgba(0,0,0,0.5); }
-.btn-3d:active { transform: translateY(4px); box-shadow: 0 2px 0 #c23616; }
-
-.btn-gold {
-    background: #fbc531;
-    color: #2f3640;
-    box-shadow: 0 6px 0 #e1b12c, 0 12px 20px rgba(0,0,0,0.4);
-}
-.btn-gold:hover { filter: brightness(1.05); }
-.btn-gold:active { box-shadow: 0 2px 0 #e1b12c; }
-
-/* CONTENEUR PRINCIPAL */
-.game-container {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 0 20px;
+    padding: 2.5rem;
     text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
 }
 
-.title-banner {
-    font-family: 'Lilita One', cursive;
-    font-size: 2.8rem;
-    margin-bottom: 5px;
-    text-shadow: 0 4px 10px rgba(0,0,0,0.7);
+.banner-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
     color: #fff;
 }
 
-.cooldown-badge {
-    background: rgba(0,0,0,0.4);
-    border: 1px solid #485460;
-    padding: 8px 20px;
-    border-radius: 30px;
-    display: inline-block;
-    color: #ffeaa7;
-    font-weight: 800;
-    margin-bottom: 25px;
-}
-
-/* BOOSTER PACK EN MÉTAL HOLOGRAPHIQUE */
-.booster-stage {
-    perspective: 1200px;
-    margin: 30px auto;
-    height: 400px;
+.rates-tag {
     display: flex;
     justify-content: center;
-    align-items: center;
+    gap: 12px;
+    margin: 1rem 0 2rem 0;
+    flex-wrap: wrap;
 }
 
-.foil-pack {
-    width: 250px;
-    height: 380px;
-    background: linear-gradient(135deg, #d35400 0%, #e67e22 30%, #f39c12 50%, #d35400 80%, #a04000 100%);
-    border-radius: 18px;
-    border: 3px solid #f1c40f;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 30px rgba(243, 156, 18, 0.3), inset 0 0 20px rgba(255,255,255,0.4);
-    position: relative;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px 15px;
-    transform-style: preserve-3d;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-    animation: packHover 3.5s ease-in-out infinite alternate;
-}
-
-.foil-pack::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 16px;
-    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.7) 45%, rgba(255,255,255,0.0) 55%);
-    background-size: 200% 200%;
-    animation: foilShine 4s infinite linear;
-    pointer-events: none;
-}
-
-@keyframes foilShine {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
-}
-
-@keyframes packHover {
-    0% { transform: translateY(0) rotateX(4deg) rotateY(-6deg); }
-    100% { transform: translateY(-16px) rotateX(-4deg) rotateY(6deg); }
-}
-
-.foil-pack:hover {
-    transform: scale(1.08) translateY(-10px) !important;
-    box-shadow: 0 30px 60px rgba(0,0,0,0.9), 0 0 45px rgba(241, 196, 15, 0.7);
-}
-
-.pack-seal-top, .pack-seal-bottom {
-    width: 100%;
-    height: 15px;
-    background: repeating-linear-gradient(90deg, #a04000, #a04000 4px, #f39c12 4px, #f39c12 8px);
+.rate-badge {
+    padding: 4px 10px;
     border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
-/* OUVERTURE 3D ET CARTES */
-#reveal-stage {
-    position: fixed;
-    inset: 0;
-    background: rgba(11, 13, 16, 0.96);
-    backdrop-filter: blur(12px);
+/* BOUTONS STYLE JEU */
+.btn {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.1s, filter 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn:hover { filter: brightness(1.15); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { background: #30363d; color: #8b949e; cursor: not-allowed; filter: none; }
+
+.btn-secondary { background: #21262d; color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { background: #30363d; }
+.btn-danger { background: #dc2626; color: #fff; }
+
+/* GRILLE DU RÉSULTAT DU PULL (5 CARTES) */
+.pull-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin: 2rem 0;
+}
+
+/* CARTE RECETTE */
+.recipe-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    z-index: 1000;
-}
-
-.card-container-3d {
-    perspective: 1500px;
-    width: 280px;
-    height: 420px;
-    margin-bottom: 25px;
-}
-
-.card-inner {
-    width: 100%;
-    height: 100%;
+    text-align: center;
     position: relative;
-    transform-style: preserve-3d;
-    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-height: 260px;
+    justify-content: space-between;
+}
+
+.recipe-card:hover { transform: translateY(-4px); }
+
+/* BORDURES LUMINEUSES RARETÉS */
+.recipe-card.COMMON { border-color: var(--common); }
+.recipe-card.RARE { border-color: var(--rare); box-shadow: 0 0 15px rgba(59, 130, 246, 0.3); }
+.recipe-card.EPIC { border-color: var(--epic); box-shadow: 0 0 18px rgba(168, 85, 247, 0.35); }
+.recipe-card.LEGENDARY { border-color: var(--legendary); box-shadow: 0 0 25px rgba(234, 179, 8, 0.5); }
+.recipe-card.MYTHIC { border-color: var(--mythic); box-shadow: 0 0 30px rgba(239, 68, 68, 0.6); animation: mythicGlow 1.5s infinite alternate; }
+
+@keyframes mythicGlow {
+    from { box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
+    to { box-shadow: 0 0 35px rgba(239, 68, 68, 0.9); }
+}
+
+.card-hidden {
+    background: repeating-linear-gradient(45deg, #161b22, #161b22 10px, #1f242c 10px, #1f242c 20px);
+    border-color: #30363d !important;
+    box-shadow: none !important;
+}
+
+.card-icon { font-size: 3.8rem; margin: 0.8rem 0; }
+.card-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
+.card-country { font-size: 0.85rem; color: var(--text-muted); }
+
+/* FILTRES COLLECTION */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: #161b22;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
     cursor: pointer;
 }
+.filter-btn.active, .filter-btn:hover { background: #21262d; color: var(--text); border-color: var(--text-muted); }
 
-.card-inner.is-flipped {
-    transform: rotateY(180deg);
-}
-
-.card-side {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: 20px;
-    backface-visibility: hidden;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.7);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 20px;
+/* CUISINE PLAN DE TRAVAIL */
+.kitchen-workstation {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
     text-align: center;
 }
 
-/* DOS DE CARTE MYSTÈRE */
-.card-back {
-    background: radial-gradient(circle, #2f3640 20%, #181c22 90%);
-    border: 6px solid var(--gold);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.meter {
+    width: 100%;
+    max-width: 450px;
+    height: 24px;
+    background: #21262d;
+    border-radius: 12px;
+    margin: 1.5rem auto;
+    overflow: hidden;
+    border: 1px solid var(--border);
 }
 
-.card-back::after {
-    content: "👨‍🍳";
-    font-size: 5rem;
-    filter: drop-shadow(0 0 15px rgba(241, 196, 15, 0.6));
-}
-
-/* FACE AVANT DE CARTE */
-.card-front {
-    transform: rotateY(180deg);
-    background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
-    border: 6px solid #dcdde1;
-}
-
-/* CADRES SELON RARETÉS */
-.card-front.COMMON { border-color: var(--common); box-shadow: 0 0 20px rgba(113, 128, 147, 0.4); }
-.card-front.RARE { border-color: var(--rare); box-shadow: 0 0 30px rgba(0, 151, 230, 0.7); }
-.card-front.EPIC { border-color: var(--epic); box-shadow: 0 0 35px rgba(156, 136, 255, 0.8); }
-
-.card-front.LEGENDARY {
-    border-color: var(--gold);
-    box-shadow: 0 0 45px rgba(251, 197, 49, 0.9), inset 0 0 20px rgba(251, 197, 49, 0.4);
-    animation: goldShimmer 2s infinite alternate;
-}
-
-.card-front.MYTHIC {
-    border: 6px solid #e84118;
-    background: linear-gradient(135deg, #181c22, #471407);
-    box-shadow: 0 0 60px rgba(232, 65, 24, 1), inset 0 0 25px rgba(232, 65, 24, 0.5);
-    animation: mythicVibe 1.2s infinite alternate;
-}
-
-@keyframes goldShimmer {
-    0% { filter: drop-shadow(0 0 15px gold) brightness(1); }
-    100% { filter: drop-shadow(0 0 30px gold) brightness(1.25); }
-}
-
-@keyframes mythicVibe {
-    0% { transform: scale(1) rotateY(180deg); filter: hue-rotate(0deg); }
-    100% { transform: scale(1.03) rotateY(180deg); filter: hue-rotate(45deg); }
-}
-
-.rarity-pill {
-    font-family: 'Lilita One', cursive;
-    font-size: 0.9rem;
-    padding: 4px 14px;
-    border-radius: 20px;
-    align-self: center;
-}
-
-/* CARROUSEL NAVIGATION */
-.carousel-nav {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-/* CANVAS DE PARTICULES */
-#fx-canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1200;
-}
-
-/* GRILLE DU CLASSEUR */
-.album-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 22px;
-    margin-top: 30px;
-}
-
-.album-card {
-    background: #22272e;
-    border-radius: 16px;
-    border: 3px solid #3d444d;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 310px;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.4);
-    transition: transform 0.2s;
-}
-
-.album-card:hover { transform: translateY(-6px); }
-
-/* UTILITAIRE CACHÉ STRICT */
-.hidden-layer {
-    display: none !important;
+.meter-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.15s ease;
 }
