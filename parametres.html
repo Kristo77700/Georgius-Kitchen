@@ -3,50 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Georgius Kitchen - Paramètres</title>
+    <title>Georgius Kitchen - Paramètres & Sauvegarde</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="dark-theme">
 
-    <aside class="sidebar">
-        <div>
-            <div class="brand-box">
-                <span class="brand-logo">🍳</span>
-                <span class="brand-text">GEORGIUS</span>
+    <div class="app-layout">
+        <!-- BARRE LATÉRALE PERMANENTE (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand-logo">
+                <div class="brand-badge-icon">G</div>
+                <div class="brand-text">
+                    <h1>GEORGIUS</h1>
+                    <span class="brand-sub">KITCHEN RPG</span>
+                </div>
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html">🎁 Tirages (Pulls)</a></li>
-                <li><a href="recettes.html">📖 Collection</a></li>
-                <li><a href="quetes.html">🏆 Quêtes</a></li>
-                <li><a href="parametres.html" class="active">⚙️ Paramètres</a></li>
-            </ul>
-        </div>
-        <div class="user-hud">
-            <div class="hud-stat-pill">
-                <span>Toques :</span>
-                <span id="hud-toques" style="color:var(--accent);">0 👨‍🍳</span>
-            </div>
-            <div class="hud-stat-pill">
-                <span>Cartes dispo :</span>
-                <span id="hud-cards" style="color:#2ecc71;">10 / 10</span>
-            </div>
-        </div>
-    </aside>
 
-    <main class="main-content" style="max-width: 700px;">
-        <h2 style="margin-bottom: 1.5rem;">⚙️ Paramètres du Jeu</h2>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-tag">PULLS</span>
+                    <span>Tirages Booster</span>
+                </a>
+                <a href="recettes.html" class="nav-item">
+                    <span class="nav-tag">LIVRE</span>
+                    <span>Recettes du Monde</span>
+                </a>
+                <a href="cuisine.html" class="nav-item">
+                    <span class="nav-tag">POSTE</span>
+                    <span>Plan de Cuisine</span>
+                </a>
+                <a href="quetes.html" class="nav-item">
+                    <span class="nav-tag">DÉFIS</span>
+                    <span>Quêtes & Événements</span>
+                </a>
+                <a href="parametres.html" class="nav-item active">
+                    <span class="nav-tag">RÉGLAGES</span>
+                    <span>Paramètres</span>
+                </a>
+            </nav>
 
-        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:25px;">
-            <h3 style="margin-bottom:10px;">Gestion des Données</h3>
-            <p style="color:#8b9bb0; font-size:0.9rem; margin-bottom:20px;">
-                Réinitialisez entièrement votre partie si vous souhaitez recommencer à zéro avec 10 cartes de tirage.
-            </p>
-            <button class="btn-pull" style="background:#e74c3c; color:#fff;" onclick="if(confirm('Effacer toute votre progression ?')){localStorage.removeItem('gk_chef_v5'); location.href='index.html';}">
-                ⚠️ Réinitialiser Sauvegarde
-            </button>
-        </div>
-    </main>
+            <div class="sidebar-footer">
+                <div class="currency-badge">
+                    <span class="curr-pill">TOQUES</span>
+                    <div class="curr-val">
+                        <strong class="toques-count">0</strong>
+                        <small>Économie Culinaire</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ZONE DES PARAMÈTRES DU JEU -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2 style="font-size: 22px; font-weight: 800; color: #fff;">PARAMÈTRES DU JEU & SAUVEGARDE</h2>
+                    <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+                        Gérez les données de votre brigade, consultez les probabilités et réinitialisez votre partie.
+                    </p>
+                </div>
+
+                <div class="pity-pill" style="border-color: rgba(6, 182, 212, 0.4);">
+                    <span class="pill-dot" style="background: var(--accent-cyan);"></span>
+                    <span>Version :</span>
+                    <strong style="color: var(--accent-cyan); font-size: 14px;">9.0.0 MONDE</strong>
+                </div>
+            </header>
+
+            <div style="display: flex; flex-direction: column; gap: 24px; margin-top: 10px; max-width: 900px;">
+                <!-- SECTION 1 : GESTION DE LA SAUVEGARDE -->
+                <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px;">
+                    <h3 style="font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 8px;">
+                        DONNÉES LOCALES & PROGRESSION
+                    </h3>
+                    <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">
+                        Votre progression (toques, cartes débloquées, quotas de tirage et stock de boosters) est stockée dans le navigateur.
+                    </p>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+                        <!-- Bouton Reset -->
+                        <button onclick="resetChefSave()" class="confirm-pack-btn" style="background: rgba(255, 42, 85, 0.15); color: var(--mythic); border: 1px solid var(--mythic);">
+                            RÉINITIALISER TOUTE LA PROGRESSION
+                        </button>
+
+                        <!-- Bouton Remplir le stock -->
+                        <button onclick="instantRefillPacks()" class="confirm-pack-btn" style="background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid #22c55e;">
+                            RECHARGER LES 10 BOOSTERS (TEST)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SECTION 2 : RÈGLES OFFICIELLES DU GACHA -->
+                <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px;">
+                    <h3 style="font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 14px;">
+                        PROBABILITÉS & RÈGLES DES TIRAGES (GACHA MONDIAL)
+                    </h3>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px;">
+                        <div style="background: #0f131d; padding: 14px; border-radius: 8px; border: 1px solid rgba(255, 42, 85, 0.3);">
+                            <span style="color: var(--mythic); font-weight: 800; font-size: 13px;">MYTHIQUE : 0.2%</span>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Quota garanti à 120 boosters (~1 par mois de jeu actif).</p>
+                        </div>
+
+                        <div style="background: #0f131d; padding: 14px; border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.3);">
+                            <span style="color: var(--legendaire); font-weight: 800; font-size: 13px;">LÉGENDAIRE : 3.5%</span>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Quota garanti à 40 boosters (~3 par mois de jeu actif).</p>
+                        </div>
+
+                        <div style="background: #0f131d; padding: 14px; border-radius: 8px; border: 1px solid rgba(168, 85, 247, 0.3);">
+                            <span style="color: var(--epic); font-weight: 800; font-size: 13px;">ÉPIQUE : 15.0%</span>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">1 Carte Épique (ou supérieure) 100% garantie à chaque booster.</p>
+                        </div>
+
+                        <div style="background: #0f131d; padding: 14px; border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                            <span style="color: var(--rare); font-weight: 800; font-size: 13px;">RARE : 35.0%</span>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Recettes traditionnelles savoureuses du monde.</p>
+                        </div>
+
+                        <div style="background: #0f131d; padding: 14px; border-radius: 8px; border: 1px solid rgba(100, 116, 139, 0.3);">
+                            <span style="color: var(--commun); font-weight: 800; font-size: 13px;">COMMUN : 46.3%</span>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Les bases incontournables de la cuisine internationale.</p>
+                        </div>
+                    </div>
+
+                    <div style="background: #161c2b; border-left: 4px solid var(--accent-gold); padding: 14px 18px; border-radius: 4px;">
+                        <h4 style="font-size: 13px; font-weight: 800; color: #fff;">SYSTÈME D'ÉNERGIE</h4>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;">
+                            Vous rechargez exactement <strong>1 paquet de 5 cartes toutes les 10 minutes</strong>. 
+                            Le plafond maximum cumulable est fixé à <strong>10 paquets (50 cartes au total)</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
 
     <script src="script.js"></script>
+    <script>
+        // Fonctions spécifiques à la page de paramètres
+        function resetChefSave() {
+            if (confirm("Êtes-vous sûr de vouloir réinitialiser entièrement votre brigade et vos recettes ? Cette action est irréversible.")) {
+                localStorage.removeItem("gk_chef_v9");
+                localStorage.removeItem("gk_chef_v8");
+                localStorage.removeItem("gk_chef_v7");
+                window.location.href = "index.html";
+            }
+        }
+
+        function instantRefillPacks() {
+            if (typeof playerState !== 'undefined') {
+                playerState.packsAvailable = 10;
+                playerState.lastRefillTime = Date.now();
+                saveState();
+                alert("Stock rechargé à 10 / 10 paquets avec succès !");
+                window.location.reload();
+            }
+        }
+    </script>
 </body>
 </html>
