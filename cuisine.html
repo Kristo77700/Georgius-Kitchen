@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>World Chef RPG - En Cuisine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>👨‍🍳 World Chef RPG</h1>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="recettes.html">Recettes du Monde</a>
+            <a href="quetes.html">Quêtes</a>
+        </nav>
+        <div class="stats">
+            💰 <span id="money-display">0 €</span> | 🍲 Plats : <span id="cooked-display">0</span>
+        </div>
+    </header>
+
+    <div class="container" id="kitchen-area">
+        <h2 id="recipe-title">Chargement...</h2>
+        
+        <div class="card" style="margin-bottom: 20px;">
+            <h3>🛒 Ingrédients nécessaires (Vraie recette) :</h3>
+            <ul id="ingredients-list" style="font-size: 1.1rem;"></ul>
+        </div>
+
+        <h3>🔪 Étapes de préparation :</h3>
+        <p><em>Cochez chaque étape une fois que vous l'avez réalisée en cuisine !</em></p>
+        <div id="steps-container"></div>
+
+        <button id="finish-cooking-btn" class="cook-btn" style="width: 100%; padding: 20px; font-size: 1.3rem;" disabled>
+            Cochez toutes les étapes pour servir le plat
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
