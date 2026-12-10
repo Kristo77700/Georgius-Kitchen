@@ -1,44 +1,54 @@
 // ==========================================
-// 1. BASE DE DONNÉES DES 15 RECETTES DU MONDE
+// 1. BASE DE DONNÉES COMPLÈTE DU MONDE
 // ==========================================
 const RECIPES_DB = [
-    // COMMUN (55%)
-    { id: "c1", name: "Pâtes Carbonara", country: "Italie 🇮🇹", rarity: "COMMON", icon: "🍝", reward: 40 },
-    { id: "c2", name: "Guacamole Doux", country: "Mexique 🇲🇽", rarity: "COMMON", icon: "🥑", reward: 40 },
-    { id: "c3", name: "Omelette Tamagoyaki", country: "Japon 🇯🇵", rarity: "COMMON", icon: "🍳", reward: 45 },
-    { id: "c4", name: "Crêpe au Beurre", country: "France 🇫🇷", rarity: "COMMON", icon: "🥞", reward: 35 },
-    // RARE (28%)
-    { id: "r1", name: "Ramen Shoyu", country: "Japon 🇯🇵", rarity: "RARE", icon: "🍜", reward: 100 },
-    { id: "r2", name: "Tacos Birria", country: "Mexique 🇲🇽", rarity: "RARE", icon: "🌮", reward: 110 },
-    { id: "r3", name: "Poulet Yassa", country: "Sénégal 🇸🇳", rarity: "RARE", icon: "🍗", reward: 120 },
-    { id: "r4", name: "Curry Vert Thaï", country: "Thaïlande 🇹🇭", rarity: "RARE", icon: "🍛", reward: 115 },
-    // EPIC (12%)
-    { id: "e1", name: "Bœuf Bourguignon", country: "France 🇫🇷", rarity: "EPIC", icon: "🥘", reward: 250 },
-    { id: "e2", name: "Paella Valencienne", country: "Espagne 🇪🇸", rarity: "EPIC", icon: "🥘", reward: 260 },
-    { id: "e3", name: "Biryani d'Agneau", country: "Inde 🇮🇳", rarity: "EPIC", icon: "🍚", reward: 240 },
-    // LÉGENDAIRE (4%)
+    // MYTHIQUE (2 Recettes disponibles pour rotation)
+    { id: "m1", name: "Wagyu A5 & Truffes Blanches", country: "Japon 🇯🇵", rarity: "MYTHIC", icon: "👑", reward: 1500 },
+    { id: "m2", name: "Caviar Beluga Royal Impérial", country: "Monde 🌍", rarity: "MYTHIC", icon: "💎", reward: 1600 },
+
+    // LÉGENDAIRE (5 Recettes pour rotation de 3)
     { id: "l1", name: "Canard Laqué de Pékin", country: "Chine 🇨🇳", rarity: "LEGENDARY", icon: "🦆", reward: 600 },
-    { id: "l2", name: "Pâté en Croûte Royal", country: "France 🇫🇷", rarity: "LEGENDARY", icon: "🥧", reward: 650 },
-    // MYTHIQUE (1%)
-    { id: "m1", name: "Wagyu A5 aux Feuilles d'Or", country: "Japon 🇯🇵", rarity: "MYTHIC", icon: "👑", reward: 1500 },
-    { id: "m2", name: "Caviar Impérial & Blinis", country: "Monde 🌍", rarity: "MYTHIC", icon: "💎", reward: 1600 }
+    { id: "l2", name: "Pâté en Croûte Richelieu", country: "France 🇫🇷", rarity: "LEGENDARY", icon: "🥧", reward: 650 },
+    { id: "l3", name: "Fugu Sashimi d'Exception", country: "Japon 🇯🇵", rarity: "LEGENDARY", icon: "🐡", reward: 620 },
+    { id: "l4", name: "Homard Bleu Thermidor", country: "France 🇫🇷", rarity: "LEGENDARY", icon: "🦞", reward: 630 },
+    { id: "l5", name: "Tajine Impérial Safran & Agneau", country: "Maroc 🇲🇦", rarity: "LEGENDARY", icon: "🍲", reward: 580 },
+
+    // ÉPIQUE (100% GARANTI PAR PACK DE 5)
+    { id: "e1", name: "Bœuf Bourguignon Traditionnel", country: "France 🇫🇷", rarity: "EPIC", icon: "🥘", reward: 250 },
+    { id: "e2", name: "Paella Valencienne aux Fruits de Mer", country: "Espagne 🇪🇸", rarity: "EPIC", icon: "🥘", reward: 260 },
+    { id: "e3", name: "Biryani Impérial d'Agneau", country: "Inde 🇮🇳", rarity: "EPIC", icon: "🍚", reward: 240 },
+    { id: "e4", name: "Peking Duck Bao Rôti", country: "Chine 🇨🇳", rarity: "EPIC", icon: "🥟", reward: 230 },
+
+    // RARE
+    { id: "r1", name: "Ramen Shoyu Traditionnel", country: "Japon 🇯🇵", rarity: "RARE", icon: "🍜", reward: 100 },
+    { id: "r2", name: "Tacos de Birria Mexicains", country: "Mexique 🇲🇽", rarity: "RARE", icon: "🌮", reward: 110 },
+    { id: "r3", name: "Poulet Yassa au Citron Vert", country: "Sénégal 🇸🇳", rarity: "RARE", icon: "🍗", reward: 120 },
+    { id: "r4", name: "Pad Thaï Crevettes Épicées", country: "Thaïlande 🇹🇭", rarity: "RARE", icon: "🍤", reward: 115 },
+
+    // COMMUN
+    { id: "c1", name: "Pâtes Carbonara Originales", country: "Italie 🇮🇹", rarity: "COMMON", icon: "🍝", reward: 40 },
+    { id: "c2", name: "Guacamole Doux Fait-Maison", country: "Mexique 🇲🇽", rarity: "COMMON", icon: "🥑", reward: 40 },
+    { id: "c3", name: "Omelette Tamagoyaki Roulée", country: "Japon 🇯🇵", rarity: "COMMON", icon: "🍳", reward: 45 },
+    { id: "c4", name: "Crêpe au Beurre Salé", country: "France 🇫🇷", rarity: "COMMON", icon: "🥞", reward: 35 }
 ];
 
 // ==========================================
-// 2. ÉCONOMIE DU JOUEUR (DÉMARRE DIRECT À 10/10)
+// 2. ÉCONOMIE DU JOUEUR & QUOTA / PITY
 // ==========================================
-let player = JSON.parse(localStorage.getItem('gk_chef_v5')) || {
+let player = JSON.parse(localStorage.getItem('gk_chef_v6')) || {
     toques: 0,
-    unlockedCards: ["c1"], // 1ère recette offerte
-    cardsAvailable: 10,   // DÉMARRAGE DIRECTEMENT AU MAXIMUM : 10 CARTES !
-    maxCards: 10,
+    unlockedCards: ["c1"],
+    cardsAvailable: 10, // Démarre au MAX direct (10 cartes)
     lastRefillTime: Date.now(),
+    legendaryPity: 0, // Garanti tous les 5 packs (25 cartes)
+    mythicPity: 0,    // Garanti tous les 20 packs (100 cartes)
     cookedCount: 0
 };
 
 function saveState() {
-    localStorage.setItem('gk_chef_v5', JSON.stringify(player));
+    localStorage.setItem('gk_chef_v6', JSON.stringify(player));
     updateSidebarHUD();
+    updatePityUI();
 }
 
 function updateSidebarHUD() {
@@ -50,19 +60,31 @@ function updateSidebarHUD() {
     const pullBtn = document.getElementById('btn-pull-main');
     if (pullBtn) {
         pullBtn.disabled = player.cardsAvailable < 5;
-        if (player.cardsAvailable < 5) {
-            pullBtn.innerText = "Cartes insuffisantes (Il en faut 5)";
-        } else {
-            pullBtn.innerText = "📦 OUVRIR LE PAQUET (5 CARTES)";
-        }
+        pullBtn.innerText = player.cardsAvailable < 5 
+            ? "Cartes insuffisantes (Il en faut 5)" 
+            : "📦 OUVRIR LE PAQUET (5 CARTES)";
     }
 }
 
-// ==========================================
-// 3. RECHARGE : 10 CARTES MAX / HEURE
-// ==========================================
+function updatePityUI() {
+    const legFill = document.getElementById('pity-leg-fill');
+    const legTxt = document.getElementById('pity-leg-text');
+    if (legFill && legTxt) {
+        legFill.style.width = `${(player.legendaryPity / 5) * 100}%`;
+        legTxt.innerText = `${player.legendaryPity} / 5 Packs`;
+    }
+
+    const mytFill = document.getElementById('pity-myt-fill');
+    const mytTxt = document.getElementById('pity-myt-text');
+    if (mytFill && mytTxt) {
+        mytFill.style.width = `${(player.mythicPity / 20) * 100}%`;
+        mytTxt.innerText = `${player.mythicPity} / 20 Packs`;
+    }
+}
+
+// RECHARGE DES CARTES (10 MAX / HEURE)
 function tickRechargeTimer() {
-    const REFILL_COOLDOWN = 6 * 60 * 1000; // 6 minutes = 1 carte (10 par heure)
+    const REFILL_COOLDOWN = 6 * 60 * 1000;
     const now = Date.now();
     const elapsed = now - player.lastRefillTime;
 
@@ -89,35 +111,163 @@ function tickRechargeTimer() {
 setInterval(tickRechargeTimer, 1000);
 
 // ==========================================
-// 4. TIRAGE RÉEL DE 5 CARTES (PULLS)
+// 3. SYSTÈME DE TAUX DU JOUR (ROTATION QUOTIDIENNE)
+// 1 MYTHIQUE + 3 LÉGENDAIRES MAX
+// ==========================================
+let dailyBoosted = { mythic: null, legendaries: [] };
+
+function getDailySeed() {
+    const d = new Date();
+    return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+}
+
+function calculateDailyBoosts() {
+    const seed = getDailySeed();
+    
+    // 1 MYTHIQUE DU JOUR (Boost entre +0.1% et +1.0%)
+    const mythics = RECIPES_DB.filter(r => r.rarity === "MYTHIC");
+    const pickedMythic = mythics[seed % mythics.length];
+    const mythicBoost = ((seed % 10) / 10 + 0.1).toFixed(1); // entre 0.1% et 1.0%
+
+    // 3 LÉGENDAIRES DU JOUR (Boost entre +1.0% et +10.0%)
+    const legendaries = RECIPES_DB.filter(r => r.rarity === "LEGENDARY");
+    const pickedLegendaries = [];
+    for (let i = 0; i < 3; i++) {
+        const item = legendaries[(seed + i * 2) % legendaries.length];
+        const boostVal = (((seed * (i + 1)) % 91) / 10 + 1.0).toFixed(1); // entre 1.0% et 10.0%
+        pickedLegendaries.push({ ...item, boost: boostVal });
+    }
+
+    dailyBoosted = {
+        mythic: { ...pickedMythic, boost: mythicBoost },
+        legendaries: pickedLegendaries
+    };
+}
+
+function renderDailyRateUpUI() {
+    const container = document.getElementById('daily-rateup-container');
+    if (!container) return;
+    container.innerHTML = "";
+
+    // Afficher la Mythique
+    const m = dailyBoosted.mythic;
+    container.innerHTML += `
+        <div class="rateup-item MYTHIC">
+            <span class="rate-boost-tag">+${m.boost}% UP</span>
+            <div style="font-size: 2.2rem;">${m.icon}</div>
+            <div>
+                <div style="font-size:0.75rem; color:var(--mythic); font-weight:800;">MYTHIQUE DU JOUR</div>
+                <div style="font-weight:700; font-size:0.95rem;">${m.name}</div>
+            </div>
+        </div>
+    `;
+
+    // Afficher les 3 Légendaires
+    dailyBoosted.legendaries.forEach(l => {
+        container.innerHTML += `
+            <div class="rateup-item LEGENDARY">
+                <span class="rate-boost-tag">+${l.boost}% UP</span>
+                <div style="font-size: 2.2rem;">${l.icon}</div>
+                <div>
+                    <div style="font-size:0.75rem; color:var(--legendary); font-weight:800;">LÉGENDAIRE DU JOUR</div>
+                    <div style="font-weight:700; font-size:0.95rem;">${l.name}</div>
+                </div>
+            </div>
+        `;
+    });
+}
+
+// Compte à rebours avant minuit
+function tickDailyReset() {
+    const now = new Date();
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const diff = midnight - now;
+
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+
+    const el = document.getElementById('daily-countdown');
+    if (el) el.innerText = `${h}h ${m < 10 ? '0' : ''}${m}m ${s < 10 ? '0' : ''}${s}s`;
+}
+setInterval(tickDailyReset, 1000);
+
+// ==========================================
+// 4. TIRAGE RÉEL AVEC QUOTA GARANTI (100% ÉPIQUE)
 // ==========================================
 let currentDrawnCards = [];
 
 function triggerPull5() {
     if (player.cardsAvailable < 5) {
-        alert("Vous n'avez pas assez de cartes disponibles ! Attendez la recharge.");
+        alert("Pas assez de cartes !");
         return;
     }
 
     player.cardsAvailable -= 5;
     player.lastRefillTime = Date.now();
+    player.legendaryPity++;
+    player.mythicPity++;
 
     currentDrawnCards = [];
+    let hasEpicOrBetter = false;
+
+    // Tirage des 5 cartes
     for (let i = 0; i < 5; i++) {
-        const roll = Math.random() * 100;
-        let rarity = "COMMON";
-        if (roll < 1.0) rarity = "MYTHIC";
-        else if (roll < 5.0) rarity = "LEGENDARY";
-        else if (roll < 17.0) rarity = "EPIC";
-        else if (roll < 45.0) rarity = "RARE";
+        let forcedRarity = null;
 
-        const pool = RECIPES_DB.filter(r => r.rarity === rarity);
-        const card = pool[Math.floor(Math.random() * pool.length)];
+        // PITY MYTHIQUE (tous les 20 paquets)
+        if (player.mythicPity >= 20) {
+            forcedRarity = "MYTHIC";
+            player.mythicPity = 0;
+        }
+        // PITY LÉGENDAIRE (tous les 5 paquets)
+        else if (player.legendaryPity >= 5 && i === 4) {
+            forcedRarity = "LEGENDARY";
+            player.legendaryPity = 0;
+        }
+        // QUOTA ÉPIQUE OBLIGATOIRE (Si au 5ème slot on a eu que Commun/Rare)
+        else if (i === 4 && !hasEpicOrBetter) {
+            forcedRarity = "EPIC"; // 100% GARANTI !
+        }
 
-        currentDrawnCards.push({ ...card, revealed: false });
+        let rarity = forcedRarity;
+        if (!rarity) {
+            const roll = Math.random() * 100;
+            const mythicProb = 1.0 + parseFloat(dailyBoosted.mythic.boost);
+            const legProb = 4.0 + 3.0; // Taux boosté
 
-        if (!player.unlockedCards.includes(card.id)) {
-            player.unlockedCards.push(card.id);
+            if (roll < mythicProb) rarity = "MYTHIC";
+            else if (roll < mythicProb + legProb) rarity = "LEGENDARY";
+            else if (roll < mythicProb + legProb + 15.0) rarity = "EPIC";
+            else if (roll < 55.0) rarity = "RARE";
+            else rarity = "COMMON";
+        }
+
+        if (rarity === "EPIC" || rarity === "LEGENDARY" || rarity === "MYTHIC") {
+            hasEpicOrBetter = true;
+        }
+
+        // Choix de la carte dans la catégorie (favorise les cartes du jour !)
+        let pickedCard = null;
+        if (rarity === "MYTHIC") {
+            pickedCard = (Math.random() < 0.7) 
+                ? dailyBoosted.mythic 
+                : RECIPES_DB.filter(r => r.rarity === "MYTHIC")[0];
+            player.mythicPity = 0; // Reset pity si obtenu
+        } else if (rarity === "LEGENDARY") {
+            pickedCard = (Math.random() < 0.75) 
+                ? dailyBoosted.legendaries[Math.floor(Math.random() * dailyBoosted.legendaries.length)]
+                : RECIPES_DB.filter(r => r.rarity === "LEGENDARY")[0];
+            player.legendaryPity = 0; // Reset pity si obtenu
+        } else {
+            const pool = RECIPES_DB.filter(r => r.rarity === rarity);
+            pickedCard = pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        currentDrawnCards.push({ ...pickedCard, revealed: false });
+
+        if (!player.unlockedCards.includes(pickedCard.id)) {
+            player.unlockedCards.push(pickedCard.id);
         }
     }
 
@@ -184,95 +334,11 @@ function getRarityColor(rarity) {
     }
 }
 
-// ==========================================
-// 5. PAGE COLLECTION (recettes.html)
-// ==========================================
-let currentFilter = 'ALL';
-
-function renderCollectionGrid() {
-    const grid = document.getElementById('collection-grid');
-    if (!grid) return;
-    grid.innerHTML = "";
-
-    const list = currentFilter === 'ALL' 
-        ? RECIPES_DB 
-        : RECIPES_DB.filter(r => r.rarity === currentFilter);
-
-    list.forEach(r => {
-        const owned = player.unlockedCards.includes(r.id);
-        const card = document.createElement('div');
-        card.className = `card-item ${owned ? r.rarity : ''}`;
-        card.style.opacity = owned ? "1" : "0.35";
-
-        card.innerHTML = `
-            <span class="rarity-badge" style="background:${getRarityColor(r.rarity)}; color:#fff;">${r.rarity}</span>
-            <div style="font-size:3.5rem; margin:10px 0;">${owned ? r.icon : "🔒"}</div>
-            <div>
-                <h3 style="font-size:1.05rem;">${owned ? r.name : "Verrouillée"}</h3>
-                <p style="font-size:0.85rem; color:#8b9bb0;">${r.country}</p>
-            </div>
-            ${owned 
-                ? `<button class="btn-pull" style="padding:8px; font-size:0.9rem; width:100%; margin-top:8px;" onclick="location.href='cuisine.html?id=${r.id}'">Cuisiner 👨‍🍳</button>`
-                : `<div style="font-size:0.8rem; color:#8b9bb0; margin-top:8px;">Trouvable en Tirage</div>`
-            }
-        `;
-        grid.appendChild(card);
-    });
-
-    const countEl = document.getElementById('collection-total');
-    if (countEl) countEl.innerText = `${player.unlockedCards.length} / ${RECIPES_DB.length}`;
-}
-
-function filterRarity(rarity, btn) {
-    currentFilter = rarity;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderCollectionGrid();
-}
-
-// ==========================================
-// 6. PLAN DE TRAVAIL INTERACTIF (cuisine.html)
-// ==========================================
-let currentCookRecipe = null;
-let currentProgress = 0;
-
-function setupKitchen() {
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get('id');
-    currentCookRecipe = RECIPES_DB.find(r => r.id === id);
-
-    if (!currentCookRecipe || !player.unlockedCards.includes(id)) {
-        alert("Veuillez choisir une recette débloquée dans votre livre !");
-        window.location.href = "recettes.html";
-        return;
-    }
-
-    document.getElementById('cook-name').innerText = `${currentCookRecipe.country} : ${currentCookRecipe.name}`;
-    document.getElementById('cook-icon').innerText = currentCookRecipe.icon;
-    document.getElementById('cook-reward').innerText = `+${currentCookRecipe.reward} Toques 👨‍🍳`;
-    currentProgress = 0;
-}
-
-function cookClickAction() {
-    currentProgress += 25;
-    const bar = document.getElementById('cook-fill');
-    if (bar) bar.style.width = Math.min(currentProgress, 100) + "%";
-
-    if (currentProgress >= 100) {
-        player.toques += currentCookRecipe.reward;
-        player.cookedCount++;
-        saveState();
-        setTimeout(() => {
-            alert(`🎉 Plat préparé à la perfection ! Vous recevez ${currentCookRecipe.reward} Toques d'Or 👨‍🍳 !`);
-            window.location.href = "recettes.html";
-        }, 150);
-    }
-}
-
 // Initialisation globale
 document.addEventListener("DOMContentLoaded", () => {
+    calculateDailyBoosts();
     updateSidebarHUD();
+    updatePityUI();
     tickRechargeTimer();
-    if (document.getElementById('collection-grid')) renderCollectionGrid();
-    if (document.getElementById('cook-name')) setupKitchen();
+    renderDailyRateUpUI();
 });
