@@ -1,147 +1,548 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Livre de Recettes | Georgius Kitchen</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    /* Sécurité stricte d'affichage pour GitHub Pages */
-    .recipe-book-card img.card-thumb {
-      width: 100% !important;
-      height: 155px !important;
-      max-height: 155px !important;
-      object-fit: cover !important;
-      display: block;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Livre de Recettes — Georgius Kitchen</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styles spécifiques pour le badge d'exemplaires xN */
+        .card-rarity-column {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 5;
+            align-items: flex-start;
+        }
+
+        .card-count-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 14, 23, 0.92);
+            border: 1px solid rgba(255, 184, 0, 0.6);
+            color: #ffb800;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.78rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+        }
+
+        .collection-meta-bar {
+            background: rgba(17, 24, 39, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .collection-stats-group {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .collection-stat-unit {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .collection-stat-unit i {
+            font-size: 1.4rem;
+        }
+
+        .collection-stat-text span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted, #94a3b8);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .collection-stat-text strong {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-trade-shortcut {
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-trade-shortcut:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+        }
+    </style>
 </head>
-<body>
+<body class="sidebar-layout">
 
-  <!-- ==========================================
-       BARRE LATÉRALE PERMANENTE UNIFIÉE
-       ========================================== -->
-  <aside class="sidebar">
-    <div class="sidebar-logo">
-      <span class="logo-icon">👨‍🍳</span>
-      <div class="logo-text">
-        <h2>GEORGIUS</h2>
-        <span class="sub">KITCHEN</span>
-      </div>
-    </div>
-
-    <nav class="sidebar-nav">
-      <a href="index.html" class="nav-item">
-        <span class="nav-icon">🎴</span>
-        <span>Tirages</span>
-      </a>
-      <a href="recettes.html" class="nav-item active">
-        <span class="nav-icon">📖</span>
-        <span>Livre de Recettes</span>
-      </a>
-      <a href="cuisine.html" class="nav-item">
-        <span class="nav-icon">🍳</span>
-        <span>La Cuisine</span>
-      </a>
-      <a href="quetes.html" class="nav-item">
-        <span class="nav-icon">📜</span>
-        <span>Quêtes du Chef</span>
-      </a>
-      <a href="profil.html" class="nav-item">
-        <span class="nav-icon">👤</span>
-        <span>Profil</span>
-      </a>
-      <a href="parametres.html" class="nav-item">
-        <span class="nav-icon">⚙️</span>
-        <span>Paramètres</span>
-      </a>
-    </nav>
-
-    <!-- WIDGET PROFIL SYNCHRONISÉ EN BAS -->
-    <div class="sidebar-user-card">
-      <div class="user-avatar-badge" id="sidebarUserAvatar">👨‍🍳</div>
-      <div class="user-info-text">
-        <div class="user-pseudo" id="sidebarUserName">Chef</div>
-        <div class="user-status"><span class="status-dot"></span> Connecté</div>
-      </div>
-      <button class="btn-logout" title="Se déconnecter" onclick="GK_AUTH.logout()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-      </button>
-    </div>
-  </aside>
-
-  <!-- ==========================================
-       CONTENU PRINCIPAL : LIVRE DE RECETTES
-       ========================================== -->
-  <main class="main-content">
-    <header class="topbar">
-      <div class="topbar-title">
-        <h1>📖 Le Grand Livre de Cuisine Mondiale</h1>
-        <p>Explorez, filtrez et organisez vos cartes de recettes gastronomiques débloquées</p>
-      </div>
-      <div class="topbar-currency">
-        <div class="currency-badge">
-          <span class="badge-label">Boosters Prêts</span>
-          <span class="badge-val" id="sidebarPacks">10/10</span>
-        </div>
-        <div class="currency-badge">
-          <span class="badge-label">Toques d'Or</span>
-          <span class="badge-val" id="topbarToques">0 👨‍🍳</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- BARRE D'OUTILS : RECHERCHE & FILTRES -->
-    <section class="recipes-controls">
-      
-      <!-- 1. BARRE DE RECHERCHE -->
-      <div class="search-input-wrapper">
-        <input 
-          type="text" 
-          class="search-bar-input" 
-          placeholder="🔍 Rechercher par nom de plat, pays d'origine ou ingrédient (ex: Bœuf, Japon, Truffe...)" 
-          oninput="handleRecipeSearch(event)"
-        >
-      </div>
-
-      <!-- 2. BOUTONS DE FILTRE PAR RARETÉ -->
-      <div class="rarity-filters-row">
-        <button class="filter-rarity-btn active" data-rarity="TOUS" onclick="setRarityFilter('TOUS')">✨ TOUTES LES RECETTES</button>
-        <button class="filter-rarity-btn" data-rarity="MYTHIC" onclick="setRarityFilter('MYTHIC')" style="border-color: rgba(255, 42, 85, 0.4);">🔥 MYTHIQUE (5★)</button>
-        <button class="filter-rarity-btn" data-rarity="LEGENDAIRE" onclick="setRarityFilter('LEGENDAIRE')" style="border-color: rgba(245, 158, 11, 0.4);">👑 LÉGENDAIRE (4★)</button>
-        <button class="filter-rarity-btn" data-rarity="EPIC" onclick="setRarityFilter('EPIC')" style="border-color: rgba(168, 85, 247, 0.4);">💎 ÉPIQUE (3★)</button>
-        <button class="filter-rarity-btn" data-rarity="RARE" onclick="setRarityFilter('RARE')" style="border-color: rgba(59, 130, 246, 0.4);">🔷 RARE (2★)</button>
-        <button class="filter-rarity-btn" data-rarity="COMMUN" onclick="setRarityFilter('COMMUN')" style="border-color: rgba(100, 116, 139, 0.4);">⚪ COMMUN (1★)</button>
-      </div>
-
-      <!-- 3. GESTION DES TAGS / ÉTIQUETTES PERSONNALISÉES DU JOUEUR -->
-      <div class="custom-tags-bar">
-        <div id="customTagsContainer" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-          <!-- Injecté dynamiquement par script.js -->
+    <!-- BARRE LATÉRALE PERMANENTE -->
+    <aside class="app-sidebar" id="main-sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">GEORGIUS</span>
+                <span class="brand-subtitle">KITCHEN GACHA</span>
+            </div>
         </div>
 
-        <div class="new-tag-input-box">
-          <input type="text" id="newTagInput" placeholder="Nouveau tag..." maxlength="20">
-          <button onclick="createNewCustomTag()">+ Créer Tag</button>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-gem"></i>
+                <span>Tirages</span>
+            </a>
+            <a href="recettes.html" class="nav-link active">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Mon Livre</span>
+            </a>
+            <a href="encyclopedie.html" class="nav-link">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Toutes les Recettes</span>
+            </a>
+            <a href="cuisine.html" class="nav-link">
+                <i class="fa-solid fa-fire-burner"></i>
+                <span>La Cuisine</span>
+            </a>
+            <a href="trade.html" class="nav-link">
+                <i class="fa-solid fa-right-left"></i>
+                <span>Échanges (Trade)</span>
+            </a>
+            <a href="guilde.html" class="nav-link">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Guilde</span>
+            </a>
+            <a href="quetes.html" class="nav-link">
+                <i class="fa-solid fa-scroll"></i>
+                <span>Quêtes du Chef</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <span>Profil</span>
+            </a>
+            <a href="parametres.html" class="nav-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+
+        <!-- MINI PROFIL JOUEUR PERSISTANT -->
+        <div class="sidebar-user-card" id="sidebar-user-card">
+            <div class="user-avatar-badge" id="sidebar-user-avatar">👨‍🍳</div>
+            <div class="user-info-badge">
+                <span class="user-name-text" id="sidebar-username">Chef Invité</span>
+                <span class="user-role-text" id="sidebar-user-title">Commis de Cuisine</span>
+                <div class="user-mini-currencies">
+                    <span title="Toques d'Or"><i class="fa-solid fa-crown text-gold"></i> <strong id="sidebar-toques-count">0</strong></span>
+                    <span title="Boosters"><i class="fa-solid fa-box-open text-cyan"></i> <strong id="sidebar-packs-count">10/10</strong></span>
+                </div>
+            </div>
+            <button class="user-logout-btn" id="logout-btn" title="Se déconnecter">
+                <i class="fa-solid fa-power-off"></i>
+            </button>
         </div>
-      </div>
-    </section>
+    </aside>
 
-    <!-- GRILLE DES CARTES DE RECETTES -->
-    <div class="recipes-grid" id="recipesBookGrid">
-      <!-- Généré dynamiquement par script.js avec dimensions compactes et étoile favori -->
+    <!-- CONTENU PRINCIPAL -->
+    <main class="app-main-content">
+
+        <!-- HEADER DE PAGE -->
+        <header class="page-top-bar">
+            <div class="page-title-group">
+                <h1 class="page-heading"><i class="fa-solid fa-book-bookmark text-gold"></i> Mon Livre de Recettes</h1>
+                <p class="page-subheading">Consultez uniquement les recettes que vous possédez. Le compteur <strong class="text-gold">xN</strong> indique vos doublons échangeables !</p>
+            </div>
+
+            <div class="quick-currencies-bar">
+                <div class="currency-pill">
+                    <i class="fa-solid fa-crown text-gold"></i>
+                    <span>Toques :</span>
+                    <strong id="header-toques">0</strong>
+                </div>
+                <div class="currency-pill">
+                    <i class="fa-solid fa-box-open text-cyan"></i>
+                    <span>Packs :</span>
+                    <strong id="header-packs">10/10</strong>
+                </div>
+            </div>
+        </header>
+
+        <!-- BARRE DE STATISTIQUES COLLECTION -->
+        <section class="collection-meta-bar mb-4">
+            <div class="collection-stats-group">
+                <div class="collection-stat-unit">
+                    <i class="fa-solid fa-utensils text-gold"></i>
+                    <div class="collection-stat-text">
+                        <span>Recettes Possédées</span>
+                        <strong id="stat-distinct-owned">0 / 30</strong>
+                    </div>
+                </div>
+
+                <div class="collection-stat-unit">
+                    <i class="fa-solid fa-layer-group text-cyan"></i>
+                    <div class="collection-stat-text">
+                        <span>Total Exemplaires</span>
+                        <strong id="stat-total-copies">0 cartes</strong>
+                    </div>
+                </div>
+
+                <div class="collection-stat-unit">
+                    <i class="fa-solid fa-chart-pie text-purple"></i>
+                    <div class="collection-stat-text">
+                        <span>Complétion</span>
+                        <strong id="stat-completion-pct">0%</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <a href="encyclopedie.html" class="btn-trade-shortcut" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255,255,255,0.15);">
+                    <i class="fa-solid fa-book-open"></i> Voir tout le catalogue (30)
+                </a>
+            </div>
+        </section>
+
+        <!-- FILTRES ET RECHERCHE -->
+        <section class="filters-toolbar mb-4">
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="recipe-search-input" placeholder="Rechercher par nom ou pays de cuisine...">
+            </div>
+
+            <div class="rarity-filter-chips">
+                <button class="filter-chip active" data-filter="all">Toutes</button>
+                <button class="filter-chip" data-filter="common">Commune</button>
+                <button class="filter-chip" data-filter="rare">Rare</button>
+                <button class="filter-chip" data-filter="epic">Épique</button>
+                <button class="filter-chip" data-filter="legendary">Légendaire</button>
+                <button class="filter-chip" data-filter="mythic">Mythique</button>
+            </div>
+        </section>
+
+        <!-- GRILLE DES RECETTES POSSÉDÉES -->
+        <section class="recipe-grid" id="owned-recipes-container">
+            <!-- Rendu dynamique via JS -->
+        </section>
+
+    </main>
+
+    <!-- MODAL DÉTAIL DE LA RECETTE -->
+    <div class="recipe-detail-modal-overlay" id="recipe-modal" style="display: none;">
+        <div class="recipe-detail-modal-card">
+            <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+            
+            <div class="modal-header-banner" id="modal-card-banner">
+                <div class="modal-rarity-badge" id="modal-rarity">Légendaire</div>
+                <div class="modal-copies-badge" id="modal-copies">Possédé : x1</div>
+                <h2 id="modal-title">Bœuf Wellington Royal</h2>
+                <span class="modal-origin" id="modal-origin"><i class="fa-solid fa-earth-americas"></i> Royaume-Uni</span>
+            </div>
+
+            <div class="modal-scroll-content">
+                <div class="modal-dish-preview-row">
+                    <img id="modal-dish-image" src="" alt="Photo de la recette">
+                    <div class="modal-dish-quick-specs">
+                        <div class="spec-tile">
+                            <i class="fa-solid fa-clock"></i>
+                            <div>
+                                <small>Temps total</small>
+                                <strong id="modal-time">2h 00 min</strong>
+                            </div>
+                        </div>
+                        <div class="spec-tile">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <div>
+                                <small>Difficulté</small>
+                                <strong id="modal-difficulty">Étoilé ★★★</strong>
+                            </div>
+                        </div>
+                        <div class="spec-tile">
+                            <i class="fa-solid fa-users"></i>
+                            <div>
+                                <small>Portions</small>
+                                <strong id="modal-servings">6 pers.</strong>
+                            </div>
+                        </div>
+                        <div class="spec-tile">
+                            <i class="fa-solid fa-fire"></i>
+                            <div>
+                                <small>Calories</small>
+                                <strong id="modal-calories">820 kcal</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-desc-box mt-3">
+                    <p id="modal-desc"></p>
+                </div>
+
+                <div class="modal-recipe-columns mt-3">
+                    <div class="ingredients-column">
+                        <h3><i class="fa-solid fa-basket-shopping text-gold"></i> Ingrédients</h3>
+                        <ul id="modal-ingredients-list" class="styled-ingredients-list"></ul>
+                    </div>
+                    <div class="steps-column">
+                        <h3><i class="fa-solid fa-list-ol text-cyan"></i> Préparation pas à pas</h3>
+                        <ol id="modal-steps-list" class="styled-steps-list"></ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer-actions">
+                <button class="btn-secondary" id="modal-btn-trade">
+                    <i class="fa-solid fa-right-left"></i> Proposer à l'échange
+                </button>
+                <a href="cuisine.html" class="btn-primary" id="modal-btn-cook">
+                    <i class="fa-solid fa-fire-burner"></i> Cuisiner cette recette
+                </a>
+            </div>
+        </div>
     </div>
 
-    <!-- PAGINATION DYNAMIQUE -->
-    <div class="pagination-container" id="recipePagination">
-      <!-- Boutons Précédent / Info Page / Suivant -->
-    </div>
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container" class="toast-container"></div>
 
-  </main>
+    <!-- SCRIPTS -->
+    <script src="script.js"></script>
+    <script>
+        let currentFilter = 'all';
+        let searchQuery = '';
+        let activeSelectedRecipeId = null;
 
-  <script src="script.js"></script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderOwnedRecipes();
+            initFiltersAndSearch();
+            setupModalListeners();
+        });
+
+        // Rendu exclusif des recettes possédées
+        function renderOwnedRecipes() {
+            const container = document.getElementById('owned-recipes-container');
+            const currentUser = window.GK.getCurrentUser();
+            if (!container || !currentUser) return;
+
+            // Recettes ayant au moins 1 exemplaire dans l'inventaire
+            const ownedRecipes = window.GK.RECIPES_DB.filter(recipe => {
+                return window.GK.getCardQuantity(recipe.id) > 0;
+            });
+
+            // Mise à jour de la barre statistique
+            const distinctCount = ownedRecipes.length;
+            let totalCopies = 0;
+            ownedRecipes.forEach(r => {
+                totalCopies += window.GK.getCardQuantity(r.id);
+            });
+            const pct = Math.round((distinctCount / window.GK.RECIPES_DB.length) * 100);
+
+            document.getElementById('stat-distinct-owned').textContent = `${distinctCount} / ${window.GK.RECIPES_DB.length}`;
+            document.getElementById('stat-total-copies').textContent = `${totalCopies} carte${totalCopies > 1 ? 's' : ''}`;
+            document.getElementById('stat-completion-pct').textContent = `${pct}%`;
+
+            // Application des filtres de rareté et de recherche
+            const filtered = ownedRecipes.filter(recipe => {
+                const matchFilter = (currentFilter === 'all') || (recipe.rarity === currentFilter);
+                const matchSearch = recipe.name.toLowerCase().includes(searchQuery) || 
+                                    recipe.origin.toLowerCase().includes(searchQuery);
+                return matchFilter && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                if (ownedRecipes.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-book-card col-span-full">
+                            <i class="fa-solid fa-box-open fa-3x text-cyan mb-3"></i>
+                            <h3>Votre livre de recettes est vide</h3>
+                            <p>Vous n'avez pas encore tiré de cartes. Ouvrez vos premiers boosters gratuits dès maintenant !</p>
+                            <a href="index.html" class="btn-primary mt-3"><i class="fa-solid fa-gem"></i> Aller aux Tirages</a>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-book-card col-span-full">
+                            <i class="fa-solid fa-filter fa-3x text-gold mb-3"></i>
+                            <h3>Aucune recette trouvée</h3>
+                            <p>Aucune recette de votre collection ne correspond à ces critères de recherche.</p>
+                        </div>
+                    `;
+                }
+                return;
+            }
+
+            // Génération des cartes avec le badge xN SOUS la rareté
+            container.innerHTML = filtered.map(recipe => {
+                const count = window.GK.getCardQuantity(recipe.id);
+                const rarityLabels = {
+                    common: 'Commune',
+                    rare: 'Rare',
+                    epic: 'Épique',
+                    legendary: 'Légendaire',
+                    mythic: 'Mythique'
+                };
+
+                return `
+                    <div class="recipe-book-card rarity-card-${recipe.rarity}" onclick="openRecipeDetailModal('${recipe.id}')">
+                        
+                        <!-- COLONNE HAUT-GAUCHE : Rareté + Badge xN en dessous -->
+                        <div class="card-rarity-column">
+                            <span class="rarity-badge rarity-${recipe.rarity}">
+                                ${rarityLabels[recipe.rarity]}
+                            </span>
+                            <span class="card-count-badge" title="Vous possédez ${count} exemplaire(s)">
+                                x${count}
+                            </span>
+                        </div>
+
+                        <!-- Badge Pays en haut à droite -->
+                        <span class="country-pill-badge">
+                            <i class="fa-solid fa-earth-americas"></i> ${recipe.origin}
+                        </span>
+
+                        <div class="card-image-wrapper">
+                            <img src="${recipe.image}" alt="${recipe.name}" class="card-thumb" loading="lazy">
+                        </div>
+
+                        <div class="card-content-block">
+                            <h3 class="card-dish-title">${recipe.name}</h3>
+                            <p class="card-dish-snippet">${recipe.description}</p>
+
+                            <div class="card-meta-tags">
+                                <span><i class="fa-solid fa-clock"></i> ${recipe.time}</span>
+                                <span><i class="fa-solid fa-fire"></i> ${recipe.calories} kcal</span>
+                            </div>
+                        </div>
+
+                        <div class="card-action-bar">
+                            <button class="btn-card-inspect">
+                                <i class="fa-solid fa-eye"></i> Voir la recette
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Filtres & Barre de recherche
+        function initFiltersAndSearch() {
+            const chips = document.querySelectorAll('.filter-chip');
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    chips.forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    currentFilter = chip.getAttribute('data-filter');
+                    renderOwnedRecipes();
+                });
+            });
+
+            const searchInput = document.getElementById('recipe-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value.trim().toLowerCase();
+                    renderOwnedRecipes();
+                });
+            }
+        }
+
+        // Modal de détails
+        function openRecipeDetailModal(recipeId) {
+            const recipe = window.GK.RECIPES_DB.find(r => r.id === recipeId);
+            if (!recipe) return;
+
+            activeSelectedRecipeId = recipe.id;
+            const count = window.GK.getCardQuantity(recipe.id);
+
+            const rarityLabels = {
+                common: 'Commune',
+                rare: 'Rare',
+                epic: 'Épique',
+                legendary: 'Légendaire',
+                mythic: 'Mythique'
+            };
+
+            document.getElementById('modal-rarity').textContent = rarityLabels[recipe.rarity];
+            document.getElementById('modal-rarity').className = `modal-rarity-badge rarity-${recipe.rarity}`;
+            document.getElementById('modal-copies').textContent = `Possédé : x${count}`;
+            document.getElementById('modal-title').textContent = recipe.name;
+            document.getElementById('modal-origin').innerHTML = `<i class="fa-solid fa-earth-americas"></i> ${recipe.origin}`;
+            document.getElementById('modal-dish-image').src = recipe.image;
+            document.getElementById('modal-time').textContent = recipe.time;
+            document.getElementById('modal-difficulty').textContent = '★'.repeat(recipe.difficulty) + '☆'.repeat(3 - recipe.difficulty);
+            document.getElementById('modal-servings').textContent = `${recipe.servings} pers.`;
+            document.getElementById('modal-calories').textContent = `${recipe.calories} kcal`;
+            document.getElementById('modal-desc').textContent = recipe.description;
+
+            // Ingrédients
+            const ingList = document.getElementById('modal-ingredients-list');
+            ingList.innerHTML = recipe.ingredients.map(ing => `<li><i class="fa-solid fa-check text-gold"></i> ${ing}</li>`).join('');
+
+            // Étapes
+            const stepsList = document.getElementById('modal-steps-list');
+            stepsList.innerHTML = recipe.steps.map(step => `<li>${step}</li>`).join('');
+
+            // Lien direct vers la cuisine
+            const cookBtn = document.getElementById('modal-btn-cook');
+            cookBtn.href = `cuisine.html?id=${recipe.id}`;
+
+            document.getElementById('recipe-modal').style.display = 'flex';
+        }
+
+        function setupModalListeners() {
+            const modal = document.getElementById('recipe-modal');
+            const closeBtn = document.getElementById('modal-close-btn');
+            const tradeBtn = document.getElementById('modal-btn-trade');
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    modal.style.display = 'none';
+                });
+            }
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.style.display = 'none';
+            });
+
+            if (tradeBtn) {
+                tradeBtn.addEventListener('click', () => {
+                    if (activeSelectedRecipeId) {
+                        // Redirection directe vers la page d'échange avec pré-sélection
+                        window.location.href = `trade.html?offer=${activeSelectedRecipeId}`;
+                    }
+                });
+            }
+        }
+    </script>
 </body>
 </html>
