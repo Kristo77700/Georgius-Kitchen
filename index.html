@@ -6,13 +6,9 @@
     <title>Georgius Kitchen - Gacha Culinaire Mondial</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* ==========================================================================
-           STYLE COMPLET INTÉGRÉ - ANTI-BUG DE CACHE GITHUB PAGES
-           ========================================================================== */
         :root {
             --bg-main: #0b0e14;
             --bg-card: #131722;
-            --bg-card-hover: #1a2030;
             --bg-sidebar: #0e121b;
             --border-color: #232a3d;
             --border-light: #2e3750;
@@ -39,11 +35,7 @@
             --font-main: 'Plus Jakarta Sans', sans-serif;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body.dark-theme {
             background-color: var(--bg-main);
@@ -53,13 +45,9 @@
             min-height: 100vh;
         }
 
-        .app-layout {
-            display: flex;
-            min-height: 100vh;
-            width: 100vw;
-        }
+        .app-layout { display: flex; min-height: 100vh; width: 100vw; }
 
-        /* SIDEBAR PERMANENTE */
+        /* SIDEBAR */
         .sidebar {
             width: 260px;
             min-width: 260px;
@@ -97,27 +85,10 @@
             box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
         }
 
-        .brand-text h1 {
-            font-size: 18px;
-            font-weight: 800;
-            color: #fff;
-            line-height: 1.1;
-        }
+        .brand-text h1 { font-size: 18px; font-weight: 800; color: #fff; line-height: 1.1; }
+        .brand-sub { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--accent-gold); }
 
-        .brand-sub {
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            color: var(--accent-gold);
-        }
-
-        .nav-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 24px;
-            flex-grow: 1;
-        }
+        .nav-menu { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; flex-grow: 1; }
 
         .nav-item {
             display: flex;
@@ -133,11 +104,7 @@
             border: 1px solid transparent;
         }
 
-        .nav-item:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.04);
-        }
-
+        .nav-item:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
         .nav-item.active {
             color: #fff;
             background: linear-gradient(90deg, rgba(245, 158, 11, 0.15), transparent);
@@ -145,14 +112,7 @@
             font-weight: 700;
         }
 
-        .nav-item .icon {
-            font-size: 16px;
-        }
-
-        .sidebar-footer {
-            padding-top: 18px;
-            border-top: 1px solid var(--border-color);
-        }
+        .sidebar-footer { padding-top: 18px; border-top: 1px solid var(--border-color); }
 
         .currency-badge {
             display: flex;
@@ -173,17 +133,8 @@
             border-radius: 6px;
         }
 
-        .curr-val strong {
-            font-size: 16px;
-            font-weight: 800;
-            color: #fff;
-            display: block;
-        }
-
-        .curr-val small {
-            font-size: 11px;
-            color: var(--text-muted);
-        }
+        .curr-val strong { font-size: 16px; font-weight: 800; color: #fff; display: block; }
+        .curr-val small { font-size: 11px; color: var(--text-muted); }
 
         /* MAIN CONTENT */
         .main-content {
@@ -193,7 +144,6 @@
             max-width: calc(100vw - 260px);
         }
 
-        /* TOPBAR */
         .topbar {
             display: flex;
             justify-content: space-between;
@@ -219,10 +169,7 @@
             margin-bottom: 6px;
         }
 
-        .stamina-header strong {
-            color: #22c55e;
-            font-size: 13px;
-        }
+        .stamina-header strong { color: #22c55e; font-size: 13px; }
 
         .stamina-bar-track {
             height: 8px;
@@ -239,10 +186,7 @@
             transition: width 0.3s ease;
         }
 
-        .pity-counters {
-            display: flex;
-            gap: 12px;
-        }
+        .pity-counters { display: flex; gap: 12px; }
 
         .pity-pill {
             background: var(--bg-card);
@@ -258,15 +202,10 @@
         .pity-pill.mythic-pity strong { color: var(--mythic); font-size: 13px; }
         .pity-pill.leg-pity strong { color: var(--legendaire); font-size: 13px; }
 
-        .pill-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-        }
+        .pill-dot { width: 8px; height: 8px; border-radius: 50%; }
         .mythic-pity .pill-dot { background: var(--mythic); box-shadow: 0 0 8px var(--mythic); }
         .leg-pity .pill-dot { background: var(--legendaire); box-shadow: 0 0 8px var(--legendaire); }
 
-        /* DASHBOARD LAYOUT */
         .gacha-dashboard {
             display: grid;
             grid-template-columns: 1fr 340px;
@@ -274,7 +213,6 @@
             align-items: start;
         }
 
-        /* BANNIÈRE DE TIRAGE */
         .pull-banner {
             background: linear-gradient(180deg, #161c2b 0%, #0f131e 100%);
             border: 1px solid var(--border-light);
@@ -305,10 +243,7 @@
             letter-spacing: 1px;
         }
 
-        .rarity-rates-strip {
-            display: flex;
-            gap: 6px;
-        }
+        .rarity-rates-strip { display: flex; gap: 6px; }
 
         .rate-tag {
             font-size: 10px;
@@ -320,14 +255,8 @@
         .rate-tag.leg { background: rgba(245, 158, 11, 0.15); color: var(--legendaire); border: 1px solid var(--legendaire); }
         .rate-tag.epic { background: rgba(168, 85, 247, 0.15); color: var(--epic); border: 1px solid var(--epic); }
 
-        /* ==========================================================================
-           LA VRAIE CARTE À COLLECTIONNER (TAILLE STRICTE ET PROPORTIONNÉE)
-           ========================================================================== */
-        .showcase-3d-scene {
-            perspective: 1000px;
-            margin: 10px 0 20px 0;
-            cursor: pointer;
-        }
+        /* CARTE 3D COMPACTE */
+        .showcase-3d-scene { perspective: 1000px; margin: 10px 0 20px 0; cursor: pointer; }
 
         .showcase-3d-card {
             width: 250px;
@@ -345,20 +274,8 @@
             position: relative;
         }
 
-        .showcase-img-wrap {
-            height: 155px;
-            width: 100%;
-            position: relative;
-            overflow: hidden;
-            background: #000;
-        }
-
-        .showcase-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+        .showcase-img-wrap { height: 155px; width: 100%; position: relative; overflow: hidden; background: #000; }
+        .showcase-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
         .showcase-overlay-tag {
             position: absolute;
@@ -395,20 +312,8 @@
             background: linear-gradient(180deg, #151a26, #0e121b);
         }
 
-        .showcase-body h3 {
-            font-size: 14px;
-            font-weight: 800;
-            color: #fff;
-            line-height: 1.3;
-        }
-
-        .showcase-quote {
-            font-size: 11px;
-            color: var(--text-secondary);
-            font-style: italic;
-            line-height: 1.3;
-            margin: 4px 0;
-        }
+        .showcase-body h3 { font-size: 14px; font-weight: 800; color: #fff; line-height: 1.3; }
+        .showcase-quote { font-size: 11px; color: var(--text-secondary); font-style: italic; line-height: 1.3; margin: 4px 0; }
 
         .showcase-footer {
             display: flex;
@@ -421,7 +326,6 @@
             color: var(--accent-gold);
         }
 
-        /* CONTRÔLES DU TIRAGE */
         .banner-controls {
             display: flex;
             flex-direction: column;
@@ -430,14 +334,8 @@
             width: 100%;
         }
 
-        .cooldown-notice {
-            font-size: 12px;
-            color: var(--text-secondary);
-        }
-
-        .cooldown-notice strong {
-            color: var(--accent-cyan);
-        }
+        .cooldown-notice { font-size: 12px; color: var(--text-secondary); }
+        .cooldown-notice strong { color: var(--accent-cyan); }
 
         .gacha-pull-btn {
             width: 100%;
@@ -455,25 +353,14 @@
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .gacha-pull-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(234, 88, 12, 0.45);
-        }
+        .gacha-pull-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(234, 88, 12, 0.45); }
+        .gacha-pull-btn:disabled { background: #232a3d; color: #64748b; box-shadow: none; cursor: not-allowed; }
 
-        .gacha-pull-btn:disabled {
-            background: #232a3d;
-            color: #64748b;
-            box-shadow: none;
-            cursor: not-allowed;
-        }
+        .guarantee-text { font-size: 11px; color: var(--accent-gold); font-weight: 600; }
 
-        .guarantee-text {
-            font-size: 11px;
-            color: var(--accent-gold);
-            font-weight: 600;
-        }
-
-        /* RATE-UP PANEL */
+        /* ==========================================================================
+           RATE-UP PANEL + CHRONOMÈTRE DE ROTATION ULTRA-LISIBLE
+           ========================================================================== */
         .rateup-panel {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -496,19 +383,26 @@
             font-size: 14px;
             font-weight: 800;
             color: #fff;
+            letter-spacing: 0.5px;
         }
 
-        .daily-timer {
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-
-        .rateup-list {
+        /* BADGE CHRONOMÈTRE DE ROTATION LUMINEUX */
+        .daily-timer-badge {
+            background: rgba(6, 182, 212, 0.14);
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            color: var(--accent-cyan);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
             display: flex;
-            flex-direction: column;
-            gap: 12px;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.15);
         }
+
+        .rateup-list { display: flex; flex-direction: column; gap: 12px; }
 
         .rateup-item {
             background: #0e121b;
@@ -527,9 +421,7 @@
             background: linear-gradient(90deg, rgba(255, 42, 85, 0.08), transparent);
         }
 
-        .rateup-item.leg-item {
-            border-color: rgba(245, 158, 11, 0.3);
-        }
+        .rateup-item.leg-item { border-color: rgba(245, 158, 11, 0.3); }
 
         .rateup-item img {
             width: 52px;
@@ -539,11 +431,7 @@
             flex-shrink: 0;
         }
 
-        .rateup-info {
-            flex-grow: 1;
-            min-width: 0;
-        }
-
+        .rateup-info { flex-grow: 1; min-width: 0; }
         .rateup-info h4 {
             font-size: 12px;
             font-weight: 700;
@@ -553,10 +441,7 @@
             text-overflow: ellipsis;
         }
 
-        .rateup-info p {
-            font-size: 11px;
-            color: var(--text-secondary);
-        }
+        .rateup-info p { font-size: 11px; color: var(--text-secondary); }
 
         .rateup-boost-tag {
             position: absolute;
@@ -571,9 +456,7 @@
         .mythic-highlight .rateup-boost-tag { background: var(--mythic); color: #fff; }
         .leg-item .rateup-boost-tag { background: var(--legendaire); color: #000; }
 
-        /* ==========================================================================
-           MODAL DE RÉVÉLATION DU BOOSTER (TOTALEMENT INVISIBLE PAR DÉFAUT !)
-           ========================================================================== */
+        /* MODAL GACHA */
         .gacha-reveal-modal {
             position: fixed !important;
             top: 0 !important;
@@ -581,14 +464,12 @@
             width: 100vw !important;
             height: 100vh !important;
             z-index: 99999 !important;
-            display: none !important; /* STRICTEMENT MASQUÉ */
+            display: none !important;
             align-items: center;
             justify-content: center;
         }
 
-        .gacha-reveal-modal.active {
-            display: flex !important; /* APPARAÎT SEULEMENT APRÈS LE CLIC */
-        }
+        .gacha-reveal-modal.active { display: flex !important; }
 
         .modal-backdrop {
             position: absolute;
@@ -615,21 +496,9 @@
             box-shadow: 0 25px 60px rgba(0,0,0,0.8);
         }
 
-        .reveal-header {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .reveal-header h2 {
-            font-size: 22px;
-            font-weight: 900;
-            color: #fff;
-        }
-
-        .reveal-header p {
-            font-size: 12px;
-            color: var(--text-secondary);
-        }
+        .reveal-header { text-align: center; margin-bottom: 24px; }
+        .reveal-header h2 { font-size: 22px; font-weight: 900; color: #fff; }
+        .reveal-header p { font-size: 12px; color: var(--text-secondary); }
 
         .reveal-cards-grid {
             display: grid;
@@ -656,19 +525,8 @@
         .gacha-reveal-card.rarity-rare { border-color: var(--rare); box-shadow: 0 0 8px var(--rare-glow); }
         .gacha-reveal-card.rarity-commun { border-color: var(--commun); }
 
-        .card-img-box {
-            height: 120px;
-            width: 100%;
-            position: relative;
-            overflow: hidden;
-            background: #000;
-        }
-
-        .card-img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .card-img-box { height: 120px; width: 100%; position: relative; overflow: hidden; background: #000; }
+        .card-img-box img { width: 100%; height: 100%; object-fit: cover; }
 
         .card-rarity-pill {
             position: absolute;
@@ -696,27 +554,9 @@
             background: #111522;
         }
 
-        .card-origin-tag {
-            font-size: 9px;
-            font-weight: 800;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-        }
-
-        .card-details h3 {
-            font-size: 12px;
-            font-weight: 700;
-            color: #fff;
-            margin: 3px 0;
-            line-height: 1.2;
-        }
-
-        .card-quote {
-            font-size: 10px;
-            color: var(--text-muted);
-            font-style: italic;
-            line-height: 1.2;
-        }
+        .card-origin-tag { font-size: 9px; font-weight: 800; color: var(--accent-gold); text-transform: uppercase; }
+        .card-details h3 { font-size: 12px; font-weight: 700; color: #fff; margin: 3px 0; line-height: 1.2; }
+        .card-quote { font-size: 10px; color: var(--text-muted); font-style: italic; line-height: 1.2; }
 
         .card-stats {
             display: flex;
@@ -741,10 +581,7 @@
             transition: transform 0.15s ease, background 0.2s;
         }
 
-        .confirm-pack-btn:hover {
-            background: var(--accent-gold);
-            transform: scale(1.02);
-        }
+        .confirm-pack-btn:hover { background: var(--accent-gold); transform: scale(1.02); }
     </style>
 </head>
 <body class="dark-theme">
@@ -762,23 +599,23 @@
 
             <nav class="nav-menu">
                 <a href="index.html" class="nav-item active">
-                    <span class="icon">✨</span>
+                    <span>✨</span>
                     <span>Tirages Booster</span>
                 </a>
                 <a href="recettes.html" class="nav-item">
-                    <span class="icon">📖</span>
+                    <span>📖</span>
                     <span>Recettes du Monde</span>
                 </a>
                 <a href="cuisine.html" class="nav-item">
-                    <span class="icon">👨‍🍳</span>
+                    <span>👨‍🍳</span>
                     <span>Plan de Cuisine</span>
                 </a>
                 <a href="quetes.html" class="nav-item">
-                    <span class="icon">📜</span>
+                    <span>📜</span>
                     <span>Quêtes & Défis</span>
                 </a>
                 <a href="parametres.html" class="nav-item">
-                    <span class="icon">⚙️</span>
+                    <span>⚙️</span>
                     <span>Paramètres</span>
                 </a>
             </nav>
@@ -794,9 +631,9 @@
             </div>
         </aside>
 
-        <!-- ZONE CENTRALE DU GACHA -->
+        <!-- CONTENU DU GACHA -->
         <main class="main-content">
-            <!-- TOP BAR (ÉNERGIE & QUOTAS) -->
+            <!-- TOP BAR (ÉNERGIE & QUOTAS STRICTS) -->
             <header class="topbar">
                 <div class="stamina-box">
                     <div class="stamina-header">
@@ -809,12 +646,12 @@
                 </div>
 
                 <div class="pity-counters">
-                    <div class="pity-pill mythic-pity">
+                    <div class="pity-pill mythic-pity" title="Ne se reset qu'à l'obtention d'une carte Mythique">
                         <span class="pill-dot"></span>
                         <span>Quota Mythique :</span>
                         <strong class="pity-mythic-count">0 / 120</strong>
                     </div>
-                    <div class="pity-pill leg-pity">
+                    <div class="pity-pill leg-pity" title="Ne se reset qu'à l'obtention d'une carte Légendaire">
                         <span class="pill-dot"></span>
                         <span>Quota Légendaire :</span>
                         <strong class="pity-leg-count">0 / 40</strong>
@@ -822,9 +659,9 @@
                 </div>
             </header>
 
-            <!-- DASHBOARD GACHA -->
+            <!-- ZONE CENTRALE GACHA -->
             <div class="gacha-dashboard">
-                <!-- BANNIÈRE DE TIRAGE AVEC LA CARTE 3D -->
+                <!-- BANNIÈRE PRINCIPALE -->
                 <section class="pull-banner">
                     <div class="banner-top-tags">
                         <span class="banner-badge">SAISON MONDIALE 1</span>
@@ -835,7 +672,7 @@
                         </div>
                     </div>
 
-                    <!-- VRAIE CARTE À COLLECTIONNER COMPACTE EN RELIEF -->
+                    <!-- CARTE 3D COMPACTE -->
                     <div class="showcase-3d-scene" id="cardScene">
                         <div class="showcase-3d-card" id="floatingPreviewCard">
                             <div class="showcase-img-wrap">
@@ -854,7 +691,6 @@
                         </div>
                     </div>
 
-                    <!-- BOUTONS ET COMPTE À REBOURS -->
                     <div class="banner-controls">
                         <p class="cooldown-notice" id="packTimerDisplay">
                             Chargement de l'énergie...
@@ -866,11 +702,14 @@
                     </div>
                 </section>
 
-                <!-- PANNEAU LATÉRAL RATE-UP DU JOUR -->
+                <!-- PANNEAU RATE-UP DU JOUR AVEC HORLOGE EN DIRECT -->
                 <aside class="rateup-panel">
                     <div class="rateup-header">
                         <h3>RATE-UP DU JOUR</h3>
-                        <span class="daily-timer">ROTATION 00:00</span>
+                        <!-- CHRONOMÈTRE LUMINEUX EN DIRECT -->
+                        <div class="daily-timer-badge" id="dailyRotationTimer">
+                            <span>⏱️ CALCUL...</span>
+                        </div>
                     </div>
                     <div class="rateup-list" id="rateUpCardsContainer">
                         <!-- Rempli par JavaScript -->
@@ -880,7 +719,7 @@
         </main>
     </div>
 
-    <!-- MODAL DU BOOSTER OUVERT (TOTALEMENT MASQUÉ AU CHARGEMENT) -->
+    <!-- MODAL DU BOOSTER (MASQUÉ AU CHARGEMENT) -->
     <div class="gacha-reveal-modal" id="packRevealModal">
         <div class="modal-backdrop" onclick="closeRevealModal()"></div>
         <div class="modal-content">
@@ -890,7 +729,7 @@
             </div>
             
             <div class="reveal-cards-grid" id="cardsRevealGrid">
-                <!-- 5 Cartes générées par le script -->
+                <!-- 5 Cartes générées en JS -->
             </div>
 
             <button class="confirm-pack-btn" id="closeModalBtn" onclick="closeRevealModal()">
