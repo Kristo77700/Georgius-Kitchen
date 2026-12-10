@@ -24,9 +24,9 @@ body {
     min-height: 100vh;
 }
 
-/* 1. BARRE LATÉRALE À GAUCHE (SIDEBAR WIKIMASTER) */
+/* 1. BARRE LATÉRALE À GAUCHE */
 aside.sidebar {
-    width: 270px;
+    width: 260px;
     background-color: var(--bg-sidebar);
     border-right: 1px solid var(--border);
     display: flex;
@@ -46,12 +46,7 @@ aside.sidebar {
     align-items: center;
     gap: 12px;
 }
-
-.brand-logo {
-    font-size: 2rem;
-    filter: drop-shadow(0 0 10px var(--accent-glow));
-}
-
+.brand-logo { font-size: 2rem; filter: drop-shadow(0 0 10px var(--accent-glow)); }
 .brand-text {
     font-family: 'Rajdhani', sans-serif;
     font-size: 1.5rem;
@@ -80,14 +75,12 @@ aside.sidebar {
     font-size: 0.95rem;
     transition: all 0.2s ease;
 }
-
 .nav-links a:hover, .nav-links a.active {
     color: #ffffff;
     background: #1c2430;
     border-left: 4px solid var(--accent);
 }
 
-/* HUD DU JOUEUR (EN BAS DE LA SIDEBAR) */
 .user-hud {
     padding: 1.4rem;
     border-top: 1px solid var(--border);
@@ -106,29 +99,34 @@ aside.sidebar {
     font-weight: 700;
 }
 
-/* 2. CONTENU PRINCIPAL À DROITE */
+/* 2. ZONE PRINCIPALE MULTI-COLONNES */
 main.main-content {
-    margin-left: 270px;
+    margin-left: 260px;
     flex: 1;
-    padding: 2.5rem 3rem;
-    max-width: 1200px;
+    padding: 2rem 2.5rem;
+    max-width: 1450px;
 }
 
-/* BANNIÈRE DE TIRAGE STYLE WIKIMASTER */
+.pull-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 25px;
+}
+
+/* BANNIÈRE CENTRALE DE TIRAGE */
 .pull-banner {
     background: linear-gradient(180deg, #161c24 0%, #10141a 100%);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 2.5rem;
+    padding: 2.2rem;
     text-align: center;
     position: relative;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    margin-bottom: 2.5rem;
 }
 
 .banner-title {
     font-family: 'Rajdhani', sans-serif;
-    font-size: 2.6rem;
+    font-size: 2.3rem;
     font-weight: 800;
     margin-bottom: 6px;
     color: #fff;
@@ -137,54 +135,53 @@ main.main-content {
 .rarity-tags {
     display: flex;
     justify-content: center;
-    gap: 10px;
-    margin: 1rem 0 2rem 0;
+    gap: 8px;
+    margin: 1rem 0 1.5rem 0;
     flex-wrap: wrap;
 }
 
 .rarity-badge {
-    padding: 5px 12px;
+    padding: 4px 10px;
     border-radius: 6px;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
 }
 
-/* VRAIE CARTE HOLOGRAPHIQUE 3D DANS LA BANNIÈRE */
+/* CARTE 3D EN VEDETTE AU CENTRE */
 .showcase-card-container {
     perspective: 1000px;
     display: flex;
     justify-content: center;
-    margin: 1.8rem 0;
+    margin: 1.2rem 0;
 }
 
 .showcase-card {
-    width: 220px;
-    height: 310px;
+    width: 210px;
+    height: 290px;
     background: linear-gradient(135deg, #1f2733 0%, #0f141a 100%);
     border: 3px solid var(--legendary);
     border-radius: 14px;
-    padding: 15px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 10px 35px var(--accent-glow), inset 0 0 15px rgba(241, 196, 15, 0.3);
+    box-shadow: 0 10px 30px var(--accent-glow);
     animation: floatCard 4s ease-in-out infinite alternate;
 }
 
 @keyframes floatCard {
     0% { transform: translateY(0) rotateY(-8deg); }
-    100% { transform: translateY(-12px) rotateY(8deg); }
+    100% { transform: translateY(-10px) rotateY(8deg); }
 }
 
 .showcase-art {
-    font-size: 4.8rem;
-    margin: 10px 0;
+    font-size: 4.5rem;
+    margin: 8px 0;
     filter: drop-shadow(0 6px 12px rgba(0,0,0,0.6));
 }
 
-/* BOUTONS D'ACTION */
 .btn-pull {
     background: var(--accent);
     color: #000;
@@ -197,45 +194,118 @@ main.main-content {
     box-shadow: 0 4px 20px var(--accent-glow);
     transition: transform 0.1s, filter 0.2s;
 }
-
 .btn-pull:hover { filter: brightness(1.15); transform: translateY(-2px); }
 .btn-pull:active { transform: scale(0.97); }
 .btn-pull:disabled { background: #344050; color: #718093; cursor: not-allowed; box-shadow: none; }
 
-/* GRILLE DU RÉSULTAT DU PULL */
+/* 3. COLONNE DE DROITE : TAUX BOOSTÉS DU JOUR & PITY */
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.side-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+}
+
+.rateup-item {
+    background: #11161d;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.rateup-item.MYTHIC { border-color: var(--mythic); box-shadow: inset 0 0 10px rgba(235, 47, 6, 0.25); }
+.rateup-item.LEGENDARY { border-color: var(--legendary); box-shadow: inset 0 0 10px rgba(241, 196, 15, 0.25); }
+
+.rate-boost-tag {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    background: #27ae60;
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+}
+
+/* JAUGE DE PITY / QUOTA */
+.pity-row {
+    margin-bottom: 14px;
+}
+.pity-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+.pity-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: #11161d;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+.pity-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+/* 4. RÉSULTATS DU TIRAGE DE 5 CARTES */
 .pull-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 18px;
-    margin: 2rem 0;
+    gap: 15px;
+    margin-top: 1.5rem;
 }
 
 .card-item {
     background: var(--bg-card);
     border: 2px solid var(--border);
     border-radius: 12px;
-    padding: 1.2rem;
+    padding: 1rem;
     text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 270px;
+    min-height: 250px;
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
 }
+.card-item:hover { transform: translateY(-4px); }
 
-.card-item:hover { transform: translateY(-5px); }
-
-/* Raretés Bordures Lumineuses */
 .card-item.COMMON { border-color: var(--common); }
-.card-item.RARE { border-color: var(--rare); box-shadow: 0 0 18px rgba(9, 132, 227, 0.4); }
-.card-item.EPIC { border-color: var(--epic); box-shadow: 0 0 20px rgba(165, 94, 234, 0.45); }
+.card-item.RARE { border-color: var(--rare); box-shadow: 0 0 15px rgba(9, 132, 227, 0.4); }
+.card-item.EPIC { border-color: var(--epic); box-shadow: 0 0 18px rgba(165, 94, 234, 0.45); }
 .card-item.LEGENDARY { border-color: var(--legendary); box-shadow: 0 0 25px rgba(241, 196, 15, 0.5); }
-.card-item.MYTHIC { border-color: var(--mythic); box-shadow: 0 0 35px rgba(235, 47, 6, 0.7); animation: mythicPulse 1.5s infinite alternate; }
+.card-item.MYTHIC { border-color: var(--mythic); box-shadow: 0 0 35px rgba(235, 47, 6, 0.7); animation: pulseMythic 1.5s infinite alternate; }
 
-@keyframes mythicPulse {
-    from { box-shadow: 0 0 20px rgba(235, 47, 6, 0.4); }
-    to { box-shadow: 0 0 40px rgba(235, 47, 6, 0.9); }
+@keyframes pulseMythic {
+    from { box-shadow: 0 0 15px rgba(235, 47, 6, 0.4); }
+    to { box-shadow: 0 0 35px rgba(235, 47, 6, 0.9); }
 }
 
 .card-item.hidden-face {
