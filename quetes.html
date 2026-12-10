@@ -2,31 +2,53 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Georgius Kitchen - Quêtes</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <header>
-        <h1>👨‍🍳 Georgius Kitchen</h1>
+        <a href="index.html" class="brand">🍳 GEORGIUS KITCHEN</a>
         <nav>
-            <a href="index.html">Atelier Boosters</a>
-            <a href="recettes.html">Livre de Recettes</a>
-            <a href="quetes.html" class="active">Quêtes</a>
+            <a href="index.html">🎁 Tirages (Pulls)</a>
+            <a href="recettes.html">📖 Collection</a>
+            <a href="quetes.html" class="active">🏆 Quêtes</a>
+            <a href="parametres.html">⚙️ Paramètres</a>
         </nav>
-        <div class="hud-stats">
-            💰 <span id="toques-display">0 👨‍🍳</span>
+        <div class="hud">
+            <div class="hud-item" id="hud-toques">0 👨‍🍳</div>
         </div>
     </header>
 
     <div class="container">
-        <h2>🎯 Objectifs du Chef</h2>
-        <div style="background:#222f3e; padding:20px; border-radius:12px; margin-bottom:15px;">
-            <h3>🏆 Premier Pas en Cuisine</h3>
-            <p>Cuisinez votre première recette débloquée.</p>
-            <button disabled style="background:#2ecc71; color:white; padding:8px 15px;">Récompense : +100 Toques 👨‍🍳</button>
+        <h2 style="margin-bottom: 1.5rem;">🏆 Missions du Chef</h2>
+
+        <div style="background:#161b22; border:1px solid #30363d; padding:20px; border-radius:10px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <h3 style="margin-bottom:5px;">Débutant en Cuisine</h3>
+                <p style="color:#8b949e; font-size:0.9rem;">Préparez au moins 1 plat dans l'onglet Collection.</p>
+            </div>
+            <button class="btn" onclick="claimQuestReward(50, this)">Réclamer +50 👨‍🍳</button>
+        </div>
+
+        <div style="background:#161b22; border:1px solid #30363d; padding:20px; border-radius:10px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <h3 style="margin-bottom:5px;">Collectionneur Vorace</h3>
+                <p style="color:#8b949e; font-size:0.9rem;">Possédez au moins 5 recettes différentes.</p>
+            </div>
+            <button class="btn" onclick="claimQuestReward(150, this)">Réclamer +150 👨‍🍳</button>
         </div>
     </div>
 
     <script src="script.js"></script>
+    <script>
+        function claimQuestReward(amount, btn) {
+            player.toques += amount;
+            save();
+            btn.disabled = true;
+            btn.innerText = "Réclamé ✅";
+        }
+    </script>
 </body>
 </html>
