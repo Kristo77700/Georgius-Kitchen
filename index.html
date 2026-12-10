@@ -3,55 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Georgius Kitchen - Pulls</title>
+    <title>Georgius Kitchen - Tirages (Pulls)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <a href="index.html" class="brand">🍳 GEORGIUS KITCHEN</a>
-        <nav>
-            <a href="index.html" class="active">🎁 Tirages (Pulls)</a>
-            <a href="recettes.html">📖 Collection</a>
-            <a href="quetes.html">🏆 Quêtes</a>
-            <a href="parametres.html">⚙️ Paramètres</a>
-        </nav>
-        <div class="hud">
-            <div class="hud-item" id="hud-toques">0 👨‍🍳</div>
-            <div class="hud-item">📦 Boosters : <span id="hud-boosters">2/2</span></div>
+    <!-- BARRE LATÉRALE GAUCHE PERMANENTE -->
+    <aside class="sidebar">
+        <div>
+            <div class="brand-box">
+                <span class="brand-logo">🍳</span>
+                <span class="brand-text">GEORGIUS</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">🎁 Tirages (Pulls)</a></li>
+                <li><a href="recettes.html">📖 Collection</a></li>
+                <li><a href="quetes.html">🏆 Quêtes</a></li>
+                <li><a href="parametres.html">⚙️ Paramètres</a></li>
+            </ul>
         </div>
-    </header>
+        <div class="user-hud">
+            <div class="hud-stat-pill">
+                <span>Toques :</span>
+                <span id="hud-toques" style="color:var(--accent);">0 👨‍🍳</span>
+            </div>
+            <div class="hud-stat-pill">
+                <span>Cartes dispo :</span>
+                <span id="hud-cards" style="color:#2ecc71;">10 / 10</span>
+            </div>
+        </div>
+    </aside>
 
-    <div class="container">
-        <!-- BANNIÈRE DE PULL STYLE WIKIMASTER -->
-        <div class="banner-box">
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+        <div class="pull-banner">
             <h1 class="banner-title">BANNIÈRE GASTRONOMIQUE MONDIALE</h1>
-            <p style="color: var(--text-muted);">Invoquez des cartes recettes authentiques de toutes les cultures du monde !</p>
+            <p style="color: #8b9bb0;">Invoquez des cartes recettes authentiques de toutes les cultures du monde !</p>
 
-            <div class="rates-tag">
-                <span class="rate-badge" style="background:var(--common); color:#fff;">Commun 55%</span>
-                <span class="rate-badge" style="background:var(--rare); color:#fff;">Rare 28%</span>
-                <span class="rate-badge" style="background:var(--epic); color:#fff;">Épique 12%</span>
-                <span class="rate-badge" style="background:var(--legendary); color:#000;">Légendaire 4%</span>
-                <span class="rate-badge" style="background:var(--mythic); color:#fff;">Mythique 1%</span>
+            <div class="rarity-tags">
+                <span class="rarity-badge" style="background:var(--common); color:#fff;">Commun 55%</span>
+                <span class="rarity-badge" style="background:var(--rare); color:#fff;">Rare 28%</span>
+                <span class="rarity-badge" style="background:var(--epic); color:#fff;">Épique 12%</span>
+                <span class="rarity-badge" style="background:var(--legendary); color:#000;">Légendaire 4%</span>
+                <span class="rarity-badge" style="background:var(--mythic); color:#fff;">Mythique 1%</span>
             </div>
 
-            <p id="cooldown-timer" style="color:var(--accent); font-weight:bold; margin-bottom:1.5rem;">Calcul de la recharge...</p>
+            <!-- VRAIE CARTE HOLOGRAPHIQUE MYTHIQUE PRÉSENTÉE AU CENTRE -->
+            <div class="showcase-card-container">
+                <div class="showcase-card">
+                    <span class="rarity-badge" style="background:var(--legendary); color:#000;">LÉGENDAIRE EN VEDETTE</span>
+                    <div class="showcase-art">🦆</div>
+                    <div>
+                        <h3 style="font-size:1.1rem; color:#fff;">Canard Laqué</h3>
+                        <p style="font-size:0.85rem; color:#8b9bb0;">Chine 🇨🇳</p>
+                    </div>
+                    <div style="color:var(--accent); font-weight:bold; font-size:0.9rem;">+600 👨‍🍳</div>
+                </div>
+            </div>
 
-            <button id="btn-pull-main" class="btn" onclick="doPull5()" style="font-size: 1.15rem; padding: 14px 35px;">
-                📦 INVOQUER LE BOOSTER (5 CARTES)
+            <!-- COMPTE À REBOURS DE RECHARGE -->
+            <p id="cooldown-text" style="font-weight:bold; margin-bottom:1.5rem;">Calcul de la recharge...</p>
+
+            <!-- BOUTON DE TIRAGE RÉEL -->
+            <button id="btn-pull-main" class="btn-pull" onclick="triggerPull5()">
+                📦 OUVRIR LE PAQUET (5 CARTES)
             </button>
         </div>
 
-        <!-- ZONE D'AFFICHAGE DU TIRAGE (5 CARTES) -->
+        <!-- ZONE D'AFFICHAGE DU RÉSULTAT DU BOOSTER (5 CARTES) -->
         <div id="pull-stage" style="display: none;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
-                <h2>Résultats du Booster</h2>
-                <button class="btn btn-secondary" onclick="revealAllCards()">Tout Révéler ⚡</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h2>Cartes Obtenues :</h2>
+                <button class="btn-pull" style="padding:8px 20px; font-size:0.95rem; background:#262f3d; color:#fff;" onclick="revealAllPulls()">Tout Révéler ⚡</button>
             </div>
-            <div id="pull-cards-container" class="pull-results-grid"></div>
+            <div id="pull-container" class="pull-grid"></div>
         </div>
-    </div>
+    </main>
 
     <script src="script.js"></script>
 </body>
