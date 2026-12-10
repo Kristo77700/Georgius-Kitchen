@@ -3,74 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Georgius Kitchen - Tirage de Boosters 3D</title>
+    <title>Georgius Kitchen - Pulls</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <canvas id="fx-canvas"></canvas>
 
     <header>
-        <div class="game-logo">🍳 GEORGIUS KITCHEN</div>
+        <a href="index.html" class="brand">🍳 GEORGIUS KITCHEN</a>
         <nav>
-            <a href="index.html" class="active">🎁 Boosters</a>
+            <a href="index.html" class="active">🎁 Tirages (Pulls)</a>
             <a href="recettes.html">📖 Collection</a>
             <a href="quetes.html">🏆 Quêtes</a>
+            <a href="parametres.html">⚙️ Paramètres</a>
         </nav>
-        <div class="hud-box">
-            <div class="hud-pill">👨‍🍳 <span id="toques-count">0</span></div>
-            <div class="hud-pill">📦 <span id="packs-count">2</span>/2</div>
-            <button class="btn-3d" onclick="openSettings()" style="padding: 6px 12px; font-size:1rem;">⚙️</button>
+        <div class="hud">
+            <div class="hud-item" id="hud-toques">0 👨‍🍳</div>
+            <div class="hud-item">📦 Boosters : <span id="hud-boosters">2/2</span></div>
         </div>
     </header>
 
-    <div class="game-container">
-        <h1 class="title-banner">📦 DÉBALLEZ VOS NOUVELLES RECETTES</h1>
-        <div class="cooldown-badge" id="timer-text">Calcul de la recharge...</div>
+    <div class="container">
+        <!-- BANNIÈRE DE PULL STYLE WIKIMASTER -->
+        <div class="banner-box">
+            <h1 class="banner-title">BANNIÈRE GASTRONOMIQUE MONDIALE</h1>
+            <p style="color: var(--text-muted);">Invoquez des cartes recettes authentiques de toutes les cultures du monde !</p>
 
-        <!-- ZONE DU PAQUET 3D FLOTTANT -->
-        <div class="booster-stage">
-            <div class="foil-pack" onclick="triggerPackOpening()">
-                <div class="pack-seal-top"></div>
-                <div>
-                    <div style="font-size: 5rem; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.5));">📦</div>
-                    <h2 style="font-family:'Lilita One', cursive; margin:10px 0 0 0; color:#fff; font-size:1.8rem; text-shadow:0 3px 6px rgba(0,0,0,0.5);">PACK MONDIAL</h2>
-                    <p style="font-size:0.9rem; color:#ffeaa7; font-weight:bold; margin:0;">5 RECETTES GARANTIES</p>
-                </div>
-                <button class="btn-3d btn-gold" style="width: 100%;">OUVRIR CE BOOSTER !</button>
-                <div class="pack-seal-bottom"></div>
+            <div class="rates-tag">
+                <span class="rate-badge" style="background:var(--common); color:#fff;">Commun 55%</span>
+                <span class="rate-badge" style="background:var(--rare); color:#fff;">Rare 28%</span>
+                <span class="rate-badge" style="background:var(--epic); color:#fff;">Épique 12%</span>
+                <span class="rate-badge" style="background:var(--legendary); color:#000;">Légendaire 4%</span>
+                <span class="rate-badge" style="background:var(--mythic); color:#fff;">Mythique 1%</span>
             </div>
+
+            <p id="cooldown-timer" style="color:var(--accent); font-weight:bold; margin-bottom:1.5rem;">Calcul de la recharge...</p>
+
+            <button id="btn-pull-main" class="btn" onclick="doPull5()" style="font-size: 1.15rem; padding: 14px 35px;">
+                📦 INVOQUER LE BOOSTER (5 CARTES)
+            </button>
         </div>
-    </div>
 
-    <!-- ZONE OVERLAY D'OUVERTURE DE CARTE 3D (STRICTEMENT MASQUÉE PAR DÉFAUT) -->
-    <div id="reveal-stage" class="hidden-layer">
-        <h2 style="font-family:'Lilita One', cursive; font-size:2rem; color:var(--gold); margin-bottom:15px; text-shadow:0 4px 10px rgba(0,0,0,0.8);">
-            ✨ CLIQUEZ SUR LA CARTE POUR LA RÉVÉLER ! ✨
-        </h2>
-
-        <div class="card-container-3d">
-            <div class="card-inner" id="card-3d" onclick="revealCard()">
-                <!-- Dos -->
-                <div class="card-side card-back"></div>
-                <!-- Devant -->
-                <div class="card-side card-front" id="card-front-content"></div>
+        <!-- ZONE D'AFFICHAGE DU TIRAGE (5 CARTES) -->
+        <div id="pull-stage" style="display: none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
+                <h2>Résultats du Booster</h2>
+                <button class="btn btn-secondary" onclick="revealAllCards()">Tout Révéler ⚡</button>
             </div>
-        </div>
-
-        <div class="carousel-nav">
-            <button class="btn-3d" id="btn-prev" onclick="changeCard(-1)">⬅️</button>
-            <span id="pack-index" style="font-family:'Lilita One', cursive; font-size:1.6rem; color:#fff;">1 / 5</span>
-            <button class="btn-3d btn-gold" id="btn-next" onclick="changeCard(1)">Suivante ➡️</button>
-        </div>
-    </div>
-
-    <!-- MODAL PARAMÈTRES (MASQUÉ PAR DÉFAUT) -->
-    <div id="settings-stage" class="hidden-layer" style="position:fixed; inset:0; background:rgba(0,0,0,0.85); display:flex; justify-content:center; align-items:center; z-index:2000;">
-        <div style="background:#22272e; border:3px solid var(--gold); border-radius:20px; padding:30px; width:340px; text-align:center;">
-            <h2 style="font-family:'Lilita One', cursive; color:var(--gold); margin-top:0;">PARAMÈTRES</h2>
-            <button class="btn-3d" id="sound-btn" onclick="toggleAudio()" style="width:100%; margin:10px 0;">🔊 Son : Activé</button>
-            <button class="btn-3d" onclick="wipeSave()" style="width:100%; margin:10px 0; background:#c23616;">⚠️ Effacer Sauvegarde</button>
-            <button class="btn-3d btn-gold" onclick="closeSettings()" style="width:100%; margin-top:15px;">Fermer</button>
+            <div id="pull-cards-container" class="pull-results-grid"></div>
         </div>
     </div>
 
