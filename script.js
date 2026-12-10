@@ -1,15 +1,13 @@
-// ==========================================
-// 1. GÉNÉRATEUR AUDIO (Web Audio API)
-// ==========================================
-const AudioEngine = {
+// ============================================================
+// 1. MOTEUR AUDIO SPATIAL SYNTHÉTISÉ (Bruitages arcade réels)
+// ============================================================
+const Sound = {
     ctx: null,
-    muted: localStorage.getItem('gourmet_muted') === 'true',
+    muted: localStorage.getItem('gk_mute') === 'true',
     init() {
-        if (!this.ctx) {
-            this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-        }
+        if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
     },
-    playTone(freq, type, duration, delay = 0) {
+    play(freq, type, dur, delay = 0) {
         if (this.muted) return;
         this.init();
         setTimeout(() => {
@@ -18,300 +16,290 @@ const AudioEngine = {
                 const gain = this.ctx.createGain();
                 osc.type = type;
                 osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-                gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                gain.gain.setValueAtTime(0.25, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
                 osc.connect(gain);
                 gain.connect(this.ctx.destination);
                 osc.start();
-                osc.stop(this.ctx.currentTime + duration);
+                osc.stop(this.ctx.currentTime + dur);
             } catch(e) {}
         }, delay * 1000);
     },
-    cardFlip() { this.playTone(320, 'sine', 0.15); },
-    chop() { this.playTone(180, 'triangle', 0.08); },
-    rareReveal() {
-        [440, 554, 659].forEach((f, i) => this.playTone(f, 'sine', 0.3, i * 0.1));
+    sfxTear() { this.play(150, 'sawtooth', 0.2); this.play(200, 'triangle', 0.25, 0.05); },
+    sfxFlip() { this.play(400, 'sine', 0.12); },
+    sfxRare() { [523, 659, 783].forEach((f, i) => this.play(f, 'sine', 0.3, i * 0.08)); },
+    sfxLegendary() {
+        [523, 659, 783, 1046, 1318].forEach((f, i) => this.play(f, 'square', 0.45, i * 0.1));
     },
-    legendaryFanfare() {
-        [523, 659, 783, 1046].forEach((f, i) => this.playTone(f, 'square', 0.4, i * 0.12));
-    },
-    mythicEpicBlast() {
-        [300, 450, 600, 900, 1200].forEach((f, i) => this.playTone(f, 'sawtooth', 0.6, i * 0.1));
+    sfxMythic() {
+        [200, 400, 600, 800, 1200, 1600].forEach((f, i) => this.play(f, 'sawtooth', 0.6, i * 0.08));
     }
 };
 
-// ==========================================
-// 2. RECETTES DU MONDE & RARETÉS
-// ==========================================
-const ALL_RECIPES = [
-    // COMMUN (Drop: 55%)
-    { id: "c1", name: "Pâtes Cacio e Pepe", country: "🇮🇹 Italie", rarity: "COMMON", icon: "🍝", reward: 40 },
-    { id: "c2", name: "Guacamole Doux", country: "🇲🇽 Mexique", rarity: "COMMON", icon: "🥑", reward: 40 },
-    { id: "c3", name: "Omelette Tamagoyaki", country: "🇯🇵 Japon", rarity: "COMMON", icon: "🍳", reward: 45 },
-    { id: "c4", name: "Crêpe au Sucre", country: "🇫🇷 France", rarity: "COMMON", icon: "🥞", reward: 35 },
-    { id: "c5", name: "Bruschetta Tomates", country: "🇮🇹 Italie", rarity: "COMMON", icon: "🥖", reward: 40 },
-    // RARE (Drop: 27%)
-    { id: "r1", name: "Ramen Shoyu", country: "🇯🇵 Japon", rarity: "RARE", icon: "🍜", reward: 90 },
-    { id: "r2", name: "Tacos Birria", country: "🇲🇽 Mexique", rarity: "RARE", icon: "🌮", reward: 100 },
-    { id: "r3", name: "Poulet Yassa", country: "🇸🇳 Sénégal", rarity: "RARE", icon: "🍗", reward: 110 },
-    { id: "r4", name: "Curry Vert Thaï", country: "🇹🇭 Thaïlande", rarity: "RARE", icon: "🍛", reward: 95 },
-    // EPIC (Drop: 12%)
-    { id: "e1", name: "Bœuf Bourguignon", country: "🇫🇷 France", rarity: "EPIC", icon: "🥘", reward: 220 },
-    { id: "e2", name: "Paella Valencienne Royale", country: "🇪🇸 Espagne", rarity: "EPIC", icon: "🥘", reward: 240 },
-    { id: "e3", name: "Biryani Impérial", country: "🇮🇳 Inde", rarity: "EPIC", icon: "🍚", reward: 230 },
-    // LEGENDAIRE (Drop: 5%)
-    { id: "l1", name: "Canard Laqué de Pékin", country: "🇨🇳 Chine", rarity: "LEGENDARY", icon: "🦆", reward: 500 },
-    { id: "l2", name: "Pâté en Croûte de Champion", country: "🇫🇷 France", rarity: "LEGENDARY", icon: "🥧", reward: 550 },
-    // MYTHIC (Drop: 1%)
-    { id: "m1", name: "Bœuf Wagyu A5 à la Truffe & Feuille d'Or", country: "🇯🇵 Japon", rarity: "MYTHIC", icon: "👑", reward: 1200 }
+// ============================================================
+// 2. MOTEUR DE PARTICULES (Canvas 60fps Explosion)
+// ============================================================
+const canvas = document.getElementById('fx-canvas');
+const ctx = canvas ? canvas.getContext('2d') : null;
+let particles = [];
+
+function resizeCanvas() {
+    if (!canvas) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function launchConfetti(colorType) {
+    if (!canvas) return;
+    const colors = colorType === 'MYTHIC' 
+        ? ['#ff4757', '#ffa502', '#2ed573', '#1e90ff', '#9b59b6']
+        : ['#fbc531', '#f39c12', '#ffffff', '#e67e22'];
+
+    for (let i = 0; i < 90; i++) {
+        particles.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            vx: (Math.random() - 0.5) * 22,
+            vy: (Math.random() - 0.5) * 22 - 4,
+            size: Math.random() * 9 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: Math.random() * 0.02 + 0.015
+        });
+    }
+}
+
+function updateParticles() {
+    if (ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, idx) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.35; // gravité
+            p.alpha -= p.decay;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(p.alpha, 0);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            if (p.alpha <= 0) particles.splice(idx, 1);
+        });
+    }
+    requestAnimationFrame(updateParticles);
+}
+updateParticles();
+
+// ============================================================
+// 3. BASE DE RECETTES & RARETÉS DU MONDE
+// ============================================================
+const RECIPES_DB = [
+    // COMMUN (Gris)
+    { id: "c1", name: "Pâtes Cacio e Pepe", country: "🇮🇹 Italie", rarity: "COMMON", icon: "🍝", reward: 50 },
+    { id: "c2", name: "Guacamole Doux", country: "🇲🇽 Mexique", rarity: "COMMON", icon: "🥑", reward: 50 },
+    { id: "c3", name: "Omelette Sucrée", country: "🇯🇵 Japon", rarity: "COMMON", icon: "🍳", reward: 55 },
+    { id: "c4", name: "Crêpe Bretonne", country: "🇫🇷 France", rarity: "COMMON", icon: "🥞", reward: 45 },
+    // RARE (Bleu)
+    { id: "r1", name: "Ramen Shoyu", country: "🇯🇵 Japon", rarity: "RARE", icon: "🍜", reward: 120 },
+    { id: "r2", name: "Tacos de Birria", country: "🇲🇽 Mexique", rarity: "RARE", icon: "🌮", reward: 130 },
+    { id: "r3", name: "Poulet Yassa", country: "🇸🇳 Sénégal", rarity: "RARE", icon: "🍗", reward: 140 },
+    // EPIC (Violet)
+    { id: "e1", name: "Bœuf Bourguignon", country: "🇫🇷 France", rarity: "EPIC", icon: "🥘", reward: 280 },
+    { id: "e2", name: "Paella Valencienne", country: "🇪🇸 Espagne", rarity: "EPIC", icon: "🥘", reward: 300 },
+    // LÉGENDAIRE (Or)
+    { id: "l1", name: "Canard Laqué Impérial", country: "🇨🇳 Chine", rarity: "LEGENDARY", icon: "🦆", reward: 600 },
+    { id: "l2", name: "Pâté en Croûte Royal", country: "🇫🇷 France", rarity: "LEGENDARY", icon: "🥧", reward: 650 },
+    // MYTHIQUE (Rouge Cosmique)
+    { id: "m1", name: "Wagyu A5 aux Truffes Noires", country: "🇯🇵 Japon", rarity: "MYTHIC", icon: "👑", reward: 1500 }
 ];
 
-// ==========================================
-// 3. SAUVEGARDE & ÉCONOMIE DU JOUEUR
-// ==========================================
-let state = JSON.parse(localStorage.getItem('gourmet_save_v3')) || {
+// ============================================================
+// 4. SAUVEGARDE & COOLDOWN (10 Cartes Max / Heure)
+// ============================================================
+let user = JSON.parse(localStorage.getItem('gk_chef_save')) || {
     toques: 0,
-    cards: ["c1"], // 1 recette offerte au départ
-    packsAvailable: 2, // Max 2 boosters d'avance (10 cartes max par heure)
-    lastPackTimestamp: Date.now(),
-    cookedCount: 0,
-    completedQuests: []
+    unlockedCards: ["c1", "c2"],
+    packs: 2, // 2 packs = 10 cartes
+    lastRefill: Date.now()
 };
 
-function saveState() {
-    localStorage.setItem('gourmet_save_v3', JSON.stringify(state));
-    updateHeader();
+function saveUserData() {
+    localStorage.setItem('gk_chef_save', JSON.stringify(user));
+    refreshHUD();
 }
 
-function updateHeader() {
-    const t = document.getElementById('toques-display');
-    const b = document.getElementById('packs-display');
-    if (t) t.innerText = state.toques + " 👨‍🍳";
-    if (b) b.innerText = state.packsAvailable;
+function refreshHUD() {
+    const toquesEl = document.getElementById('toques-count');
+    const packsEl = document.getElementById('packs-count');
+    if (toquesEl) toquesEl.innerText = user.toques;
+    if (packsEl) packsEl.innerText = user.packs;
 }
 
-// TIMERS : 1 Booster toutes les 30 min (Max 2 boosters / heure = 10 cartes max)
-function processBoosterTimer() {
-    const THIRTY_MIN = 30 * 60 * 1000;
+// 1 Pack se recharge toutes les 30 minutes
+function tickTimer() {
+    const REFILL_INTERVAL = 30 * 60 * 1000;
     const now = Date.now();
-    const elapsed = now - state.lastPackTimestamp;
+    const elapsed = now - user.lastRefill;
 
-    if (state.packsAvailable < 2 && elapsed >= THIRTY_MIN) {
-        const added = Math.min(2 - state.packsAvailable, Math.floor(elapsed / THIRTY_MIN));
-        state.packsAvailable += added;
-        state.lastPackTimestamp = now;
-        saveState();
+    if (user.packs < 2 && elapsed >= REFILL_INTERVAL) {
+        user.packs++;
+        user.lastRefill = now;
+        saveUserData();
     }
 
-    const timerEl = document.getElementById('recharge-timer');
-    if (timerEl) {
-        if (state.packsAvailable >= 2) {
-            timerEl.innerText = "Stock de Boosters Max atteint (10 cartes/heure)";
+    const timerBadge = document.getElementById('timer-text');
+    if (timerBadge) {
+        if (user.packs >= 2) {
+            timerBadge.innerText = "⚡ Stock de Packs Plein (10 cartes max/heure)";
         } else {
-            const remaining = THIRTY_MIN - (elapsed % THIRTY_MIN);
-            const m = Math.floor(remaining / 60000);
-            const s = Math.floor((remaining % 60000) / 1000);
-            timerEl.innerText = `Prochain Booster dans : ${m}m ${s < 10 ? '0' : ''}${s}s`;
+            const left = REFILL_INTERVAL - (elapsed % REFILL_INTERVAL);
+            const m = Math.floor(left / 60000);
+            const s = Math.floor((left % 60000) / 1000);
+            timerBadge.innerText = `⏳ Nouveau Pack disponible dans : ${m}m ${s < 10 ? '0' : ''}${s}s`;
         }
     }
 }
-setInterval(processBoosterTimer, 1000);
+setInterval(tickTimer, 1000);
 
-// ==========================================
-// 4. OUVERTURE INTERACTIVE DE BOOSTER (5 CARTES)
-// ==========================================
-let currentPackPull = [];
-let currentCardIndex = 0;
+// ============================================================
+// 5. TIRAGE ALÉATOIRE & OUVERTURE DU PACK EN 3D
+// ============================================================
+let current5Pull = [];
+let cardCursor = 0;
 
-function openBoosterPack() {
-    if (state.packsAvailable <= 0) {
-        alert("Patientez pour recharger vos boosters (limite de 10 cartes max/heure) !");
+function triggerPackOpening() {
+    if (user.packs <= 0) {
+        alert("Stock épuisé ! Attendez la recharge (10 cartes max par heure) pour ouvrir un autre pack !");
         return;
     }
 
-    state.packsAvailable--;
-    state.lastPackTimestamp = Date.now();
-    saveState();
+    user.packs--;
+    user.lastRefill = Date.now();
+    saveUserData();
+    Sound.sfxTear();
 
-    // Tirer 5 cartes selon les probabilités
-    currentPackPull = [];
+    // Générer obligatoirement 5 cartes avec drop rates réalistes
+    current5Pull = [];
     for (let i = 0; i < 5; i++) {
-        const rand = Math.random() * 100;
+        const roll = Math.random() * 100;
         let rarity = "COMMON";
-        if (rand < 1) rarity = "MYTHIC";
-        else if (rand < 6) rarity = "LEGENDARY";
-        else if (rand < 18) rarity = "EPIC";
-        else if (rand < 45) rarity = "RARE";
+        if (roll < 1.5) rarity = "MYTHIC";       // 1.5%
+        else if (roll < 7.0) rarity = "LEGENDARY"; // 5.5%
+        else if (roll < 20.0) rarity = "EPIC";    // 13%
+        else if (roll < 50.0) rarity = "RARE";    // 30%
 
-        const pool = ALL_RECIPES.filter(r => r.rarity === rarity);
-        const picked = pool[Math.floor(Math.random() * pool.length)];
-        currentPackPull.push(picked);
+        const bucket = RECIPES_DB.filter(r => r.rarity === rarity);
+        const card = bucket[Math.floor(Math.random() * bucket.length)];
+        current5Pull.push(card);
 
-        // Débloquer la recette
-        if (!state.cards.includes(picked.id)) {
-            state.cards.push(picked.id);
+        if (!user.unlockedCards.includes(card.id)) {
+            user.unlockedCards.push(card.id);
         }
     }
-    saveState();
+    saveUserData();
 
-    currentCardIndex = 0;
-    showPackModal();
+    // Démarrer l'animation de tirage
+    cardCursor = 0;
+    const overlay = document.getElementById('reveal-stage');
+    overlay.classList.remove('hidden-layer');
+    loadCardInto3D(cardCursor);
 }
 
-function showPackModal() {
-    const modal = document.getElementById('pack-modal');
-    modal.style.display = 'flex';
-    displayCardInModal(currentCardIndex);
-}
+function loadCardInto3D(index) {
+    const card = current5Pull[index];
+    const inner = document.getElementById('card-3d');
+    const front = document.getElementById('card-front-content');
 
-function displayCardInModal(index) {
-    const card = currentPackPull[index];
-    const wrapper = document.getElementById('pack-card-wrapper');
-    const front = document.getElementById('pack-card-front');
+    inner.classList.remove('is-flipped');
+    front.className = `card-side card-front ${card.rarity}`;
 
-    wrapper.classList.remove('flipped');
-    wrapper.className = "card-3d-wrapper";
-
-    front.className = `card-face card-front ${card.rarity}`;
     front.innerHTML = `
-        <div style="font-size:0.8rem; font-weight:bold; color:var(--gold);">${card.rarity}</div>
-        <div style="font-size:4rem; margin:15px 0;">${card.icon}</div>
-        <h3 style="margin:5px 0;">${card.name}</h3>
-        <p style="color:#dcdde1; font-size:0.9rem;">${card.country}</p>
-        <div style="background:rgba(0,0,0,0.4); padding:6px; border-radius:8px;">Gain : ${card.reward} 👨‍🍳</div>
+        <span class="rarity-pill" style="background:${getRarityColor(card.rarity)}; color:#fff;">${card.rarity}</span>
+        <div style="font-size: 5.5rem; filter: drop-shadow(0 6px 15px rgba(0,0,0,0.5));">${card.icon}</div>
+        <div>
+            <h2 style="font-family:'Lilita One', cursive; font-size:1.6rem; margin:5px 0; color:#fff;">${card.name}</h2>
+            <p style="color:#dcdde1; font-weight:bold; margin:0;">${card.country}</p>
+        </div>
+        <div style="background:rgba(0,0,0,0.5); padding:8px; border-radius:12px; font-family:'Lilita One', cursive; color:var(--gold);">
+            Gain Recette : +${card.reward} 👨‍🍳
+        </div>
     `;
 
-    document.getElementById('card-counter').innerText = `Carte ${index + 1} / 5`;
-    document.getElementById('prev-card-btn').style.visibility = index > 0 ? 'visible' : 'hidden';
-    document.getElementById('next-card-btn').innerText = index === 4 ? "Terminer 📦" : "Suivante ➡️";
+    document.getElementById('pack-index').innerText = `${index + 1} / 5`;
+    document.getElementById('btn-prev').style.visibility = index > 0 ? 'visible' : 'hidden';
+    document.getElementById('btn-next').innerText = index === 4 ? "Terminer 📦" : "Suivante ➡️";
 }
 
-function flipCurrentCard() {
-    const wrapper = document.getElementById('pack-card-wrapper');
-    if (!wrapper.classList.contains('flipped')) {
-        wrapper.classList.add('flipped');
-        AudioEngine.cardFlip();
+function revealCard() {
+    const inner = document.getElementById('card-3d');
+    if (!inner.classList.contains('is-flipped')) {
+        inner.classList.add('is-flipped');
+        Sound.sfxFlip();
 
-        const card = currentPackPull[currentCardIndex];
+        const card = current5Pull[cardCursor];
         if (card.rarity === "MYTHIC") {
-            AudioEngine.mythicEpicBlast();
-            document.body.style.animation = "mythicAura 0.5s 3";
+            Sound.sfxMythic();
+            launchConfetti('MYTHIC');
         } else if (card.rarity === "LEGENDARY") {
-            AudioEngine.legendaryFanfare();
+            Sound.sfxLegendary();
+            launchConfetti('LEGENDARY');
         } else if (card.rarity === "EPIC" || card.rarity === "RARE") {
-            AudioEngine.rareReveal();
+            Sound.sfxRare();
         }
     }
 }
 
-function nextCard() {
-    if (currentCardIndex < 4) {
-        currentCardIndex++;
-        displayCardInModal(currentCardIndex);
-    } else {
-        document.getElementById('pack-modal').style.display = 'none';
-        if (document.getElementById('binder-grid')) renderBinder();
+function changeCard(direction) {
+    if (direction === 1 && cardCursor < 4) {
+        cardCursor++;
+        loadCardInto3D(cardCursor);
+    } else if (direction === -1 && cardCursor > 0) {
+        cardCursor--;
+        loadCardInto3D(cardCursor);
+    } else if (direction === 1 && cardCursor === 4) {
+        document.getElementById('reveal-stage').classList.add('hidden-layer');
     }
 }
 
-function prevCard() {
-    if (currentCardIndex > 0) {
-        currentCardIndex--;
-        displayCardInModal(currentCardIndex);
+function getRarityColor(rarity) {
+    switch(rarity) {
+        case 'COMMON': return '#718093';
+        case 'RARE': return '#0097e6';
+        case 'EPIC': return '#9c88ff';
+        case 'LEGENDARY': return '#fbc531';
+        case 'MYTHIC': return '#e84118';
+        default: return '#fff';
     }
 }
 
-// ==========================================
-// 5. CLASSEUR DE RECETTES (recettes.html)
-// ==========================================
-function renderBinder() {
-    const grid = document.getElementById('binder-grid');
-    if (!grid) return;
-    grid.innerHTML = "";
-
-    ALL_RECIPES.forEach(r => {
-        const owned = state.cards.includes(r.id);
-        const cardEl = document.createElement('div');
-        cardEl.className = `mini-card ${owned ? r.rarity : ''}`;
-        cardEl.style.opacity = owned ? '1' : '0.35';
-
-        cardEl.innerHTML = `
-            <div style="font-size:0.75rem; font-weight:bold;">${r.rarity}</div>
-            <div style="font-size:3.5rem;">${owned ? r.icon : "❓"}</div>
-            <div>
-                <h4 style="margin:5px 0;">${owned ? r.name : "Recette Verrouillée"}</h4>
-                <p style="font-size:0.8rem; color:#aaa;">${r.country}</p>
-            </div>
-            ${owned 
-                ? `<button onclick="window.location.href='cuisine.html?id=${r.id}'" style="background:#ff5722; color:white; padding:8px;">Cuisiner 👨‍🍳</button>`
-                : `<div style="font-size:0.8rem; color:#888;">Trouvable en Booster</div>`
-            }
-        `;
-        grid.appendChild(cardEl);
-    });
+// ============================================================
+// 6. PARAMÈTRES
+// ============================================================
+function openSettings() {
+    document.getElementById('settings-stage').classList.remove('hidden-layer');
 }
-
-// ==========================================
-// 6. MINI-JEU CUISINE INTERACTIVE (cuisine.html)
-// ==========================================
-let activeCookingRecipe = null;
-let cutsDone = 0;
-
-function initKitchen() {
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get('id');
-    activeCookingRecipe = ALL_RECIPES.find(r => r.id === id);
-
-    if (!activeCookingRecipe) {
-        window.location.href = "recettes.html";
-        return;
-    }
-
-    document.getElementById('cook-title').innerText = `${activeCookingRecipe.country} : ${activeCookingRecipe.name}`;
-    document.getElementById('food-visual').innerText = activeCookingRecipe.icon;
-    cutsDone = 0;
+function closeSettings() {
+    document.getElementById('settings-stage').classList.add('hidden-layer');
 }
-
-function performSlice() {
-    cutsDone++;
-    AudioEngine.chop();
-    const bar = document.getElementById('cut-bar');
-    bar.style.width = (cutsDone * 25) + "%";
-
-    if (cutsDone >= 4) {
-        setTimeout(() => {
-            state.toques += activeCookingRecipe.reward;
-            state.cookedCount++;
-            saveState();
-            alert(`🎉 Plat réussi avec perfection ! Vous gagnez ${activeCookingRecipe.reward} Toques d'Or 👨‍🍳 !`);
-            window.location.href = "recettes.html";
-        }, 200);
-    }
-}
-
-// ==========================================
-// 7. GESTION DES PARAMÈTRES
-// ==========================================
-function toggleSettings() {
-    const m = document.getElementById('settings-modal');
-    m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
-}
-
 function toggleAudio() {
-    AudioEngine.muted = !AudioEngine.muted;
-    localStorage.setItem('gourmet_muted', AudioEngine.muted);
-    document.getElementById('sound-btn').innerText = AudioEngine.muted ? "🔇 Son : Désactivé" : "🔊 Son : Activé";
+    Sound.muted = !Sound.muted;
+    localStorage.setItem('gk_mute', Sound.muted);
+    document.getElementById('sound-btn').innerText = Sound.muted ? "🔇 Son : Désactivé" : "🔊 Son : Activé";
 }
-
-function resetAll() {
-    if (confirm("Réinitialiser entièrement votre progression (cartes et Toques) ?")) {
-        localStorage.removeItem('gourmet_save_v3');
+function wipeSave() {
+    if (confirm("Réinitialiser entièrement votre partie et vos cartes ?")) {
+        localStorage.removeItem('gk_chef_save');
         window.location.reload();
     }
 }
 
+// Initialisation globale
 document.addEventListener("DOMContentLoaded", () => {
-    updateHeader();
-    if (document.getElementById('binder-grid')) renderBinder();
-    if (document.getElementById('cook-title')) initKitchen();
+    refreshHUD();
+    tickTimer();
 });
