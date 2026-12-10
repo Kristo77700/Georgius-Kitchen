@@ -1,265 +1,810 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tirages & Boosters | Georgius Kitchen</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    /* Sécurisation inline des dimensions pour éviter tout flash d'images sur GitHub Pages */
-    .showcase-card {
-      width: 250px !important;
-      height: 370px !important;
-      max-width: 250px !important;
-      max-height: 370px !important;
-      background: rgba(15, 23, 42, 0.95);
-      border: 2px solid #ff2a55;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(255, 42, 85, 0.35);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .showcase-card img.card-thumb {
-      width: 100% !important;
-      height: 155px !important;
-      max-height: 155px !important;
-      object-fit: cover !important;
-      display: block;
-    }
-    #boosterModal {
-      display: none; /* Strictement masqué par défaut */
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tirages Culinaires — Georgius Kitchen</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styles spécifiques aux 3 Bannières de Tirage */
+        .banners-selector-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .banner-tab-btn {
+            background: rgba(17, 24, 39, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 16px 18px;
+            cursor: pointer;
+            text-align: left;
+            position: relative;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .banner-tab-btn:hover:not(.locked) {
+            border-color: rgba(255, 184, 0, 0.5);
+            transform: translateY(-2px);
+            background: rgba(26, 32, 53, 0.9);
+        }
+
+        .banner-tab-btn.active {
+            border-color: #ffb800;
+            background: linear-gradient(135deg, rgba(255, 184, 0, 0.15), rgba(15, 23, 42, 0.9));
+            box-shadow: 0 4px 20px rgba(255, 184, 0, 0.2);
+        }
+
+        .banner-tab-btn.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(0.85);
+            border-style: dashed;
+        }
+
+        .banner-tab-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .banner-tab-meta small {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+        }
+
+        .banner-tab-meta strong {
+            font-size: 0.95rem;
+            color: #fff;
+            font-family: 'Cinzel', serif;
+        }
+
+        .banner-lock-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Scène de la Bannière Active */
+        .gacha-stage-card {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.95), rgba(10, 14, 23, 0.98));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .banner-stage-visual {
+            min-height: 280px;
+            border-radius: 16px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .banner-country-selector-pill {
+            background: rgba(10, 14, 23, 0.85);
+            border: 1px solid rgba(255, 184, 0, 0.5);
+            backdrop-filter: blur(8px);
+            padding: 8px 16px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .banner-country-selector-pill:hover:not(.locked) {
+            background: rgba(255, 184, 0, 0.2);
+            transform: scale(1.03);
+        }
+
+        .banner-cooldown-text {
+            font-size: 0.72rem;
+            color: #f87171;
+            font-weight: 700;
+        }
+
+        /* Taux et Pity */
+        .gacha-meta-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .pity-pill-box {
+            background: rgba(10, 14, 23, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pity-label small {
+            display: block;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .pity-label strong {
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .pity-count {
+            font-size: 1.3rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        /* Bouton d'invocation géant */
+        .pull-action-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .btn-gacha-pull {
+            background: linear-gradient(135deg, #ffb800, #ff8800);
+            color: #0b0f19;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.25rem;
+            padding: 18px 46px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(255, 184, 0, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-gacha-pull:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(255, 184, 0, 0.6);
+        }
+
+        .btn-gacha-pull:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Modal Reveal Cartes */
+        .gacha-reveal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 7, 12, 0.95);
+            backdrop-filter: blur(14px);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .revealed-cards-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1400px;
+            margin: 24px 0;
+        }
+
+        .reveal-card-item {
+            width: 230px;
+            background: rgba(17, 24, 39, 0.9);
+            border-radius: 14px;
+            padding: 12px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: cardDrop 0.5s ease backwards;
+            border: 2px solid transparent;
+        }
+
+        @keyframes cardDrop {
+            0% { transform: translateY(40px) scale(0.8); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .reveal-badge-new {
+            position: absolute;
+            top: -10px;
+            right: -6px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+            z-index: 10;
+        }
+
+        .reveal-badge-duplicate {
+            position: absolute;
+            top: -10px;
+            right: -6px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(255, 184, 0, 0.6);
+            color: #ffb800;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 20px;
+            z-index: 10;
+        }
+
+        @media (max-width: 900px) {
+            .banners-selector-bar {
+                grid-template-columns: 1fr;
+            }
+            .gacha-meta-dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
-<body>
+<body class="sidebar-layout">
 
-  <!-- ==========================================
-       BARRE LATÉRALE PERMANENTE UNIFIÉE
-       ========================================== -->
-  <aside class="sidebar">
-    <div class="sidebar-logo">
-      <span class="logo-icon">👨‍🍳</span>
-      <div class="logo-text">
-        <h2>GEORGIUS</h2>
-        <span class="sub">KITCHEN</span>
-      </div>
+    <!-- BARRE LATÉRALE PERMANENTE -->
+    <aside class="app-sidebar" id="main-sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">GEORGIUS</span>
+                <span class="brand-subtitle">KITCHEN GACHA</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link active">
+                <i class="fa-solid fa-gem"></i>
+                <span>Tirages</span>
+            </a>
+            <a href="recettes.html" class="nav-link">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Mon Livre</span>
+            </a>
+            <a href="encyclopedie.html" class="nav-link">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Toutes les Recettes</span>
+            </a>
+            <a href="cuisine.html" class="nav-link">
+                <i class="fa-solid fa-fire-burner"></i>
+                <span>La Cuisine</span>
+            </a>
+            <a href="trade.html" class="nav-link">
+                <i class="fa-solid fa-right-left"></i>
+                <span>Échanges (Trade)</span>
+            </a>
+            <a href="guilde.html" class="nav-link">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Guilde</span>
+            </a>
+            <a href="quetes.html" class="nav-link">
+                <i class="fa-solid fa-scroll"></i>
+                <span>Quêtes du Chef</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <span>Profil</span>
+            </a>
+            <a href="parametres.html" class="nav-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+
+        <!-- MINI PROFIL JOUEUR PERSISTANT -->
+        <div class="sidebar-user-card" id="sidebar-user-card">
+            <div class="user-avatar-badge" id="sidebar-user-avatar">👨‍🍳</div>
+            <div class="user-info-badge">
+                <span class="user-name-text" id="sidebar-username">Chef Invité</span>
+                <span class="user-role-text" id="sidebar-user-title">Commis de Cuisine</span>
+                <div class="user-mini-currencies">
+                    <span title="Toques d'Or"><i class="fa-solid fa-crown text-gold"></i> <strong id="sidebar-toques-count">0</strong></span>
+                    <span title="Boosters"><i class="fa-solid fa-box-open text-cyan"></i> <strong id="sidebar-packs-count">10/10</strong></span>
+                </div>
+            </div>
+            <button class="user-logout-btn" id="logout-btn" title="Se déconnecter">
+                <i class="fa-solid fa-power-off"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="app-main-content">
+
+        <!-- HEADER DE PAGE -->
+        <header class="page-top-bar">
+            <div class="page-title-group">
+                <h1 class="page-heading"><i class="fa-solid fa-gem text-gold"></i> Arène des Tirages Gastronomiques</h1>
+                <p class="page-subheading">Sélectionnez votre bannière et ouvrez vos packs pour découvrir les plus grands chefs-d'œuvre culinaires !</p>
+            </div>
+
+            <div class="quick-currencies-bar">
+                <div class="currency-pill">
+                    <i class="fa-solid fa-crown text-gold"></i>
+                    <span>Toques :</span>
+                    <strong id="header-toques">0</strong>
+                </div>
+                <div class="currency-pill">
+                    <i class="fa-solid fa-box-open text-cyan"></i>
+                    <span>Packs :</span>
+                    <strong id="header-packs">10/10</strong>
+                </div>
+            </div>
+        </header>
+
+        <!-- SÉLECTEUR DES 3 BANNIÈRES (MONDIALE - PAYS - GUILDE) -->
+        <section class="banners-selector-bar">
+            
+            <!-- 1. BANNIÈRE MONDIALE -->
+            <button class="banner-tab-btn active" id="tab-banner-mondiale" onclick="selectBannerTab('mondiale')">
+                <div class="banner-tab-icon" style="color: #38bdf8;">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="banner-tab-meta">
+                    <small>Bannière 1</small>
+                    <strong>Bannière Mondiale</strong>
+                </div>
+            </button>
+
+            <!-- 2. BANNIÈRE PAYS -->
+            <button class="banner-tab-btn" id="tab-banner-pays" onclick="selectBannerTab('pays')">
+                <div class="banner-tab-icon" style="color: #ffb800;">
+                    <i class="fa-solid fa-earth-europe"></i>
+                </div>
+                <div class="banner-tab-meta">
+                    <small>Bannière 2 (Spécialité 7j)</small>
+                    <strong id="tab-country-label">Bannière Pays</strong>
+                </div>
+            </button>
+
+            <!-- 3. BANNIÈRE GUILDE -->
+            <button class="banner-tab-btn" id="tab-banner-guilde" onclick="selectBannerTab('guilde')">
+                <span class="banner-lock-badge" id="guilde-lock-badge" style="display: none;"><i class="fa-solid fa-lock"></i> Verrouillé</span>
+                <div class="banner-tab-icon" style="color: #c084fc;">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="banner-tab-meta">
+                    <small>Bannière 3 (Taux Boostés)</small>
+                    <strong>Sanctuaire de Guilde</strong>
+                </div>
+            </button>
+
+        </section>
+
+        <!-- CARTE CENTRALE DE LA BANNIÈRE ACTIVE -->
+        <section class="gacha-stage-card">
+            
+            <!-- Visuel illustré de la bannière active -->
+            <div class="banner-stage-visual" id="banner-visual-box" style="background-image: linear-gradient(to top, rgba(10,14,23,0.95), transparent), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=80');">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <span class="rarity-badge" id="banner-rates-indicator" style="background: rgba(10,14,23,0.8); border: 1px solid rgba(255,184,0,0.5); color: #ffb800; font-size: 0.8rem; padding: 6px 12px;">
+                        Taux Standard : Légendaire 1.7% • Mythique 0.3%
+                    </span>
+
+                    <!-- Contrôle spécifique pour la bannière Pays -->
+                    <div id="country-switch-pill-container" style="display: none;">
+                        <button class="banner-country-selector-pill" id="btn-change-country">
+                            <i class="fa-solid fa-flag text-gold"></i>
+                            <span id="active-country-name">France</span>
+                            <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem;"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 id="banner-display-title" style="font-size: 2.2rem; font-family: 'Cinzel', serif; color: #fff; margin: 0 0 6px 0;">
+                        Bannière Gastronomie Mondiale
+                    </h2>
+                    <p id="banner-display-desc" style="color: #cbd5e1; font-size: 0.95rem; margin: 0; max-width: 650px;">
+                        Explorez l'intégralité du carnet culinaire d'exception. Chaque pack contient 5 cartes de recettes du monde entier !
+                    </p>
+                    <div id="country-lock-notice" class="banner-cooldown-text mt-2" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- TABLEAU DE BORD DE PITY ET TAUX -->
+            <div class="gacha-meta-dashboard">
+                <div class="pity-pill-box">
+                    <div class="pity-label">
+                        <small>Garantie Légendaire (Palier 40)</small>
+                        <strong>Pity Légendaire</strong>
+                    </div>
+                    <div class="pity-count text-gold" id="pity-legendary-val">0 / 40</div>
+                </div>
+
+                <div class="pity-pill-box">
+                    <div class="pity-label">
+                        <small>Garantie Suprême (Palier 120)</small>
+                        <strong>Pity Mythique Wagyu</strong>
+                    </div>
+                    <div class="pity-count text-purple" id="pity-mythic-val">0 / 120</div>
+                </div>
+            </div>
+
+            <!-- BOUTON D'OUVERTURE DE PACK -->
+            <div class="pull-action-area">
+                <button class="btn-gacha-pull" id="btn-pull-booster" onclick="handlePullBooster()">
+                    <i class="fa-solid fa-box-open"></i> Ouvrir 1 Pack (5 Cartes)
+                </button>
+                <div style="font-size: 0.85rem; color: #94a3b8; display: flex; align-items: center; gap: 8px;">
+                    <span>Réserve d'Énergie : <strong class="text-cyan" id="pull-energy-counter">10 / 10</strong></span>
+                    •
+                    <span>Recharge : <strong>1 pack / 10 min</strong></span>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL CHOIX DU PAYS (BANNIÈRE PAYS) -->
+    <div class="recipe-detail-modal-overlay" id="country-select-modal" style="display: none;">
+        <div class="recipe-detail-modal-card" style="max-width: 480px;">
+            <button class="modal-close-btn" id="modal-country-close">&times;</button>
+            <div class="modal-header-banner" style="background: linear-gradient(135deg, #1e293b, #0f172a);">
+                <div class="modal-rarity-badge" style="background: rgba(255,184,0,0.2); color:#ffb800; border:1px solid #ffb800;">Terroir Exclusif</div>
+                <h2>Spécialité Culinaire</h2>
+            </div>
+            <div class="modal-scroll-content">
+                <p style="color: #cbd5e1; font-size: 0.88rem; margin-bottom: 15px;">
+                    Choisissez le pays dont vous souhaitez tirer exclusivement les recettes. <br>
+                    <strong class="text-gold">Attention :</strong> Une fois validé, vous ne pourrez plus changer de pays pendant <strong class="text-gold">7 jours complets</strong> !
+                </p>
+
+                <label style="font-size: 0.8rem; color: #94a3b8; display: block; margin-bottom: 6px;">Sélectionnez votre pays :</label>
+                <select id="country-dropdown-picker" class="select-filter-styled" style="width: 100%; margin-bottom: 15px;">
+                    <!-- Rempli par script -->
+                </select>
+
+                <div id="country-modal-timer-warning" style="background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #fca5a5; padding: 10px; border-radius: 8px; font-size: 0.8rem; display: none;">
+                    Changement verrouillé !
+                </div>
+            </div>
+            <div class="modal-footer-actions">
+                <button class="btn-secondary" id="country-modal-cancel">Fermer</button>
+                <button class="btn-primary" id="country-modal-confirm"><i class="fa-solid fa-check"></i> Confirmer ce pays (7 jours)</button>
+            </div>
+        </div>
     </div>
 
-    <nav class="sidebar-nav">
-      <a href="index.html" class="nav-item active">
-        <span class="nav-icon">🎴</span>
-        <span>Tirages</span>
-      </a>
-      <a href="recettes.html" class="nav-item">
-        <span class="nav-icon">📖</span>
-        <span>Livre de Recettes</span>
-      </a>
-      <a href="cuisine.html" class="nav-item">
-        <span class="nav-icon">🍳</span>
-        <span>La Cuisine</span>
-      </a>
-      <a href="quetes.html" class="nav-item">
-        <span class="nav-icon">📜</span>
-        <span>Quêtes du Chef</span>
-      </a>
-      <a href="profil.html" class="nav-item">
-        <span class="nav-icon">👤</span>
-        <span>Profil</span>
-      </a>
-      <a href="parametres.html" class="nav-item">
-        <span class="nav-icon">⚙️</span>
-        <span>Paramètres</span>
-      </a>
-    </nav>
-
-    <!-- WIDGET PROFIL SYNCHRONISÉ EN BAS -->
-    <div class="sidebar-user-card">
-      <div class="user-avatar-badge" id="sidebarUserAvatar">👨‍🍳</div>
-      <div class="user-info-text">
-        <div class="user-pseudo" id="sidebarUserName">Chef</div>
-        <div class="user-status"><span class="status-dot"></span> Connecté</div>
-      </div>
-      <button class="btn-logout" title="Se déconnecter" onclick="GK_AUTH.logout()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-      </button>
-    </div>
-  </aside>
-
-  <!-- ==========================================
-       CONTENU PRINCIPAL : ARÈNE DE TIRAGES
-       ========================================== -->
-  <main class="main-content">
-    <header class="topbar">
-      <div class="topbar-title">
-        <h1>🎴 Arène des Tirages Gastronomiques</h1>
-        <p>Débloquez les cartes des plus prestigieuses recettes culinaires du monde</p>
-      </div>
-      <div class="topbar-currency">
-        <div class="currency-badge">
-          <span class="badge-label">Boosters Prêts</span>
-          <span class="badge-val" id="sidebarPacks">10/10</span>
-        </div>
-        <div class="currency-badge">
-          <span class="badge-label">Toques d'Or</span>
-          <span class="badge-val" id="topbarToques">0 👨‍🍳</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- BANNIÈRE PRINCIPALE & RATE-UP DU JOUR -->
-    <div class="banner-container">
-      
-      <!-- BANNIÈRE DE TIRAGE AVEC CARTE 3D -->
-      <section class="banner-main">
-        <div class="banner-content-left">
-          <span class="banner-pill-tag">🔥 BANNIÈRE MONDIALE ACTIVE</span>
-          <h2 class="banner-title">BRIGADE D'ÉLITE & HAUTE CUISINE</h2>
-          <p class="banner-desc">
-            Chaque booster contient <strong>5 cartes de recettes réelles</strong>. 1 carte <strong>ÉPIQUE ou mieux est 100% garantie</strong> à chaque ouverture !
-          </p>
-
-          <div class="banner-stats-row">
-            <div class="stat-box">
-              <div class="lbl">Quota Légendaire</div>
-              <div class="val" id="pityLegendaryVal" style="color: #f59e0b;">0/40</div>
-            </div>
-            <div class="stat-box">
-              <div class="lbl">Quota Mythique</div>
-              <div class="val" id="pityMythicVal" style="color: #ff2a55;">0/120</div>
-            </div>
-            <div class="stat-box">
-              <div class="lbl">Recharge (+1 pack)</div>
-              <div class="val" id="packRefillTimer" style="color: #38bdf8;">Prêt</div>
-            </div>
-          </div>
-
-          <button class="btn-pull-main" onclick="executeBoosterPull()">
-            <span>✨ Ouvrir 1 Booster (5 Cartes)</span>
-          </button>
+    <!-- MODAL D'OUVERTURE DE PACK (RÉVÉLATION DES 5 CARTES) -->
+    <div class="gacha-reveal-overlay" id="gacha-reveal-modal" style="display: none;">
+        <div style="text-align: center;">
+            <span class="rarity-badge text-gold" style="background: rgba(255,184,0,0.2); border: 1px solid #ffb800; font-size: 0.9rem; padding: 6px 16px;">
+                🎉 Pack Ouvert !
+            </span>
+            <h2 style="font-size: 2rem; font-family: 'Cinzel', serif; color: #fff; margin: 10px 0 0 0;">
+                Découvertes Culinaires
+            </h2>
         </div>
 
-        <!-- CARTE SHOWCASE 3D (Bœuf Wellington Mythique) -->
-        <div class="showcase-card">
-          <div class="card-rarity-pill mythic">MYTHIQUE</div>
-          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Bœuf Wellington Royal" class="card-thumb">
-          <div class="card-body-text">
-            <h4 class="card-name-title">🇬🇧 Bœuf Wellington Royal</h4>
-            <p class="card-country-label">Royaume-Uni / France</p>
-            <div style="font-size: 0.72rem; color: #94a3b8; line-height: 1.3; margin: 4px 0 8px 0;">
-              Filet de bœuf tendre, duxelles de champignons en croûte dorée.
-            </div>
-            <div class="card-footer-action">
-              <span class="card-reward-chip">👨‍🍳 +350 Toques</span>
-              <span style="font-size:0.75rem; color:#ff2a55; font-weight:800;">Taux +1.0%</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PANNEAU RATE-UP DU JOUR AVEC COMPTE À REBOURS LIVE -->
-      <aside class="rateup-panel">
-        <div class="rateup-header">
-          <h3>🌟 En Vedette Aujourd'hui</h3>
-          <span class="countdown-pill" id="rotationCountdown">⏱️ DANS 00h 00m 00s</span>
+        <!-- Rangée des 5 cartes tirées -->
+        <div class="revealed-cards-row" id="revealed-cards-container">
+            <!-- Injecté dynamiquement -->
         </div>
 
-        <div class="rateup-list">
-          <!-- 1 Mythique -->
-          <div class="rateup-item mythic">
-            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=200&q=80" alt="Bœuf Wellington">
-            <div class="rateup-info">
-              <h4>🇬🇧 Bœuf Wellington Royal</h4>
-              <p>Mythique • 5 Étoiles</p>
-            </div>
-            <span class="rateup-boost">+1.0%</span>
-          </div>
-
-          <!-- 3 Légendaires -->
-          <div class="rateup-item legendary">
-            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=200&q=80" alt="Tacos Birria">
-            <div class="rateup-info">
-              <h4>🇲🇽 Tacos de Birria de Res</h4>
-              <p>Légendaire • Mexique</p>
-            </div>
-            <span class="rateup-boost">+8.0%</span>
-          </div>
-
-          <div class="rateup-item legendary">
-            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=200&q=80" alt="Biryani">
-            <div class="rateup-info">
-              <h4>🇮🇳 Biryani d'Hyderabad</h4>
-              <p>Légendaire • Inde</p>
-            </div>
-            <span class="rateup-boost">+8.0%</span>
-          </div>
-
-          <div class="rateup-item legendary">
-            <img src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=200&q=80" alt="Tajine">
-            <div class="rateup-info">
-              <h4>🇲🇦 Tajine d'Agneau Pruneaux</h4>
-              <p>Légendaire • Maroc</p>
-            </div>
-            <span class="rateup-boost">+8.0%</span>
-          </div>
+        <div style="display: flex; gap: 14px; margin-top: 15px;">
+            <button class="btn-secondary" id="btn-close-reveal" onclick="closeRevealModal()">
+                <i class="fa-solid fa-check"></i> Ranger dans Mon Livre
+            </button>
+            <button class="btn-primary" id="btn-pull-again" onclick="handlePullAgain()">
+                <i class="fa-solid fa-rotate"></i> Tirer un autre Pack
+            </button>
         </div>
-
-        <div style="font-size: 0.72rem; color: #64748b; line-height: 1.3; text-align: center; margin-top: 4px;">
-          Les quotas Pity ne se réinitialisent jamais à minuit. Tirer un Légendaire réinitialise uniquement le quota Légendaire.
-        </div>
-      </aside>
     </div>
 
-    <!-- PROBABILITÉS TRANSPARENTES FAÇON WIKIMASTER -->
-    <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 18px 24px; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 14px;">
-      <div style="text-align: center;">
-        <span style="font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Mythique</span>
-        <div style="font-size: 1.1rem; font-weight: 900; color: #ff2a55;">1.0% (Pity 120)</div>
-      </div>
-      <div style="text-align: center;">
-        <span style="font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Légendaire</span>
-        <div style="font-size: 1.1rem; font-weight: 900; color: #f59e0b;">5.0% (Pity 40)</div>
-      </div>
-      <div style="text-align: center;">
-        <span style="font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Épique</span>
-        <div style="font-size: 1.1rem; font-weight: 900; color: #a855f7;">20.0% (Garanti 5e)</div>
-      </div>
-      <div style="text-align: center;">
-        <span style="font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Rare</span>
-        <div style="font-size: 1.1rem; font-weight: 900; color: #3b82f6;">34.0%</div>
-      </div>
-      <div style="text-align: center;">
-        <span style="font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Commun</span>
-        <div style="font-size: 1.1rem; font-weight: 900; color: #64748b;">40.0%</div>
-      </div>
-    </div>
-  </main>
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container" class="toast-container"></div>
 
-  <!-- ==========================================
-       MODAL DE RÉVÉLATION BOOSTER (STRICTEMENT MASQUÉ)
-       ========================================== -->
-  <div id="boosterModal">
-    <div class="booster-reveal-dialog">
-      <div class="booster-dialog-header">
-        <h2>🎉 OUVERTURE DU BOOSTER</h2>
-        <p style="color: #94a3b8; font-size: 0.9rem;">Cliquez sur chaque carte pour la retourner ou utilisez le bouton tout révéler</p>
-      </div>
+    <!-- SCRIPTS -->
+    <script src="script.js"></script>
+    <script>
+        let currentActiveBanner = 'mondiale';
 
-      <div class="booster-cards-grid" id="revealedCardsGrid">
-        <!-- 5 cartes générées dynamiquement par script.js -->
-      </div>
+        document.addEventListener('DOMContentLoaded', () => {
+            syncBannerUI();
+            setupCountryModal();
+            setInterval(updateRefillDisplay, 1000);
+        });
 
-      <div class="booster-actions-row">
-        <button class="btn-reveal-all" onclick="revealAllBoosterCards()">👁️ Tout Révéler</button>
-        <button class="btn-collect-close" onclick="closeBoosterRevealModal()">📥 Récupérer & Fermer</button>
-      </div>
-    </div>
-  </div>
+        // Met à jour la jauge et le compteur d'énergie en temps réel
+        function updateRefillDisplay() {
+            const user = window.GK.getCurrentUser();
+            if (!user) return;
 
-  <script src="script.js"></script>
+            const pullEnergy = document.getElementById('pull-energy-counter');
+            if (pullEnergy) pullEnergy.textContent = `${user.packsAvailable || 0} / 10`;
+
+            const btnPull = document.getElementById('btn-pull-booster');
+            if (btnPull) {
+                btnPull.disabled = (user.packsAvailable <= 0);
+            }
+        }
+
+        // Sélection d'onglet de bannière
+        function selectBannerTab(bannerKey) {
+            const user = window.GK.getCurrentUser();
+            const guild = window.GK.getUserGuild();
+
+            // Vérification accès Guilde
+            if (bannerKey === 'guilde') {
+                if (!guild) {
+                    window.GK.showToast("Vous devez fonder ou rejoindre une Guilde pour accéder à ce sanctuaire !", "warning");
+                    return;
+                }
+                if (!guild.tree.bannerUnlocked) {
+                    window.GK.showToast("Bannière verrouillée ! Votre Guilde doit la débloquer dans l'Arbre d'Améliorations.", "warning");
+                    return;
+                }
+            }
+
+            currentActiveBanner = bannerKey;
+            window.GK.switchBanner(bannerKey);
+
+            // Mise à jour visuelle des onglets
+            document.querySelectorAll('.banner-tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`tab-banner-${bannerKey}`).classList.add('active');
+
+            syncBannerUI();
+        }
+
+        // Synchronisation de l'affichage de la scène selon la bannière active
+        function syncBannerUI() {
+            const user = window.GK.getCurrentUser();
+            const guild = window.GK.getUserGuild();
+            if (!user) return;
+
+            // Mise à jour de l'état de verrouillage de l'onglet Guilde
+            const guildTab = document.getElementById('tab-banner-guilde');
+            const guildBadge = document.getElementById('guilde-lock-badge');
+            if (!guild || !guild.tree.bannerUnlocked) {
+                guildTab.classList.add('locked');
+                guildBadge.style.display = 'inline-block';
+            } else {
+                guildTab.classList.remove('locked');
+                guildBadge.style.display = 'none';
+            }
+
+            // Pity
+            document.getElementById('pity-legendary-val').textContent = `${user.legendaryPity || 0} / 40`;
+            document.getElementById('pity-mythic-val').textContent = `${user.mythicPity || 0} / 120`;
+
+            // Titres et visuels selon la bannière
+            const titleEl = document.getElementById('banner-display-title');
+            const descEl = document.getElementById('banner-display-desc');
+            const visualBox = document.getElementById('banner-visual-box');
+            const ratesIndicator = document.getElementById('banner-rates-indicator');
+            const countryPill = document.getElementById('country-switch-pill-container');
+            const lockNotice = document.getElementById('country-lock-notice');
+
+            if (currentActiveBanner === 'mondiale') {
+                titleEl.textContent = "Bannière Gastronomie Mondiale";
+                descEl.textContent = "Explorez l'intégralité du carnet culinaire d'exception. Chaque pack contient 5 cartes de recettes du monde entier !";
+                ratesIndicator.textContent = "Taux Standard : Légendaire 1.7% • Mythique 0.3%";
+                ratesIndicator.style.borderColor = "rgba(255,184,0,0.5)";
+                ratesIndicator.style.color = "#ffb800";
+                visualBox.style.backgroundImage = "linear-gradient(to top, rgba(10,14,23,0.95), transparent), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=80')";
+                countryPill.style.display = "none";
+                lockNotice.style.display = "none";
+            } else if (currentActiveBanner === 'pays') {
+                const country = user.chosenCountry || 'France';
+                titleEl.textContent = `Bannière Terroir : ${country}`;
+                descEl.textContent = `Tirages exclusifs ! Toutes les cartes tirées dans cette bannière proviennent uniquement de la gastronomie de : ${country}.`;
+                ratesIndicator.textContent = "Taux Standard : Légendaire 1.7% • Mythique 0.3%";
+                visualBox.style.backgroundImage = "linear-gradient(to top, rgba(10,14,23,0.95), transparent), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80')";
+                countryPill.style.display = "block";
+                document.getElementById('active-country-name').textContent = country;
+                document.getElementById('tab-country-label').textContent = `Bannière ${country}`;
+
+                // Affichage du compte à rebours de verrouillage 7 jours
+                const now = Date.now();
+                if (user.countryBannerLockedUntil && now < user.countryBannerLockedUntil) {
+                    const daysLeft = Math.ceil((user.countryBannerLockedUntil - now) / (1000 * 60 * 60 * 24));
+                    lockNotice.style.display = "block";
+                    lockNotice.textContent = `🔒 Changement de pays verrouillé pendant encore ${daysLeft} jour(s).`;
+                } else {
+                    lockNotice.style.display = "none";
+                }
+            } else if (currentActiveBanner === 'guilde') {
+                titleEl.innerHTML = `<i class="fa-solid fa-shield-halved text-purple"></i> Sanctuaire de Guilde`;
+                descEl.textContent = "La bannière légendaire des grands clans culinaires. Profitez de taux d'apparition de cartes Légendaires et Mythiques surboostés !";
+                ratesIndicator.textContent = "✨ TAUX GUILDE : Légendaire 5.0% • Mythique 1.0% !";
+                ratesIndicator.style.borderColor = "#c084fc";
+                ratesIndicator.style.color = "#c084fc";
+                visualBox.style.backgroundImage = "linear-gradient(to top, rgba(10,14,23,0.95), transparent), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80')";
+                countryPill.style.display = "none";
+                lockNotice.style.display = "none";
+            }
+
+            updateRefillDisplay();
+        }
+
+        // Déclenchement de l'ouverture d'un booster
+        function handlePullBooster() {
+            const res = window.GK.pullBoosterPack(currentActiveBanner);
+            if (!res.success) {
+                window.GK.showToast(res.msg, "warning");
+                return;
+            }
+
+            window.GK.playSfx('pull');
+            displayRevealedCards(res.cards);
+            syncBannerUI();
+        }
+
+        function handlePullAgain() {
+            closeRevealModal();
+            handlePullBooster();
+        }
+
+        // Affichage des cartes avec indicateurs xN ou ✨ NOUVEAU !
+        function displayRevealedCards(cards) {
+            const modal = document.getElementById('gacha-reveal-modal');
+            const container = document.getElementById('revealed-cards-container');
+            const user = window.GK.getCurrentUser();
+
+            const rarityLabels = {
+                common: 'Commune',
+                rare: 'Rare',
+                epic: 'Épique',
+                legendary: 'Légendaire',
+                mythic: 'Mythique'
+            };
+
+            let hasSuperRare = false;
+
+            container.innerHTML = cards.map((card, idx) => {
+                const totalCopies = window.GK.getCardQuantity(card.id);
+                const isFirstTime = (totalCopies === 1); // 1 signifie qu'on vient de l'obtenir pour la toute première fois
+                if (card.rarity === 'legendary' || card.rarity === 'mythic') hasSuperRare = true;
+
+                return `
+                    <div class="reveal-card-item rarity-card-${card.rarity}" style="animation-delay: ${idx * 0.12}s;">
+                        ${isFirstTime 
+                            ? `<span class="reveal-badge-new">✨ NOUVEAU !</span>` 
+                            : `<span class="reveal-badge-duplicate">x${totalCopies}</span>`
+                        }
+
+                        <div style="display:flex; justify-content:space-between; margin-bottom: 6px;">
+                            <span class="rarity-badge rarity-${card.rarity}">${rarityLabels[card.rarity]}</span>
+                            <span style="font-size: 0.72rem; color: #94a3b8;"><i class="fa-solid fa-earth-americas"></i> ${card.origin}</span>
+                        </div>
+
+                        <div style="height: 140px; border-radius: 8px; overflow: hidden; margin-bottom: 8px;">
+                            <img src="${card.image}" alt="${card.name}" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+
+                        <h4 style="font-size: 0.95rem; color: #fff; margin: 0 0 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                            ${card.name}
+                        </h4>
+                        <div style="font-size: 0.75rem; color: #94a3b8; display: flex; justify-content: space-between;">
+                            <span><i class="fa-solid fa-clock"></i> ${card.time}</span>
+                            <span><i class="fa-solid fa-fire"></i> ${card.calories} kcal</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (hasSuperRare) {
+                setTimeout(() => window.GK.playSfx('fanfare'), 400);
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function closeRevealModal() {
+            document.getElementById('gacha-reveal-modal').style.display = 'none';
+        }
+
+        // Modal de sélection du Pays
+        function setupCountryModal() {
+            const btnOpen = document.getElementById('btn-change-country');
+            const modal = document.getElementById('country-select-modal');
+            const btnClose = document.getElementById('modal-country-close');
+            const btnCancel = document.getElementById('country-modal-cancel');
+            const btnConfirm = document.getElementById('country-modal-confirm');
+            const dropdown = document.getElementById('country-dropdown-picker');
+            const timerWarning = document.getElementById('country-modal-timer-warning');
+
+            // Peuplage des pays
+            const countries = window.GK.COUNTRIES_LIST || [];
+            dropdown.innerHTML = countries.map(c => `<option value="${c}">${c}</option>`).join('');
+
+            btnOpen.addEventListener('click', () => {
+                const user = window.GK.getCurrentUser();
+                const now = Date.now();
+                dropdown.value = user.chosenCountry || 'France';
+
+                if (user.countryBannerLockedUntil && now < user.countryBannerLockedUntil) {
+                    const daysLeft = Math.ceil((user.countryBannerLockedUntil - now) / (1000 * 60 * 60 * 24));
+                    timerWarning.style.display = 'block';
+                    timerWarning.textContent = `Changement verrouillé ! Prochaine modification possible dans ${daysLeft} jour(s).`;
+                    btnConfirm.disabled = true;
+                } else {
+                    timerWarning.style.display = 'none';
+                    btnConfirm.disabled = false;
+                }
+
+                modal.style.display = 'flex';
+            });
+
+            btnClose.addEventListener('click', () => modal.style.display = 'none');
+            btnCancel.addEventListener('click', () => modal.style.display = 'none');
+
+            btnConfirm.addEventListener('click', () => {
+                const selected = dropdown.value;
+                const res = window.GK.selectCountryForBanner(selected);
+                if (res.success) {
+                    window.GK.showToast(`Bannière verrouillée sur : ${selected} pour les 7 prochains jours !`, "success");
+                    modal.style.display = 'none';
+                    syncBannerUI();
+                } else {
+                    window.GK.showToast(res.msg, "warning");
+                }
+            });
+        }
+    </script>
 </body>
 </html>
