@@ -3,55 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Georgius Kitchen - Collection</title>
+    <title>Georgius Kitchen - Livre des Recettes du Monde</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="dark-theme">
 
-    <aside class="sidebar">
-        <div>
-            <div class="brand-box">
-                <span class="brand-logo">🍳</span>
-                <span class="brand-text">GEORGIUS</span>
+    <div class="app-layout">
+        <!-- BARRE LATÉRALE PERMANENTE (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand-logo">
+                <div class="brand-badge-icon">G</div>
+                <div class="brand-text">
+                    <h1>GEORGIUS</h1>
+                    <span class="brand-sub">KITCHEN RPG</span>
+                </div>
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html">🎁 Tirages (Pulls)</a></li>
-                <li><a href="recettes.html" class="active">📖 Collection</a></li>
-                <li><a href="quetes.html">🏆 Quêtes</a></li>
-                <li><a href="parametres.html">⚙️ Paramètres</a></li>
-            </ul>
-        </div>
-        <div class="user-hud">
-            <div class="hud-stat-pill">
-                <span>Toques :</span>
-                <span id="hud-toques" style="color:var(--accent);">0 👨‍🍳</span>
-            </div>
-            <div class="hud-stat-pill">
-                <span>Cartes dispo :</span>
-                <span id="hud-cards" style="color:#2ecc71;">10 / 10</span>
-            </div>
-        </div>
-    </aside>
 
-    <main class="main-content">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem;">
-            <h2>📖 Livre de Recettes Débloquées</h2>
-            <div style="background:#161c24; border:1px solid var(--border); padding:8px 18px; border-radius:20px; font-weight:bold;">
-                Possédées : <span id="collection-total" style="color:var(--accent);">0 / 15</span>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-tag">PULLS</span>
+                    <span>Tirages Booster</span>
+                </a>
+                <a href="recettes.html" class="nav-item active">
+                    <span class="nav-tag">LIVRE</span>
+                    <span>Recettes du Monde</span>
+                </a>
+                <a href="cuisine.html" class="nav-item">
+                    <span class="nav-tag">POSTE</span>
+                    <span>Plan de Cuisine</span>
+                </a>
+                <a href="quetes.html" class="nav-item">
+                    <span class="nav-tag">DÉFIS</span>
+                    <span>Quêtes & Événements</span>
+                </a>
+                <a href="parametres.html" class="nav-item">
+                    <span class="nav-tag">RÉGLAGES</span>
+                    <span>Paramètres</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="currency-badge">
+                    <span class="curr-pill">TOQUES</span>
+                    <div class="curr-val">
+                        <strong class="toques-count">0</strong>
+                        <small>Économie Culinaire</small>
+                    </div>
+                </div>
             </div>
-        </div>
+        </aside>
 
-        <div style="display:flex; gap:10px; margin-bottom:1.5rem; flex-wrap:wrap;">
-            <button class="rarity-badge filter-btn active" style="background:#262f3d; color:#fff; cursor:pointer;" onclick="filterRarity('ALL', this)">Toutes</button>
-            <button class="rarity-badge filter-btn" style="background:var(--common); color:#fff; cursor:pointer;" onclick="filterRarity('COMMON', this)">Commune</button>
-            <button class="rarity-badge filter-btn" style="background:var(--rare); color:#fff; cursor:pointer;" onclick="filterRarity('RARE', this)">Rare</button>
-            <button class="rarity-badge filter-btn" style="background:var(--epic); color:#fff; cursor:pointer;" onclick="filterRarity('EPIC', this)">Épique</button>
-            <button class="rarity-badge filter-btn" style="background:var(--legendary); color:#000; cursor:pointer;" onclick="filterRarity('LEGENDARY', this)">Légendaire</button>
-            <button class="rarity-badge filter-btn" style="background:var(--mythic); color:#fff; cursor:pointer;" onclick="filterRarity('MYTHIC', this)">Mythique</button>
-        </div>
+        <!-- ZONE DE CONSULTATION DES RECETTES -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2 style="font-size: 22px; font-weight: 800; color: #fff;">LIVRE DES RECETTES DU MONDE</h2>
+                    <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+                        Collectionnez les cartes de spécialités gastronomiques pour les cuisiner à votre plan de travail.
+                    </p>
+                </div>
 
-        <div id="collection-grid" class="pull-grid"></div>
-    </main>
+                <div class="pity-pill" style="border-color: rgba(245, 158, 11, 0.4);">
+                    <span class="pill-dot" style="background: var(--accent-gold);"></span>
+                    <span>Recettes Débloquées :</span>
+                    <strong id="unlockedCount" style="color: var(--accent-gold); font-size: 14px;">0 / 15</strong>
+                </div>
+            </header>
+
+            <!-- GRILLE DES RECETTES DU MONDE -->
+            <div class="recipes-grid" id="recipeBookGrid">
+                <!-- Rempli automatiquement par le moteur JavaScript (script.js) -->
+            </div>
+        </main>
+    </div>
 
     <script src="script.js"></script>
 </body>
