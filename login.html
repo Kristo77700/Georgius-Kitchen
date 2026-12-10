@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion & Inscription | Georgius Kitchen</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: radial-gradient(circle at 50% 20%, rgba(255, 42, 85, 0.12) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 90%, rgba(245, 158, 11, 0.08) 0%, transparent 50%);
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 480px;
+      padding: 24px;
+      box-sizing: border-box;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .auth-brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .auth-brand-logo {
+      font-size: 3.5rem;
+      filter: drop-shadow(0 0 20px rgba(255, 42, 85, 0.5));
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: floatLogo 3s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .auth-brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #fff 30%, #f59e0b 70%, #ff2a55 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0 0 6px 0;
+    }
+
+    .auth-brand-subtitle {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .auth-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 42, 85, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .auth-tabs {
+      display: flex;
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 24px;
+      gap: 4px;
+    }
+
+    .auth-tab-btn {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .auth-tab-btn.active {
+      background: linear-gradient(135deg, #ff2a55, #f59e0b);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 42, 85, 0.3);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-input {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #ff2a55;
+      box-shadow: 0 0 12px rgba(255, 42, 85, 0.3);
+      background: rgba(2, 6, 23, 0.9);
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .avatar-option {
+      font-size: 1.6rem;
+      background: rgba(2, 6, 23, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .avatar-option:hover {
+      transform: scale(1.1);
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .avatar-option.selected {
+      border-color: #ff2a55;
+      background: rgba(255, 42, 85, 0.2);
+      box-shadow: 0 0 12px rgba(255, 42, 85, 0.4);
+      transform: scale(1.08);
+    }
+
+    .auth-btn-submit {
+      margin-top: 10px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff2a55, #f59e0b);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(255, 42, 85, 0.35);
+      font-family: inherit;
+    }
+
+    .auth-btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 42, 85, 0.5);
+      filter: brightness(1.1);
+    }
+
+    .auth-btn-submit:active {
+      transform: translateY(1px);
+    }
+
+    .auth-alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .auth-alert.error {
+      display: flex;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .auth-alert.success {
+      display: flex;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-container">
+    <div class="auth-brand">
+      <div class="auth-brand-logo">👨‍🍳</div>
+      <h1 class="auth-brand-title">GEORGIUS KITCHEN</h1>
+      <p class="auth-brand-subtitle">L'Arène Culinaire RPG & Collection Gacha</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Se Connecter</button>
+        <button class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">Créer un Compte</button>
+      </div>
+
+      <div id="authAlert" class="auth-alert"></div>
+
+      <!-- FORMULAIRE DE CONNEXION -->
+      <form id="formLogin" class="auth-form" onsubmit="handleLoginSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Nom de Chef (Pseudo)</label>
+          <input type="text" id="loginUsername" class="form-input" placeholder="Ex: ChefGordon" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mot de Passe</label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="auth-btn-submit">
+          <span>👨‍🍳 Entrer en Cuisine</span>
+        </button>
+      </form>
+
+      <!-- FORMULAIRE D'INSCRIPTION -->
+      <form id="formRegister" class="auth-form" style="display: none;" onsubmit="handleRegisterSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Nom de Chef (Pseudo)</label>
+          <input type="text" id="regUsername" class="form-input" placeholder="Ex: ChefRamsay" minlength="3" maxlength="15" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Choisir votre Toque</label>
+          <div class="avatar-grid" id="avatarPicker">
+            <div class="avatar-option selected" onclick="selectAvatar('👨‍🍳')">👨‍🍳</div>
+            <div class="avatar-option" onclick="selectAvatar('🍣')">🍣</div>
+            <div class="avatar-option" onclick="selectAvatar('🍕')">🍕</div>
+            <div class="avatar-option" onclick="selectAvatar('🌮')">🌮</div>
+            <div class="avatar-option" onclick="selectAvatar('🍜')">🍜</div>
+            <div class="avatar-option" onclick="selectAvatar('🥩')">🥩</div>
+            <div class="avatar-option" onclick="selectAvatar('🍷')">🍷</div>
+            <div class="avatar-option" onclick="selectAvatar('🧁')">🧁</div>
+            <div class="avatar-option" onclick="selectAvatar('🥐')">🥐</div>
+            <div class="avatar-option" onclick="selectAvatar('🌶️')">🌶️</div>
+          </div>
+          <input type="hidden" id="regAvatar" value="👨‍🍳">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mot de Passe</label>
+          <input type="password" id="regPassword" class="form-input" placeholder="Min. 4 caractères" minlength="4" required autocomplete="new-password">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Confirmer le Mot de Passe</label>
+          <input type="password" id="regConfirmPassword" class="form-input" placeholder="Confirmez votre mot de passe" minlength="4" required autocomplete="new-password">
+        </div>
+
+        <button type="submit" class="auth-btn-submit">
+          <span>✨ Fonder mon Établissement</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="auth-footer">
+      🔒 Sauvegarde instantanée & locale. Restez connecté automatiquement sur ce navigateur.
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    let selectedAvatarValue = '👨‍🍳';
+
+    function switchAuthTab(tab) {
+      const loginTab = document.getElementById('tabLoginBtn');
+      const regTab = document.getElementById('tabRegisterBtn');
+      const loginForm = document.getElementById('formLogin');
+      const regForm = document.getElementById('formRegister');
+      const alertBox = document.getElementById('authAlert');
+      
+      alertBox.style.display = 'none';
+
+      if (tab === 'login') {
+        loginTab.classList.add('active');
+        regTab.classList.remove('active');
+        loginForm.style.display = 'flex';
+        regForm.style.display = 'none';
+      } else {
+        regTab.classList.add('active');
+        loginTab.classList.remove('active');
+        loginForm.style.display = 'none';
+        regForm.style.display = 'flex';
+      }
+    }
+
+    function selectAvatar(avatar) {
+      selectedAvatarValue = avatar;
+      document.getElementById('regAvatar').value = avatar;
+      document.querySelectorAll('.avatar-option').forEach(el => {
+        el.classList.toggle('selected', el.textContent.trim() === avatar);
+      });
+    }
+
+    function showAuthAlert(msg, type = 'error') {
+      const alertBox = document.getElementById('authAlert');
+      alertBox.textContent = (type === 'error' ? '⚠️ ' : '✅ ') + msg;
+      alertBox.className = 'auth-alert ' + type;
+      alertBox.style.display = 'flex';
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const pseudo = document.getElementById('loginUsername').value.trim();
+      const mdp = document.getElementById('loginPassword').value;
+
+      if (!pseudo || !mdp) {
+        showAuthAlert('Veuillez remplir tous les champs.');
+        return;
+      }
+
+      const res = GK_AUTH.login(pseudo, mdp);
+      if (res.success) {
+        showAuthAlert('Connexion réussie ! Préparation des cuisines...', 'success');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 600);
+      } else {
+        showAuthAlert(res.message, 'error');
+      }
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const pseudo = document.getElementById('regUsername').value.trim();
+      const avatar = document.getElementById('regAvatar').value || selectedAvatarValue;
+      const mdp = document.getElementById('regPassword').value;
+      const confirmMdp = document.getElementById('regConfirmPassword').value;
+
+      if (pseudo.length < 3) {
+        showAuthAlert('Le nom de chef doit comporter au moins 3 caractères.');
+        return;
+      }
+
+      if (mdp !== confirmMdp) {
+        showAuthAlert('Les mots de passe ne correspondent pas.');
+        return;
+      }
+
+      const res = GK_AUTH.register(pseudo, mdp, avatar);
+      if (res.success) {
+        showAuthAlert('Compte créé avec succès ! Bienvenue Chef ' + pseudo + ' !', 'success');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 700);
+      } else {
+        showAuthAlert(res.message, 'error');
+      }
+    }
+
+    // Si déjà connecté, rediriger immédiatement
+    window.addEventListener('DOMContentLoaded', () => {
+      if (GK_AUTH.getActiveUser()) {
+        window.location.href = 'index.html';
+      }
+    });
+  </script>
+</body>
+</html>
