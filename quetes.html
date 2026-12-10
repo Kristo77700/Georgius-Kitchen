@@ -8,47 +8,51 @@
 </head>
 <body>
 
-    <header>
-        <a href="index.html" class="brand">🍳 GEORGIUS KITCHEN</a>
-        <nav>
-            <a href="index.html">🎁 Tirages (Pulls)</a>
-            <a href="recettes.html">📖 Collection</a>
-            <a href="quetes.html" class="active">🏆 Quêtes</a>
-            <a href="parametres.html">⚙️ Paramètres</a>
-        </nav>
-        <div class="hud">
-            <div class="hud-item" id="hud-toques">0 👨‍🍳</div>
-        </div>
-    </header>
-
-    <div class="container">
-        <h2 style="margin-bottom: 1.5rem;">🏆 Missions du Chef</h2>
-
-        <div style="background:#161b22; border:1px solid #30363d; padding:20px; border-radius:10px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-                <h3 style="margin-bottom:5px;">Débutant en Cuisine</h3>
-                <p style="color:#8b949e; font-size:0.9rem;">Préparez au moins 1 plat dans l'onglet Collection.</p>
+    <aside class="sidebar">
+        <div>
+            <div class="brand-box">
+                <span class="brand-logo">🍳</span>
+                <span class="brand-text">GEORGIUS</span>
             </div>
-            <button class="btn" onclick="claimQuestReward(50, this)">Réclamer +50 👨‍🍳</button>
+            <ul class="nav-links">
+                <li><a href="index.html">🎁 Tirages (Pulls)</a></li>
+                <li><a href="recettes.html">📖 Collection</a></li>
+                <li><a href="quetes.html" class="active">🏆 Quêtes</a></li>
+                <li><a href="parametres.html">⚙️ Paramètres</a></li>
+            </ul>
+        </div>
+        <div class="user-hud">
+            <div class="hud-stat-pill">
+                <span>Toques :</span>
+                <span id="hud-toques" style="color:var(--accent);">0 👨‍🍳</span>
+            </div>
+            <div class="hud-stat-pill">
+                <span>Cartes dispo :</span>
+                <span id="hud-cards" style="color:#2ecc71;">10 / 10</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <h2 style="margin-bottom: 1.5rem;">🏆 Objectifs & Quêtes</h2>
+
+        <div style="background:var(--bg-card); border:1px solid var(--border); padding:20px; border-radius:12px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <h3>Apprenti des Fourneaux</h3>
+                <p style="color:#8b9bb0; font-size:0.9rem;">Préparez 1 recette débloquée dans votre collection.</p>
+            </div>
+            <button class="btn-pull" style="padding:10px 20px; font-size:0.9rem;" onclick="this.disabled=true; this.innerText='Réclamé ✅'; player.toques+=60; saveState();">Réclamer +60 👨‍🍳</button>
         </div>
 
-        <div style="background:#161b22; border:1px solid #30363d; padding:20px; border-radius:10px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="background:var(--bg-card); border:1px solid var(--border); padding:20px; border-radius:12px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
             <div>
-                <h3 style="margin-bottom:5px;">Collectionneur Vorace</h3>
-                <p style="color:#8b949e; font-size:0.9rem;">Possédez au moins 5 recettes différentes.</p>
+                <h3>Collectionneur du Monde</h3>
+                <p style="color:#8b9bb0; font-size:0.9rem;">Ouvrez des paquets et possédez au moins 5 recettes.</p>
             </div>
-            <button class="btn" onclick="claimQuestReward(150, this)">Réclamer +150 👨‍🍳</button>
+            <button class="btn-pull" style="padding:10px 20px; font-size:0.9rem;" onclick="this.disabled=true; this.innerText='Réclamé ✅'; player.toques+=150; saveState();">Réclamer +150 👨‍🍳</button>
         </div>
-    </div>
+    </main>
 
     <script src="script.js"></script>
-    <script>
-        function claimQuestReward(amount, btn) {
-            player.toques += amount;
-            save();
-            btn.disabled = true;
-            btn.innerText = "Réclamé ✅";
-        }
-    </script>
 </body>
 </html>
