@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Georgius Kitchen - Tirages & Gacha Culinaire</title>
+    <title>Georgius Kitchen - Gacha Culinaire Mondial</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body class="dark-theme">
 
     <div class="app-layout">
-        <!-- BARRE LATÉRALE PERMANENTE -->
+        <!-- BARRE LATÉRALE PERMANENTE (SIDEBAR) -->
         <aside class="sidebar">
             <div class="brand-logo">
-                <span class="logo-icon">🍳</span>
+                <div class="brand-badge-icon">G</div>
                 <div class="brand-text">
                     <h1>GEORGIUS</h1>
                     <span class="brand-sub">KITCHEN RPG</span>
@@ -22,45 +22,45 @@
 
             <nav class="nav-menu">
                 <a href="index.html" class="nav-item active">
-                    <span class="nav-icon">✨</span>
-                    <span>Tirages (Pulls)</span>
+                    <span class="nav-tag">PULLS</span>
+                    <span>Tirages Booster</span>
                 </a>
                 <a href="recettes.html" class="nav-item">
-                    <span class="nav-icon">📖</span>
-                    <span>Livre de Recettes</span>
+                    <span class="nav-tag">LIVRE</span>
+                    <span>Recettes du Monde</span>
                 </a>
                 <a href="cuisine.html" class="nav-item">
-                    <span class="nav-icon">👨‍🍳</span>
+                    <span class="nav-tag">POSTE</span>
                     <span>Plan de Cuisine</span>
                 </a>
                 <a href="quetes.html" class="nav-item">
-                    <span class="nav-icon">📜</span>
-                    <span>Quêtes & Défis</span>
+                    <span class="nav-tag">DÉFIS</span>
+                    <span>Quêtes & Événements</span>
                 </a>
                 <a href="parametres.html" class="nav-item">
-                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-tag">RÉGLAGES</span>
                     <span>Paramètres</span>
                 </a>
             </nav>
 
             <div class="sidebar-footer">
                 <div class="currency-badge">
-                    <span class="curr-icon">👨‍🍳</span>
+                    <span class="curr-pill">TOQUES</span>
                     <div class="curr-val">
                         <strong class="toques-count">0</strong>
-                        <small>Toques d'Or</small>
+                        <small>Économie Culinaire</small>
                     </div>
                 </div>
             </div>
         </aside>
 
-        <!-- CONTENU PRINCIPAL -->
+        <!-- ZONE DE JEU PRINCIPALE -->
         <main class="main-content">
-            <!-- TOP BAR -->
+            <!-- TOP BAR (ÉNERGIE & PITY) -->
             <header class="topbar">
                 <div class="stamina-box">
                     <div class="stamina-header">
-                        <span>⚡ BOOSTER PACKS</span>
+                        <span>BOOSTER PACKS</span>
                         <strong id="packStockDisplay">10 / 10</strong>
                     </div>
                     <div class="stamina-bar-track">
@@ -82,13 +82,13 @@
                 </div>
             </header>
 
-            <!-- ZONE CENTRALE GACHA & RATE-UP -->
+            <!-- DASHBOARD GACHA -->
             <div class="gacha-dashboard">
-                <!-- BANNIÈRE PRINCIPALE DE TIRAGE -->
+                <!-- BANNIÈRE DE TIRAGE CENTRALE -->
                 <section class="pull-banner-section">
                     <div class="pull-banner">
                         <div class="banner-top-tags">
-                            <span class="banner-badge">SAISON CULINAIRE 1</span>
+                            <span class="banner-badge">SAISON MONDIALE 1</span>
                             <div class="rarity-rates-strip">
                                 <span class="rate-tag mythic">MYTHIC 0.2%</span>
                                 <span class="rate-tag leg">LÉG. 3.5%</span>
@@ -96,65 +96,68 @@
                             </div>
                         </div>
 
-                        <!-- CARTE 3D EN RELIEF INTERACTIVE -->
+                        <!-- CARTE 3D EN VEDETTE -->
                         <div class="showcase-3d-scene" id="cardScene">
                             <div class="showcase-3d-card" id="floatingPreviewCard">
                                 <div class="showcase-card-inner">
-                                    <div class="showcase-header">
-                                        <span class="badge mythic">MYTHIQUE</span>
-                                        <span class="sparkle-icon">✦</span>
+                                    <div class="showcase-img-wrap">
+                                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="Recette Vedette" />
+                                        <span class="showcase-overlay-tag">MYTHIQUE</span>
+                                        <span class="showcase-origin-tag">Royaume-Uni / France</span>
                                     </div>
-                                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Recette Vedette" class="showcase-img" />
-                                    <h3>Bœuf Wellington Royal</h3>
-                                    <p class="showcase-quote">"L'art ultime du filet pur et de la pâte feuilletée dorée."</p>
-                                    <div class="showcase-footer">
-                                        <span class="toques-val">+1500 Toques d'or</span>
+                                    <div class="showcase-body">
+                                        <h3>Bœuf Wellington Royal</h3>
+                                        <p class="showcase-quote">"Filet pur de bœuf enrobé de duxelles de cèpes et pâte feuilletée dorée."</p>
+                                        <div class="showcase-footer">
+                                            <span>RÉCOMPENSE</span>
+                                            <strong>+1500 Toques</strong>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
+                        <!-- BOUTONS D'OUVERTURE ET INFOS -->
                         <div class="banner-controls">
                             <p class="cooldown-notice" id="packTimerDisplay">
                                 Chargement de l'énergie...
                             </p>
-                            
                             <button class="gacha-pull-btn" id="openPackBtn">
-                                <span>✨ OUVRIR 1 BOOSTER (5 CARTES)</span>
+                                <span>OUVRIR 1 BOOSTER (5 CARTES)</span>
                             </button>
-                            <small class="guarantee-text">⭐ 1 Carte Épique (ou supérieure) 100% GARANTIE par booster</small>
+                            <small class="guarantee-text">1 Carte Épique (ou supérieure) 100% GARANTIE par booster</small>
                         </div>
                     </div>
                 </section>
 
-                <!-- PANNEAU LATÉRAL : RATE-UP QUOTIDIEN -->
+                <!-- PANNEAU LATÉRAL DU RATE-UP -->
                 <aside class="rateup-panel">
                     <div class="rateup-header">
-                        <h3>🔥 RATE-UP DU JOUR</h3>
-                        <span class="daily-timer">RÉINITIALISATION À 00:00</span>
+                        <h3>RATE-UP DU JOUR</h3>
+                        <span class="daily-timer">ROTATION 00:00</span>
                     </div>
                     <div class="rateup-list" id="rateUpCardsContainer">
-                        <!-- Rempli par JavaScript -->
+                        <!-- Rempli dynamiquement en JS -->
                     </div>
                 </aside>
             </div>
         </main>
     </div>
 
-    <!-- MODAL DE RÉVÉLATION DU BOOSTER (5 CARTES) -->
+    <!-- MODAL DE RÉVÉLATION (CACHÉ TANT QU'ON NE CLIQUE PAS SUR OUVRIR) -->
     <div class="gacha-reveal-modal" id="packRevealModal">
-        <div class="modal-backdrop" onclick="closePackModal()"></div>
+        <div class="modal-backdrop" onclick="closeRevealModal()"></div>
         <div class="modal-content">
             <div class="reveal-header">
-                <h2>✨ CONTENU DU BOOSTER ✨</h2>
-                <p>Cliquez sur les cartes pour admirer leur présentation gastronomique</p>
+                <h2>RÉSULTAT DU BOOSTER (5 CARTES)</h2>
+                <p>Découvrez vos nouvelles spécialités culinaires débloquées</p>
             </div>
             
             <div class="reveal-cards-grid" id="cardsRevealGrid">
                 <!-- 5 Cartes injectées en JS -->
             </div>
 
-            <button class="confirm-pack-btn" id="closeModalBtn" onclick="closePackModal()">
+            <button class="confirm-pack-btn" id="closeModalBtn" onclick="closeRevealModal()">
                 ENCAISSER ET CONTINUER
             </button>
         </div>
