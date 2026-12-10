@@ -3,153 +3,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paramètres & Profil | Georgius Kitchen</title>
+  <title>Paramètres Généraux | Georgius Kitchen</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    .settings-container {
-      max-width: 860px;
+    .settings-wrapper {
+      max-width: 900px;
       display: flex;
       flex-direction: column;
       gap: 24px;
+      margin-bottom: 50px;
     }
 
-    .settings-card {
+    .settings-section-card {
       background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
       border-radius: 18px;
-      padding: 26px;
+      padding: 24px 28px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
       position: relative;
       overflow: hidden;
     }
 
-    .settings-card::before {
+    .settings-section-card::before {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
       width: 4px;
       height: 100%;
-      background: var(--card-accent, #3b82f6);
+      background: var(--accent-bar, #3b82f6);
     }
 
-    .settings-card.accent-red::before { background: var(--mythic); }
-    .settings-card.accent-amber::before { background: var(--legendary); }
-    .settings-card.accent-blue::before { background: var(--rare); }
+    .settings-section-card.accent-red::before { background: var(--mythic, #ff2a55); }
+    .settings-section-card.accent-amber::before { background: var(--legendary, #f59e0b); }
+    .settings-section-card.accent-purple::before { background: var(--epic, #a855f7); }
+    .settings-section-card.accent-blue::before { background: var(--rare, #3b82f6); }
+    .settings-section-card.accent-green::before { background: #22c55e; }
 
-    .card-header-title {
+    .section-title-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .card-header-title h3 {
+    .section-title-row h3 {
       font-size: 1.15rem;
       font-weight: 800;
+      text-transform: uppercase;
       letter-spacing: 0.5px;
-      text-transform: uppercase;
       color: #fff;
+      margin: 0;
     }
 
-    /* Profil Layout */
-    .profile-hero {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      margin-bottom: 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .profile-avatar-large {
-      font-size: 3.2rem;
-      width: 80px;
-      height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle, rgba(255, 42, 85, 0.25) 0%, rgba(15, 23, 42, 0.9) 70%);
-      border: 2px solid var(--mythic);
-      border-radius: 50%;
-      box-shadow: 0 0 20px var(--mythic-glow);
-      flex-shrink: 0;
-    }
-
-    .profile-details h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.6rem;
-      font-weight: 900;
-      margin-bottom: 4px;
-      color: #fff;
-    }
-
-    .profile-details p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .profile-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .profile-stat-item {
-      background: rgba(2, 6, 23, 0.6);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 12px 16px;
-    }
-
-    .profile-stat-item .stat-label {
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .profile-stat-item .stat-value {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    /* Switch Toggles */
-    .setting-toggle-row {
+    .setting-item-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 14px 0;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      gap: 20px;
     }
 
-    .setting-toggle-row:last-child {
+    .setting-item-row:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
 
-    .setting-toggle-info h4 {
+    .setting-text-block {
+      flex: 1;
+    }
+
+    .setting-text-block h4 {
       font-size: 0.92rem;
       font-weight: 700;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
+      color: #f8fafc;
     }
 
-    .setting-toggle-info p {
-      font-size: 0.8rem;
-      color: var(--text-dim);
+    .setting-text-block p {
+      font-size: 0.78rem;
+      color: var(--text-dim, #94a3b8);
+      margin: 0;
+      line-height: 1.35;
     }
 
+    /* Contrôles Formulaires */
+    .setting-select, .setting-input {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 14px;
+      color: #fff;
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+      min-width: 180px;
+    }
+
+    .setting-select:focus, .setting-input:focus {
+      border-color: #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+    }
+
+    .range-slider-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .setting-range {
+      accent-color: #ff2a55;
+      cursor: pointer;
+      width: 130px;
+    }
+
+    .range-value-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #f59e0b;
+      min-width: 40px;
+    }
+
+    /* Switch iOS / Dark Neon */
     .switch-ui {
       position: relative;
       display: inline-block;
       width: 48px;
       height: 26px;
+      flex-shrink: 0;
     }
 
     .switch-ui input {
@@ -161,14 +148,11 @@
     .switch-slider {
       position: absolute;
       cursor: pointer;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       background-color: rgba(255, 255, 255, 0.15);
-      transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: 0.25s ease;
       border-radius: 34px;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .switch-slider:before {
@@ -179,7 +163,7 @@
       left: 3px;
       bottom: 3px;
       background-color: white;
-      transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: 0.25s ease;
       border-radius: 50%;
     }
 
@@ -193,14 +177,14 @@
     }
 
     /* Boutons Actions */
-    .btn-action-primary {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
+    .btn-setting-action {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       color: #fff;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -209,28 +193,34 @@
       font-family: inherit;
     }
 
-    .btn-action-primary:hover {
-      filter: brightness(1.15);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4);
-    }
-
-    .btn-action-outline {
-      background: transparent;
-      border: 1px solid var(--border-glow);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: inherit;
-    }
-
-    .btn-action-outline:hover {
-      background: rgba(255, 255, 255, 0.08);
+    .btn-setting-action:hover {
+      background: rgba(255, 255, 255, 0.15);
       border-color: #fff;
+    }
+
+    .btn-setting-action.danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #ef4444;
+    }
+
+    .btn-setting-action.danger:hover {
+      background: #ef4444;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+    }
+
+    .save-feedback-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid #22c55e;
+      color: #86efac;
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
   </style>
 </head>
@@ -263,6 +253,10 @@
         <span class="nav-icon">📜</span>
         <span>Quêtes du Chef</span>
       </a>
+      <a href="profil.html" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Profil</span>
+      </a>
       <a href="parametres.html" class="nav-item active">
         <span class="nav-icon">⚙️</span>
         <span>Paramètres</span>
@@ -286,10 +280,11 @@
   <main class="main-content">
     <header class="topbar">
       <div class="topbar-title">
-        <h1>⚙️ Paramètres & Espace Profil</h1>
-        <p>Gérez votre compte de Chef, vos réglages audio et la sauvegarde locale</p>
+        <h1>⚙️ Paramètres Généraux du Site</h1>
+        <p>Personnalisez chaque aspect de votre expérience culinaire, sonore et visuelle</p>
       </div>
       <div class="topbar-currency">
+        <span class="save-feedback-badge" id="saveFeedbackBadge">✅ Réglages sauvegardés</span>
         <div class="currency-badge">
           <span class="badge-label">Toques d'Or</span>
           <span class="badge-val" id="topbarToques">0 👨‍🍳</span>
@@ -297,97 +292,237 @@
       </div>
     </header>
 
-    <div class="settings-container">
+    <div class="settings-wrapper">
 
-      <!-- 1. CARTE PROFIL -->
-      <section class="settings-card accent-red">
-        <div class="card-header-title">
-          <span>👤</span>
-          <h3>Fiche d'Établissement & Chef</h3>
+      <!-- 1. COMPTE ET IDENTITÉ DU CHEF -->
+      <section class="settings-section-card accent-red">
+        <div class="section-title-row">
+          <span style="font-size:1.3rem;">👤</span>
+          <h3>Compte & Identité Culinaire</h3>
         </div>
 
-        <div class="profile-hero">
-          <div class="profile-avatar-large" id="profileAvatarBig">👨‍🍳</div>
-          <div class="profile-details">
-            <h2 id="profileUsernameDisplay">Chef Gordon</h2>
-            <p id="profileCreatedAtDisplay">Membre de l'Académie Georgius Kitchen</p>
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Titre Honorifique de Chef</h4>
+            <p>S'affiche sur votre bannière et dans l'arène culinaire.</p>
           </div>
+          <select class="setting-select" id="settingProfileTitle" onchange="updateProfileHonorTitle(this.value)">
+            <option value="Chef Étoilé">Chef Étoilé ⭐⭐⭐</option>
+            <option value="Maître Cuisinier">Maître Cuisinier 👑</option>
+            <option value="Grand Pâtissier">Grand Pâtissier 🧁</option>
+            <option value="Artisan du Goût">Artisan du Goût 🌶️</option>
+            <option value="Apprenti Gastronome">Apprenti Gastronome 🍳</option>
+          </select>
         </div>
 
-        <div class="profile-stats-grid">
-          <div class="profile-stat-item">
-            <div class="stat-label">Toques Amassées</div>
-            <div class="stat-value" id="statToquesDisplay">0 👨‍🍳</div>
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Devise / Citation du Restaurant</h4>
+            <p>La phrase qui caractérise votre philosophie gastronomique.</p>
           </div>
-          <div class="profile-stat-item">
-            <div class="stat-label">Recettes Débloquées</div>
-            <div class="stat-value" id="statUnlockedDisplay">0 / 15</div>
-          </div>
-          <div class="profile-stat-item">
-            <div class="stat-label">Recettes Favorites</div>
-            <div class="stat-value" id="statFavsDisplay">0 ⭐</div>
-          </div>
-          <div class="profile-stat-item">
-            <div class="stat-label">Boosters Disponibles</div>
-            <div class="stat-value" id="statPacksDisplay">10 / 10</div>
-          </div>
+          <input type="text" class="setting-input" style="width: 280px;" id="settingProfileBio" placeholder="Votre devise culinaire..." onchange="updateProfileBioText(this.value)">
         </div>
 
-        <div style="display: flex; gap: 12px; margin-top: 10px;">
-          <button class="btn-action-primary" onclick="GK_AUTH.logout()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-            <span>Se Déconnecter de ce navigateur</span>
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Changer de Mot de Passe</h4>
+            <p>Modifiez le mot de passe de connexion de votre compte local.</p>
+          </div>
+          <button class="btn-setting-action" onclick="promptChangePassword()">
+            🔑 Modifier le mot de passe
+          </button>
+        </div>
+
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Session Active</h4>
+            <p>Déconnecte votre compte de ce navigateur Chrome.</p>
+          </div>
+          <button class="btn-setting-action danger" onclick="GK_AUTH.logout()">
+            🚪 Se Déconnecter
           </button>
         </div>
       </section>
 
-      <!-- 2. PRÉFÉRENCES AUDIO & EFFETS -->
-      <section class="settings-card accent-amber">
-        <div class="card-header-title">
-          <span>🔊</span>
-          <h3>Préférences Audio & Visuelles</h3>
+      <!-- 2. TIRAGES DE CARTE & GACHA -->
+      <section class="settings-section-card accent-amber">
+        <div class="section-title-row">
+          <span style="font-size:1.3rem;">🎴</span>
+          <h3>Tirages Gacha & Boosters</h3>
         </div>
 
-        <div class="setting-toggle-row">
-          <div class="setting-toggle-info">
-            <h4>Effets Sonores Culinaires</h4>
-            <p>Joue les bruitages de tirage de boosters et de révélations de cartes (Web Audio API).</p>
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Vitesse d'Animation du Tirage</h4>
+            <p>Détermine la vitesse à laquelle les cartes se retournent lors d'une ouverture.</p>
+          </div>
+          <select class="setting-select" id="settingGachaSpeed" onchange="updateSetting('gachaSpeed', this.value)">
+            <option value="normal">Normale (Immersion RPG)</option>
+            <option value="fast">Rapide (Accélérée)</option>
+            <option value="instant">Instantanée (Pas de délai)</option>
+          </select>
+        </div>
+
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Révéler Automatiquement toutes les Cartes</h4>
+            <p>Retourne les 5 cartes immédiatement sans avoir à cliquer sur chacune.</p>
           </div>
           <label class="switch-ui">
-            <input type="checkbox" id="soundToggle" onchange="toggleSoundPreference(this.checked)">
+            <input type="checkbox" id="settingAutoReveal" onchange="updateSetting('autoReveal', this.checked)">
             <span class="switch-slider"></span>
           </label>
         </div>
 
-        <div class="setting-toggle-row">
-          <div class="setting-toggle-info">
-            <h4>Effets Visuels & Lueur Néon</h4>
-            <p>Animations 3D de cartes et particules néon autour des cartes Mythiques et Légendaires.</p>
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Avertissement si Booster Rare garanti</h4>
+            <p>Affiche une confirmation visuelle lorsque le quota Pity Mythique ou Légendaire est atteint.</p>
           </div>
           <label class="switch-ui">
-            <input type="checkbox" id="vfxToggle" onchange="toggleVfxPreference(this.checked)">
+            <input type="checkbox" id="settingPityWarning" onchange="updateSetting('pityWarning', this.checked)">
             <span class="switch-slider"></span>
           </label>
         </div>
       </section>
 
-      <!-- 3. GESTION DE LA SAUVEGARDE LOCALE -->
-      <section class="settings-card accent-blue">
-        <div class="card-header-title">
-          <span>💾</span>
-          <h3>Sauvegarde & Sécurité des Données</h3>
+      <!-- 3. AUDIO & BRUITAGES CULINAIRES -->
+      <section class="settings-section-card accent-purple">
+        <div class="section-title-row">
+          <span style="font-size:1.3rem;">🔊</span>
+          <h3>Moteur Audio & Ambiance</h3>
         </div>
 
-        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 18px;">
-          Toutes vos données (recettes acquises, quotas pity, tags personnalisés, Toques d'Or et favoris) sont sauvegardées automatiquement et instantanément dans l'espace de votre compte sur ce navigateur.
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Effets Sonores Généraux (Web Audio)</h4>
+            <p>Active ou désactive l'ensemble des synthétiseurs audio du jeu.</p>
+          </div>
+          <label class="switch-ui">
+            <input type="checkbox" id="settingSoundMaster" onchange="updateSetting('soundEnabled', this.checked)">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Volume des Effets Sonores</h4>
+            <p>Ajuste l'intensité sonore des bips de rareté et de tirage.</p>
+          </div>
+          <div class="range-slider-wrapper">
+            <input type="range" class="setting-range" id="settingSoundVolume" min="10" max="100" value="80" oninput="updateVolumeLabel(this.value)" onchange="updateSetting('soundVolume', this.value / 100)">
+            <span class="range-value-label" id="volumeValLabel">80%</span>
+          </div>
+        </div>
+
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Son de Révélation de Carte Rares</h4>
+            <p>Joue une note harmonique spéciale lors de l'obtention d'une Légendaire ou Mythique.</p>
+          </div>
+          <label class="switch-ui">
+            <input type="checkbox" id="settingRareFanfare" onchange="updateSetting('rareFanfare', this.checked)">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 4. GRAPHISMES & PERFORMANCES -->
+      <section class="settings-section-card accent-blue">
+        <div class="section-title-row">
+          <span style="font-size:1.3rem;">✨</span>
+          <h3>Graphismes & Performances</h3>
+        </div>
+
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Effets de Lueurs Néon & Halos</h4>
+            <p>Affiche les auras lumineuses autour des cartes Mythiques (#ff2a55) et Légendaires (#f59e0b).</p>
+          </div>
+          <label class="switch-ui">
+            <input type="checkbox" id="settingNeonGlow" onchange="updateSetting('vfxEnabled', this.checked)">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Inclinaison 3D au Survol des Cartes</h4>
+            <p>Anime légèrement les cartes sous le curseur de la souris.</p>
+          </div>
+          <label class="switch-ui">
+            <input type="checkbox" id="settingCardTilt" onchange="updateSetting('cardTilt', this.checked)">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Mode Haute Performance / Économie d'Énergie</h4>
+            <p>Désactive les filtres de flou d'arrière-plan (blur) pour fluidifier les petites configurations.</p>
+          </div>
+          <label class="switch-ui">
+            <input type="checkbox" id="settingPerfMode" onchange="updateSetting('perfMode', this.checked)">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 5. LIVRE DE RECETTES & AFFICHAGE -->
+      <section class="settings-section-card accent-green">
+        <div class="section-title-row">
+          <span style="font-size:1.3rem;">📖</span>
+          <h3>Affichage du Livre de Recettes</h3>
+        </div>
+
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Nombre de Recettes par Page</h4>
+            <p>Définit la quantité de cartes affichées avant la pagination dans le Livre.</p>
+          </div>
+          <select class="setting-select" id="settingCardsPerPage" onchange="updateSetting('recipesPerPage', parseInt(this.value))">
+            <option value="6">6 Recettes / Page</option>
+            <option value="8">8 Recettes / Page (Défaut)</option>
+            <option value="12">12 Recettes / Page</option>
+            <option value="16">16 Recettes / Page</option>
+          </select>
+        </div>
+
+        <div class="setting-item-row">
+          <div class="setting-text-block">
+            <h4>Afficher uniquement les Recettes Débloquées par défaut</h4>
+            <p>Masque automatiquement les cartes grisées lors de la consultation.</p>
+          </div>
+          <label class="switch-ui">
+            <input type="checkbox" id="settingHideLocked" onchange="updateSetting('hideLockedByDefault', this.checked)">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 6. GESTION DES SAUVEGARDES & SÉCURITÉ -->
+      <section class="settings-section-card" style="border-color: rgba(255, 255, 255, 0.2);">
+        <div class="section-title-row">
+          <span style="font-size:1.3rem;">💾</span>
+          <h3>Données, Sauvegarde & Sécurité</h3>
+        </div>
+
+        <p style="font-size: 0.85rem; color: #94a3b8; line-height: 1.5; margin-bottom: 20px;">
+          Toutes vos actions (recettes obtenues, Toques d'Or, tags personnalisés, Top 5 du profil, pities) sont synchronisées de façon isolée sur ce compte. Vous pouvez exporter vos données sous forme de fichier JSON sécurisé.
         </p>
 
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <button class="btn-action-outline" onclick="exportAccountData()">
-            📤 Exporter ma sauvegarde (JSON)
+          <button class="btn-setting-action" onclick="exportFullSaveFile()">
+            <span>📥 Télécharger ma Sauvegarde (.JSON)</span>
           </button>
-          <button class="btn-action-outline" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.4);" onclick="resetAccountProgress()">
-            ⚠️ Réinitialiser la progression du compte
+          
+          <label class="btn-setting-action" style="cursor: pointer;">
+            <span>📤 Restaurer une Sauvegarde (.JSON)</span>
+            <input type="file" accept=".json" style="display: none;" onchange="importSaveFile(event)">
+          </label>
+
+          <button class="btn-setting-action danger" onclick="fullResetAccountData()">
+            <span>⚠️ Réinitialiser la Progression Culinaires</span>
           </button>
         </div>
       </section>
@@ -397,35 +532,106 @@
 
   <script src="script.js"></script>
   <script>
-    function toggleSoundPreference(enabled) {
-      gkState.soundEnabled = enabled;
-      saveActiveUserState();
+    function triggerSaveToast() {
+      const badge = document.getElementById('saveFeedbackBadge');
+      if (!badge) return;
+      badge.style.opacity = '1';
+      setTimeout(() => { badge.style.opacity = '0'; }, 1500);
     }
 
-    function toggleVfxPreference(enabled) {
-      gkState.vfxEnabled = enabled;
+    function updateSetting(key, value) {
+      gkState[key] = value;
       saveActiveUserState();
+      triggerSaveToast();
     }
 
-    function exportAccountData() {
-      const activeUser = GK_AUTH.getActiveUser();
-      if (!activeUser) return;
+    function updateProfileHonorTitle(title) {
+      gkState.profileTitle = title;
+      saveActiveUserState();
+      triggerSaveToast();
+    }
 
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(activeUser, null, 2));
+    function updateProfileBioText(bio) {
+      gkState.profileBio = bio;
+      saveActiveUserState();
+      triggerSaveToast();
+    }
+
+    function updateVolumeLabel(val) {
+      document.getElementById('volumeValLabel').textContent = `${val}%`;
+    }
+
+    function promptChangePassword() {
+      const acc = GK_AUTH.getActiveUser();
+      if (!acc) return;
+
+      const current = prompt("Entrez votre mot de passe actuel :");
+      if (current === null) return;
+      if (current !== acc.password) {
+        alert("⚠️ Mot de passe actuel incorrect.");
+        return;
+      }
+
+      const newPass = prompt("Entrez votre NOUVEAU mot de passe (min. 4 caractères) :");
+      if (!newPass || newPass.length < 4) {
+        alert("⚠️ Le mot de passe doit comporter au moins 4 caractères.");
+        return;
+      }
+
+      const confirmPass = prompt("Confirmez votre nouveau mot de passe :");
+      if (newPass !== confirmPass) {
+        alert("⚠️ Les mots de passe ne correspondent pas.");
+        return;
+      }
+
+      acc.password = newPass;
+      const db = GK_AUTH.getUsersDB();
+      db[acc.username.toLowerCase()] = acc;
+      GK_AUTH.saveUsersDB(db);
+      alert("✅ Mot de passe mis à jour avec succès !");
+    }
+
+    function exportFullSaveFile() {
+      const acc = GK_AUTH.getActiveUser();
+      if (!acc) return;
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(acc, null, 2));
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `georgius_kitchen_${activeUser.username}_save.json`);
+      downloadAnchor.setAttribute("download", `georgius_kitchen_${acc.username}_backup.json`);
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
     }
 
-    function resetAccountProgress() {
-      const confirmFirst = confirm("Êtes-vous sûr de vouloir réinitialiser la progression culinaire de ce compte ? Vos cartes débloquées et vos toques seront remises à zéro.");
-      if (!confirmFirst) return;
+    function importSaveFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
 
-      const confirmSecond = confirm("Cette action est irréversible. Confirmer la remise à zéro ?");
-      if (!confirmSecond) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported.username || !imported.state) {
+            alert("⚠️ Format de sauvegarde invalide.");
+            return;
+          }
+
+          if (confirm(`Restaurer les données pour le Chef "${imported.username}" ? Cela remplacera votre progression actuelle.`)) {
+            gkState = Object.assign({}, gkState, imported.state);
+            saveActiveUserState();
+            alert("✅ Données restaurées avec succès !");
+            window.location.reload();
+          }
+        } catch (err) {
+          alert("⚠️ Erreur lors de la lecture du fichier JSON.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function fullResetAccountData() {
+      if (!confirm("⚠️ Attention : voulez-vous vraiment réinitialiser toutes les données de ce compte ?")) return;
+      if (!confirm("⚠️ Cette action est IRRÉVERSIBLE. Toutes vos cartes et Toques seront remises à zéro.")) return;
 
       gkState.toques = 0;
       gkState.unlockedCards = ['c1', 'c2'];
@@ -438,40 +644,59 @@
       gkState.customTags = ['Coups de cœur', 'Plats mijotés', 'À cuisiner'];
       gkState.recipeTags = {};
       gkState.completedQuests = [];
+      gkState.top5Cards = [null, null, null, null, null];
+      gkState.customRankings = [];
 
       saveActiveUserState();
-      alert("Votre établissement a été réinitialisé.");
+      alert("✅ Le compte a été réinitialisé.");
       window.location.reload();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      const account = GK_AUTH.getActiveUser();
-      if (account) {
-        document.getElementById('profileAvatarBig').textContent = account.avatar || '👨‍🍳';
-        document.getElementById('profileUsernameDisplay').textContent = account.username || 'Chef';
-
-        if (account.createdAt) {
-          const dateStr = new Date(account.createdAt).toLocaleDateString('fr-FR', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-          });
-          document.getElementById('profileCreatedAtDisplay').textContent = `Établissement fondé le ${dateStr}`;
+      // Préremplissage des champs
+      const acc = GK_AUTH.getActiveUser();
+      if (acc) {
+        if (gkState.profileTitle) {
+          const titleSel = document.getElementById('settingProfileTitle');
+          if (titleSel) titleSel.value = gkState.profileTitle;
         }
-
-        // Statistiques
-        document.getElementById('statToquesDisplay').textContent = `${gkState.toques || 0} 👨‍🍳`;
-        document.getElementById('statUnlockedDisplay').textContent = `${(gkState.unlockedCards || []).length} / ${RECIPES_DB.length}`;
-        document.getElementById('statFavsDisplay').textContent = `${(gkState.favorites || []).length} ⭐`;
-        document.getElementById('statPacksDisplay').textContent = `${gkState.packsAvailable || 0} / ${MAX_PACKS}`;
+        if (gkState.profileBio) {
+          const bioInp = document.getElementById('settingProfileBio');
+          if (bioInp) bioInp.value = gkState.profileBio;
+        }
       }
 
-      // Checkboxes
-      const soundCheck = document.getElementById('soundToggle');
-      if (soundCheck) soundCheck.checked = gkState.soundEnabled !== false;
+      // Checkboxes & Inputs
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = val;
+      };
 
-      const vfxCheck = document.getElementById('vfxToggle');
-      if (vfxCheck) vfxCheck.checked = gkState.vfxEnabled !== false;
+      setVal('settingAutoReveal', !!gkState.autoReveal);
+      setVal('settingPityWarning', gkState.pityWarning !== false);
+      setVal('settingSoundMaster', gkState.soundEnabled !== false);
+      setVal('settingRareFanfare', gkState.rareFanfare !== false);
+      setVal('settingNeonGlow', gkState.vfxEnabled !== false);
+      setVal('settingCardTilt', gkState.cardTilt !== false);
+      setVal('settingPerfMode', !!gkState.perfMode);
+      setVal('settingHideLocked', !!gkState.hideLockedByDefault);
+
+      if (gkState.gachaSpeed) {
+        const speedSel = document.getElementById('settingGachaSpeed');
+        if (speedSel) speedSel.value = gkState.gachaSpeed;
+      }
+
+      if (gkState.soundVolume !== undefined) {
+        const volPct = Math.round(gkState.soundVolume * 100);
+        const volSlider = document.getElementById('settingSoundVolume');
+        if (volSlider) volSlider.value = volPct;
+        updateVolumeLabel(volPct);
+      }
+
+      if (gkState.recipesPerPage) {
+        const pSel = document.getElementById('settingCardsPerPage');
+        if (pSel) pSel.value = String(gkState.recipesPerPage);
+      }
     });
   </script>
 </body>
