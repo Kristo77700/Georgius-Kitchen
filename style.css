@@ -4,6 +4,7 @@
     --dark: #2d3436;
     --light: #f7f1e3;
     --success: #1dd1a1;
+    --heat: #ff7675;
 }
 
 body {
@@ -32,11 +33,6 @@ nav a {
     font-size: 1.1rem;
 }
 
-nav a:hover {
-    text-decoration: underline;
-    color: var(--secondary);
-}
-
 .stats {
     background: rgba(0,0,0,0.2);
     padding: 8px 15px;
@@ -62,57 +58,94 @@ nav a:hover {
     padding: 20px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.05);
     border-top: 5px solid var(--primary);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.card.locked {
-    border-top-color: #8395a7;
-    opacity: 0.8;
 }
 
 button {
     background-color: var(--primary);
     color: white;
     border: none;
-    padding: 10px 15px;
-    border-radius: 5px;
+    padding: 12px 20px;
+    border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
     font-size: 1rem;
-    margin-top: 10px;
+    transition: transform 0.1s;
 }
 
-button:hover {
-    background-color: #ee5253;
-}
-
-button.buy-btn {
-    background-color: var(--secondary);
-    color: var(--dark);
-}
-
-button.cook-btn {
-    background-color: var(--success);
+button:active {
+    transform: scale(0.96);
 }
 
 button:disabled {
-    background-color: #ccc;
+    background-color: #b2bec3;
     cursor: not-allowed;
 }
 
-.step-item {
+/* PLAN DE TRAVAIL INTERACTIF */
+.kitchen-bench {
     background: white;
-    padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 5px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    font-size: 1.1rem;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    text-align: center;
 }
 
-.step-item input {
-    transform: scale(1.5);
+.utensils-rack {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.tool-btn {
+    background: #dfe6e9;
+    color: #2d3436;
+    border: 3px solid transparent;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.tool-btn.active {
+    border-color: var(--primary);
+    background: #ffeaa7;
+}
+
+.action-zone {
+    border: 3px dashed #b2bec3;
+    background: #fdfefe;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 25px 0;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-bar-container {
+    width: 80%;
+    height: 25px;
+    background-color: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+    border: 2px solid #ccc;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: var(--success);
+    transition: width 0.2s;
+}
+
+.big-action-btn {
+    font-size: 1.4rem;
+    padding: 15px 40px;
+    background-color: var(--secondary);
+    color: var(--dark);
+    box-shadow: 0 4px 0 #e1b12c;
 }
