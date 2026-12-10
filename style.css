@@ -1,319 +1,259 @@
 :root {
-    --primary: #e67e22;
-    --secondary: #f1c40f;
-    --dark: #2c3e50;
-    --light: #f8f9fa;
-    --success: #2ecc71;
-    --danger: #e74c3c;
+    --primary: #ff5722;
+    --gold: #f1c40f;
+    --dark: #1e272e;
+    --card-w: 220px;
+    --card-h: 320px;
+    
+    /* Raretés */
+    --common: #7f8c8d;
+    --rare: #2980b9;
+    --epic: #8e44ad;
+    --legendary: #f39c12;
+    --mythic: #e74c3c;
 }
 
+* { box-sizing: border-box; }
 body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     margin: 0;
-    padding: 0;
-    background-color: #f0f2f5;
-    color: var(--dark);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background: radial-gradient(circle at center, #2c3e50, #0f141a);
+    color: #f1f2f6;
+    min-height: 100vh;
     user-select: none;
+    overflow-x: hidden;
 }
 
 header {
-    background-color: #d35400;
-    color: white;
-    padding: 1rem 2rem;
+    background: rgba(15, 20, 26, 0.95);
+    border-bottom: 3px solid #ff5722;
+    padding: 12px 25px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 nav a {
-    color: white;
+    color: #dcdde1;
     text-decoration: none;
-    margin: 0 15px;
-    font-weight: bold;
-    font-size: 1.05rem;
+    margin: 0 12px;
+    font-weight: 700;
+    transition: color 0.2s;
 }
+nav a:hover, nav a.active { color: var(--gold); }
 
-nav a:hover {
-    color: var(--secondary);
-}
-
-.stats {
-    background: rgba(0,0,0,0.25);
+.hud-stats {
+    display: flex;
+    gap: 15px;
+    background: #111;
     padding: 8px 18px;
     border-radius: 30px;
-    font-weight: bold;
+    border: 1px solid #444;
 }
 
 .container {
-    max-width: 900px;
-    margin: 2rem auto;
+    max-width: 1050px;
+    margin: 25px auto;
     padding: 0 15px;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    background: white;
-    border-radius: 12px;
-    padding: 22px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-    border-top: 5px solid var(--primary);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
 button {
-    background-color: var(--primary);
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
     cursor: pointer;
-    font-weight: bold;
-    font-size: 1rem;
-    transition: all 0.15s ease;
+    border: none;
+    outline: none;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: transform 0.1s, box-shadow 0.2s;
 }
+button:active { transform: scale(0.96); }
 
-button:active {
-    transform: scale(0.96);
-}
-
-button:disabled {
-    background: #bdc3c7 !important;
-    cursor: not-allowed;
-}
-
-/* ZONE DE JEU RÉEL */
-.recipe-hud {
-    background: white;
-    padding: 20px 25px;
-    border-radius: 14px 14px 0 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 2px solid #edeff2;
-}
-
-.badge {
-    background: #fdf2e9;
-    color: var(--primary);
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-weight: 800;
-}
-
-.game-stage {
-    background: #ffffff;
-    min-height: 480px;
-    border-radius: 0 0 14px 14px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.minigame-screen {
-    width: 100%;
-    padding: 20px;
+/* BOOSTER PACK EN 3D */
+.booster-zone {
     display: flex;
     flex-direction: column;
     align-items: center;
+    perspective: 1000px;
+    margin: 30px 0;
 }
 
-.hint-bar {
-    background: #ebf5fb;
-    color: #2980b9;
-    padding: 10px 25px;
-    border-radius: 30px;
-    font-weight: 600;
-    margin-bottom: 20px;
-    font-size: 1.05rem;
-}
-
-/* JEU 1 : PLANCHE À DÉCOUPER */
-.board-container {
-    background: #e0a96d;
-    border: 8px solid #b87333;
-    border-radius: 18px;
-    box-shadow: inset 0 0 30px rgba(0,0,0,0.15), 0 8px 16px rgba(0,0,0,0.1);
-    cursor: crosshair;
-}
-
-canvas {
-    display: block;
-}
-
-/* JEU 2 : BOL ET REMUAGE */
-.bowl-area {
-    margin: 15px 0;
-}
-
-.bowl-circle {
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #ecf0f1 60%, #bdc3c7 100%);
-    border: 12px solid #7f8c8d;
-    box-shadow: inset 0 10px 20px rgba(0,0,0,0.15), 0 10px 20px rgba(0,0,0,0.1);
-    position: relative;
-    cursor: grab;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.bowl-circle:active {
-    cursor: grabbing;
-}
-
-.stir-food {
-    font-size: 5rem;
-    transition: transform 0.1s linear;
-}
-
-.spoon-tool {
-    position: absolute;
-    font-size: 4rem;
-    pointer-events: none;
-    top: 20px;
-    right: 20px;
-    transition: transform 0.05s ease;
-}
-
-/* JEU 3 : CUISSON POÊLE */
-.pan-station {
+.booster-pack {
+    width: 200px;
+    height: 300px;
+    background: linear-gradient(135deg, #e67e22, #d35400, #962d00);
+    border: 4px solid var(--gold);
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 25px rgba(255,255,255,0.3);
+    cursor: pointer;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    margin: 10px 0;
-}
-
-.pan-graphic {
-    width: 250px;
-    height: 250px;
-    background: radial-gradient(circle, #34495e 65%, #1a252f 100%);
-    border: 14px solid #7f8c8d;
-    border-radius: 50%;
-    position: relative;
-    display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-}
-
-.pan-food {
-    font-size: 5rem;
-    transition: transform 0.3s;
-}
-
-.smoke-fx {
-    position: absolute;
-    top: -20px;
-    font-size: 2.5rem;
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-
-.heat-controls {
-    margin-top: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: bold;
-}
-
-.heat-btn {
-    background: #ecf0f1;
-    color: var(--dark);
-    padding: 8px 16px;
-}
-
-.heat-btn.active {
-    background: #e74c3c;
-    color: white;
-}
-
-/* JAUGES DE TIMING ET PROGRESSION */
-.meter-wrapper {
-    width: 80%;
-    max-width: 450px;
-    margin: 20px 0;
-}
-
-.progress-bar-bg {
-    width: 100%;
-    height: 24px;
-    background: #e2e8f0;
-    border-radius: 12px;
-    overflow: hidden;
-    margin-top: 8px;
-}
-
-.progress-bar-fill {
-    width: 0%;
-    height: 100%;
-    background: var(--success);
-    transition: width 0.1s linear;
-}
-
-.gauge-target {
-    width: 100%;
-    height: 35px;
-    background: #e2e8f0;
-    border-radius: 20px;
-    position: relative;
-    overflow: hidden;
-    border: 3px solid #cbd5e1;
-}
-
-.target-zone {
-    position: absolute;
-    left: 65%;
-    width: 20%;
-    height: 100%;
-    background: #a8e6cf;
-    border-left: 3px dashed #27ae60;
-    border-right: 3px dashed #27ae60;
-}
-
-.cook-needle {
-    position: absolute;
-    left: 0%;
-    top: 0;
-    width: 8px;
-    height: 100%;
-    background: #2c3e50;
-    border-radius: 4px;
-    box-shadow: 0 0 8px rgba(0,0,0,0.5);
-}
-
-.big-cta-btn {
-    background: #27ae60;
-    font-size: 1.3rem;
-    padding: 16px 40px;
-    border-radius: 35px;
-    box-shadow: 0 6px 18px rgba(39, 174, 96, 0.35);
-}
-
-.big-cta-btn:hover {
-    background: #219d55;
-}
-
-/* RÉSULTAT */
-.step-result {
     text-align: center;
-    padding: 40px;
+    transform-style: preserve-3d;
+    transition: transform 0.4s;
+    animation: packFloat 3s ease-in-out infinite alternate;
 }
 
-.stars-display {
-    font-size: 3.5rem;
-    margin: 15px 0;
+.booster-pack:hover {
+    transform: scale(1.05) rotateY(10deg);
+}
+
+@keyframes packFloat {
+    0% { transform: translateY(0px) rotateZ(-1deg); }
+    100% { transform: translateY(-12px) rotateZ(1deg); }
+}
+
+/* OUVERTURE CARTE 3D (REVEAL) */
+.pack-opening-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+    perspective: 1200px;
+}
+
+.card-3d-wrapper {
+    width: var(--card-w);
+    height: var(--card-h);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.card-3d-wrapper.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+    text-align: center;
+}
+
+.card-back {
+    background: repeating-linear-gradient(45deg, #1e272e, #1e272e 10px, #2f3640 10px, #2f3640 20px);
+    border: 4px solid #fbc531;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-front {
+    transform: rotateY(180deg);
+    background: #2c3e50;
+    border: 4px solid #fff;
+}
+
+/* BORDURES & EFFETS DE RARETÉ */
+.COMMON { border-color: var(--common) !important; }
+.RARE { border-color: var(--rare) !important; box-shadow: 0 0 20px rgba(41, 128, 185, 0.6); }
+.EPIC { border-color: var(--epic) !important; box-shadow: 0 0 25px rgba(142, 68, 173, 0.8); }
+
+.LEGENDARY {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 35px rgba(241, 196, 15, 0.9);
+    animation: legendaryShine 2s infinite alternate;
+}
+
+.MYTHIC {
+    border: 4px solid #ff4757 !important;
+    box-shadow: 0 0 45px rgba(255, 71, 87, 1);
+    background: linear-gradient(135deg, #1e272e, #2c3a47);
+    animation: mythicAura 1.5s infinite alternate;
+}
+
+@keyframes legendaryShine {
+    0% { filter: brightness(1); }
+    100% { filter: brightness(1.35) drop-shadow(0 0 25px gold); }
+}
+
+@keyframes mythicAura {
+    0% { transform: scale(1) rotateY(180deg); filter: hue-rotate(0deg); }
+    100% { transform: scale(1.04) rotateY(180deg); filter: hue-rotate(90deg); }
+}
+
+/* CAROUSEL FLÈCHES */
+.card-nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.nav-arrow {
+    background: #ff5722;
+    color: white;
+    font-size: 1.8rem;
+    padding: 10px 20px;
+    border-radius: 50%;
+}
+
+/* CLASSEUR DE CARTES (COLLECTION) */
+.binder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.mini-card {
+    height: 290px;
+    border-radius: 12px;
+    background: #222f3e;
+    border: 3px solid #576574;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    transition: transform 0.2s;
+}
+.mini-card:hover { transform: translateY(-5px); }
+
+/* CUISINE ARCADE */
+.cooking-rig {
+    background: #222f3e;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+}
+
+.cut-line {
+    stroke-dasharray: 8;
+    animation: dashAnim 1s linear infinite;
+}
+@keyframes dashAnim { to { stroke-dashoffset: -16; } }
+
+/* BOÎTE MODALE PARAMÈTRES */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: #2f3640;
+    padding: 30px;
+    border-radius: 15px;
+    width: 320px;
+    text-align: center;
 }
