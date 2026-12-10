@@ -1,6 +1,6 @@
 /* ===================================================
    GEORGIUS KITCHEN - FEUILLE DE STYLE PRINCIPALE
-   Design : Dark Neon / Arène Culinaire RPG
+   Design : Dark Neon / Arène Culinaire RPG & WikiMaster
    =================================================== */
 
 :root {
@@ -156,6 +156,7 @@ body {
   border: 1px solid rgba(255, 42, 85, 0.35);
   border-radius: 50%;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .user-info-text {
@@ -239,6 +240,7 @@ body {
 
 .topbar-currency {
   display: flex;
+  align-items: center;
   gap: 12px;
 }
 
@@ -818,7 +820,7 @@ body {
    5. MODAL DE RÉVÉLATION BOOSTER (STRICTEMENT MASQUÉ)
    =================================================== */
 #boosterModal {
-  display: none; /* Strictement caché au chargement initial */
+  display: none; /* Toujours caché au chargement initial */
   position: fixed;
   inset: 0;
   background: rgba(7, 10, 18, 0.94);
