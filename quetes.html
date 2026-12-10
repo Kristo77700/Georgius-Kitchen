@@ -2,27 +2,28 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>World Chef RPG - Quêtes</title>
+    <title>Georgius Kitchen - Quêtes</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>👨‍🍳 World Chef RPG</h1>
+        <h1>👨‍🍳 Georgius Kitchen</h1>
         <nav>
-            <a href="index.html">Accueil</a>
-            <a href="recettes.html">Recettes du Monde</a>
-            <a href="quetes.html">Quêtes</a>
+            <a href="index.html">Atelier Boosters</a>
+            <a href="recettes.html">Livre de Recettes</a>
+            <a href="quetes.html" class="active">Quêtes</a>
         </nav>
-        <div class="stats">
-            💰 <span id="money-display">0 €</span> | 🍲 Plats : <span id="cooked-display">0</span>
+        <div class="hud-stats">
+            💰 <span id="toques-display">0 👨‍🍳</span>
         </div>
     </header>
 
     <div class="container">
-        <h2>🏆 Quêtes du Chef</h2>
-        <p>Accomplissez ces objectifs pour gagner des bonus financiers !</p>
-        <div id="quest-grid" class="grid">
-            <!-- Généré par Javascript -->
+        <h2>🎯 Objectifs du Chef</h2>
+        <div style="background:#222f3e; padding:20px; border-radius:12px; margin-bottom:15px;">
+            <h3>🏆 Premier Pas en Cuisine</h3>
+            <p>Cuisinez votre première recette débloquée.</p>
+            <button disabled style="background:#2ecc71; color:white; padding:8px 15px;">Récompense : +100 Toques 👨‍🍳</button>
         </div>
     </div>
 
