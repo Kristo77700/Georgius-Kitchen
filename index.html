@@ -2,65 +2,75 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Georgius Kitchen - Booster Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Georgius Kitchen - Tirage de Boosters 3D</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <canvas id="fx-canvas"></canvas>
+
     <header>
-        <h1>👨‍🍳 Georgius Kitchen</h1>
+        <div class="game-logo">🍳 GEORGIUS KITCHEN</div>
         <nav>
-            <a href="index.html" class="active">Atelier Boosters</a>
-            <a href="recettes.html">Livre de Recettes</a>
-            <a href="quetes.html">Quêtes</a>
+            <a href="index.html" class="active">🎁 Boosters</a>
+            <a href="recettes.html">📖 Collection</a>
+            <a href="quetes.html">🏆 Quêtes</a>
         </nav>
-        <div class="hud-stats">
-            💰 <span id="toques-display">0 👨‍🍳</span> | 📦 Boosters : <span id="packs-display">2</span>
-            <button onclick="toggleSettings()" style="background:#576574; color:white; padding:4px 8px; border-radius:4px;">⚙️</button>
+        <div class="hud-box">
+            <div class="hud-pill">👨‍🍳 <span id="toques-count">0</span></div>
+            <div class="hud-pill">📦 <span id="packs-count">2</span>/2</div>
+            <button class="btn-3d" onclick="openSettings()" style="padding: 6px 12px; font-size:1rem;">⚙️</button>
         </div>
     </header>
 
-    <div class="container" style="text-align: center;">
-        <h2>📦 Obtenez de Nouvelles Recettes !</h2>
-        <p id="recharge-timer" style="color: var(--gold); font-weight: bold;">Calcul de la recharge...</p>
+    <div class="game-container">
+        <h1 class="title-banner">📦 DÉBALLEZ VOS NOUVELLES RECETTES</h1>
+        <div class="cooldown-badge" id="timer-text">Calcul de la recharge...</div>
 
-        <!-- PACK 3D INTERACTIF -->
-        <div class="booster-zone">
-            <div class="booster-pack" onclick="openBoosterPack()">
-                <div style="font-size: 4rem;">📦</div>
-                <h3 style="margin: 10px 0; color: #fff;">BOOSTER 5 CARTES</h3>
-                <p style="font-size: 0.8rem; color: #ffeaa7;">Contient du Commun au Mythique !</p>
-                <button style="background:var(--gold); color:#000; padding:10px 18px; margin-top:10px;">OUVRIR LE BOOSTER</button>
+        <!-- ZONE DU PAQUET 3D FLOTTANT -->
+        <div class="booster-stage">
+            <div class="foil-pack" onclick="triggerPackOpening()">
+                <div class="pack-seal-top"></div>
+                <div>
+                    <div style="font-size: 5rem; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.5));">📦</div>
+                    <h2 style="font-family:'Lilita One', cursive; margin:10px 0 0 0; color:#fff; font-size:1.8rem; text-shadow:0 3px 6px rgba(0,0,0,0.5);">PACK MONDIAL</h2>
+                    <p style="font-size:0.9rem; color:#ffeaa7; font-weight:bold; margin:0;">5 RECETTES GARANTIES</p>
+                </div>
+                <button class="btn-3d btn-gold" style="width: 100%;">OUVRIR CE BOOSTER !</button>
+                <div class="pack-seal-bottom"></div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL D'OUVERTURE DE BOOSTER EN 3D -->
-    <div id="pack-modal" class="pack-opening-modal">
-        <h2 style="color:var(--gold); margin-bottom: 20px;">Cliquez sur la carte pour la révéler !</h2>
-        
-        <div id="pack-card-wrapper" class="card-3d-wrapper" onclick="flipCurrentCard()">
-            <div class="card-face card-back">
-                <span style="font-size: 4rem;">👨‍🍳</span>
-            </div>
-            <div id="pack-card-front" class="card-face card-front">
-                <!-- Rempli par JavaScript -->
+    <!-- ZONE OVERLAY D'OUVERTURE DE CARTE 3D (STRICTEMENT MASQUÉE PAR DÉFAUT) -->
+    <div id="reveal-stage" class="hidden-layer">
+        <h2 style="font-family:'Lilita One', cursive; font-size:2rem; color:var(--gold); margin-bottom:15px; text-shadow:0 4px 10px rgba(0,0,0,0.8);">
+            ✨ CLIQUEZ SUR LA CARTE POUR LA RÉVÉLER ! ✨
+        </h2>
+
+        <div class="card-container-3d">
+            <div class="card-inner" id="card-3d" onclick="revealCard()">
+                <!-- Dos -->
+                <div class="card-side card-back"></div>
+                <!-- Devant -->
+                <div class="card-side card-front" id="card-front-content"></div>
             </div>
         </div>
 
-        <div class="card-nav-controls">
-            <button id="prev-card-btn" class="nav-arrow" onclick="prevCard()">⬅️</button>
-            <span id="card-counter" style="font-size: 1.3rem; font-weight:bold;">Carte 1/5</span>
-            <button id="next-card-btn" class="nav-arrow" onclick="nextCard()">Suivante ➡️</button>
+        <div class="carousel-nav">
+            <button class="btn-3d" id="btn-prev" onclick="changeCard(-1)">⬅️</button>
+            <span id="pack-index" style="font-family:'Lilita One', cursive; font-size:1.6rem; color:#fff;">1 / 5</span>
+            <button class="btn-3d btn-gold" id="btn-next" onclick="changeCard(1)">Suivante ➡️</button>
         </div>
     </div>
 
-    <!-- PARAMÈTRES -->
-    <div id="settings-modal" class="modal">
-        <div class="modal-content">
-            <h3>⚙️ Paramètres du Jeu</h3>
-            <button id="sound-btn" onclick="toggleAudio()" style="width:100%; padding:10px; margin:10px 0; background:#34495e; color:white;">🔊 Son : Activé</button>
-            <button onclick="resetAll()" style="width:100%; padding:10px; margin:10px 0; background:#c0392b; color:white;">⚠️ Réinitialiser Sauvegarde</button>
-            <button onclick="toggleSettings()" style="width:100%; padding:10px; margin-top:10px; background:#7f8c8d; color:white;">Fermer</button>
+    <!-- MODAL PARAMÈTRES (MASQUÉ PAR DÉFAUT) -->
+    <div id="settings-stage" class="hidden-layer" style="position:fixed; inset:0; background:rgba(0,0,0,0.85); display:flex; justify-content:center; align-items:center; z-index:2000;">
+        <div style="background:#22272e; border:3px solid var(--gold); border-radius:20px; padding:30px; width:340px; text-align:center;">
+            <h2 style="font-family:'Lilita One', cursive; color:var(--gold); margin-top:0;">PARAMÈTRES</h2>
+            <button class="btn-3d" id="sound-btn" onclick="toggleAudio()" style="width:100%; margin:10px 0;">🔊 Son : Activé</button>
+            <button class="btn-3d" onclick="wipeSave()" style="width:100%; margin:10px 0; background:#c23616;">⚠️ Effacer Sauvegarde</button>
+            <button class="btn-3d btn-gold" onclick="closeSettings()" style="width:100%; margin-top:15px;">Fermer</button>
         </div>
     </div>
 
