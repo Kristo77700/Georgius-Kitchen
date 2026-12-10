@@ -2,27 +2,44 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Georgius Kitchen - Collection</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <header>
-        <h1>👨‍🍳 Georgius Kitchen</h1>
+        <a href="index.html" class="brand">🍳 GEORGIUS KITCHEN</a>
         <nav>
-            <a href="index.html">Atelier Boosters</a>
-            <a href="recettes.html" class="active">Livre de Recettes</a>
-            <a href="quetes.html">Quêtes</a>
+            <a href="index.html">🎁 Tirages (Pulls)</a>
+            <a href="recettes.html" class="active">📖 Collection</a>
+            <a href="quetes.html">🏆 Quêtes</a>
+            <a href="parametres.html">⚙️ Paramètres</a>
         </nav>
-        <div class="hud-stats">
-            💰 <span id="toques-display">0 👨‍🍳</span> | 📦 Boosters : <span id="packs-display">0</span>
-            <button onclick="toggleSettings()" style="background:#576574; color:white; padding:4px 8px; border-radius:4px;">⚙️</button>
+        <div class="hud">
+            <div class="hud-item" id="hud-toques">0 👨‍🍳</div>
+            <div class="hud-item">📦 Boosters : <span id="hud-boosters">2/2</span></div>
         </div>
     </header>
 
     <div class="container">
-        <h2>📖 Votre Classeur de Recettes</h2>
-        <p>Toutes les recettes débloquées via vos boosters sont disponibles pour la cuisine en direct !</p>
-        <div id="binder-grid" class="binder-grid"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem;">
+            <h2>📖 Livre de Recettes Débloquées</h2>
+            <div class="hud-item">Cartes Découvertes : <span id="collection-count">0 / 15</span></div>
+        </div>
+
+        <!-- FILTRES DE RARETÉ -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterRarity('ALL')">Toutes</button>
+            <button class="filter-btn" onclick="filterRarity('COMMON')">Commune</button>
+            <button class="filter-btn" onclick="filterRarity('RARE')">Rare</button>
+            <button class="filter-btn" onclick="filterRarity('EPIC')">Épique</button>
+            <button class="filter-btn" onclick="filterRarity('LEGENDARY')">Légendaire</button>
+            <button class="filter-btn" onclick="filterRarity('MYTHIC')">Mythique</button>
+        </div>
+
+        <!-- GRILLE DE CARTES -->
+        <div id="collection-grid" class="pull-results-grid"></div>
     </div>
 
     <script src="script.js"></script>
