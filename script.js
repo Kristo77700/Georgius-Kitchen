@@ -1,5 +1,5 @@
 /**
- * GEORGIUS KITCHEN - MOTEUR RPG, GACHA & GESTION DE COMPTES
+ * GEORGIUS KITCHEN - MOTEUR RPG, GACHA, PROFIL & GESTION DES COMPTES
  */
 
 // ==========================================
@@ -79,8 +79,25 @@ const GK_AUTH = {
       customTags: ['Coups de cœur', 'Plats mijotés', 'À cuisiner'],
       recipeTags: {},
       completedQuests: [],
+      // Profil & Classements
+      profileTitle: 'Chef Étoilé',
+      profileBio: '« La gastronomie est l\'art d\'utiliser la nourriture pour créer le bonheur. »',
+      profileBanner: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80',
+      profileAvatar: avatar || '👨‍🍳',
+      top5Cards: [null, null, null, null, null],
+      customRankings: [],
+      // Préférences & Paramètres
       soundEnabled: true,
-      vfxEnabled: true
+      soundVolume: 0.8,
+      rareFanfare: true,
+      vfxEnabled: true,
+      cardTilt: true,
+      perfMode: false,
+      recipesPerPage: 8,
+      hideLockedByDefault: false,
+      gachaSpeed: 'normal',
+      autoReveal: false,
+      pityWarning: true
     };
 
     db[key] = {
@@ -127,7 +144,7 @@ GK_AUTH.enforcePageGuard();
 // 2. BASE DE DONNÉES DES RECETTES MONDIALES
 // ==========================================
 const RECIPES_DB = [
-  // MYTHIQUE
+  // MYTHIQUE (Rouge Néon)
   {
     id: "m1",
     name: "Bœuf Wellington Royal",
@@ -138,7 +155,7 @@ const RECIPES_DB = [
     cookTime: "50 min",
     toquesReward: 350,
     ingredients: ["Filet de Bœuf", "Pâte Feuilletée", "Duxelles de Champignons", "Foie Gras", "Prosciutto"],
-    description: "Le summum de l'art culinaire : un filet de bœuf tendre enrobé de duxelles et d'une pâte feuilletée dorée à l'œuf.",
+    description: "Le summum de l'art culinaire : un filet de bœuf tendre enrobé de duxelles et d'une pâte feuilletée croustillante dorée à l'œuf.",
     image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -151,7 +168,7 @@ const RECIPES_DB = [
     cookTime: "60 min",
     toquesReward: 380,
     ingredients: ["Canard Entier", "Miel de Fleurs", "Cinq-Épices", "Sauce Hoisin", "Galettes Fines"],
-    description: "Peau caramélisée ultra-croustillante, chair fondante, servi avec crêpes fines vapeur et sauce hoisin.",
+    description: "Peau caramélisée ultra-croustillante, chair fondante, servi avec ses crêpes fines vapeur et sa sauce douce.",
     image: "https://images.unsplash.com/photo-1518492104633-130d0cc84637?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -168,7 +185,7 @@ const RECIPES_DB = [
     image: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80"
   },
 
-  // LEGENDAIRE
+  // LEGENDAIRE (Ambre Doré)
   {
     id: "l1",
     name: "Tacos de Birria de Res",
@@ -179,7 +196,7 @@ const RECIPES_DB = [
     cookTime: "40 min",
     toquesReward: 180,
     ingredients: ["Bœuf Braisé", "Piments Guajillo & Ancho", "Tortillas de Maïs", "Fromage Oaxaca", "Consommé"],
-    description: "Tacos croustillants trempés dans un consommé d'épices riche, garnis de fromage fondant et coriandre.",
+    description: "Tacos dorés et croustillants trempés dans un consommé d'épices riche, garnis de fromage fondant et d'oignons frais.",
     image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -192,7 +209,7 @@ const RECIPES_DB = [
     cookTime: "45 min",
     toquesReward: 195,
     ingredients: ["Riz Basmati Safran", "Gigot d'Agneau", "Oignons Frits", "Cardamome & Cannelle", "Raita"],
-    description: "Riz basmati cuit à l'étouffée avec un agneau mariné aux épices envoûtantes et au safran royal.",
+    description: "Riz basmati cuit à l'étouffée (Dum) avec un agneau mariné aux épices envoûtantes et au safran royal.",
     image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -205,7 +222,7 @@ const RECIPES_DB = [
     cookTime: "45 min",
     toquesReward: 175,
     ingredients: ["Épaule d'Agneau", "Pruneaux Caramélisés", "Amandes Grillées", "Ras el Hanout", "Sésame"],
-    description: "Mijoté sucré-salé emblématique dans son plat en terre cuite, aux doux arômes de cannelle et miel.",
+    description: "Un mijoté sucré-salé emblématique dans son plat en terre cuite, aux arômes de cannelle et de miel.",
     image: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -218,11 +235,11 @@ const RECIPES_DB = [
     cookTime: "20 min",
     toquesReward: 160,
     ingredients: ["Bar Sauvage Frais", "Leche de Tigre", "Aji Amarillo", "Patate Douce", "Maïs Choclo"],
-    description: "Poisson cru mariné minute dans le jus de lime acidulé, piment péruvien, oignons rouges et coriandre.",
+    description: "Poisson cru ultra-frais mariné minute dans le jus de lime acidulé, piment péruvien et coriandre.",
     image: "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?auto=format&fit=crop&w=800&q=80"
   },
 
-  // EPIQUE
+  // EPIQUE (Violet)
   {
     id: "e1",
     name: "Ramen Tonkotsu Crémeux",
@@ -233,7 +250,7 @@ const RECIPES_DB = [
     cookTime: "30 min",
     toquesReward: 90,
     ingredients: ["Bouillon Porc 12h", "Nouilles Ramen", "Chashu Rôti", "Œuf Ajitsuke", "Huile Noire d'Ail"],
-    description: "Bouillon blanc crémeux et profond, nouilles fraîches fermes et poitrine de porc caramélisée fondante.",
+    description: "Bouillon blanc soyeux et dense, nouilles fraîches fermes et poitrine de porc caramélisée fondante.",
     image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -246,7 +263,7 @@ const RECIPES_DB = [
     cookTime: "20 min",
     toquesReward: 85,
     ingredients: ["Nouilles de Riz", "Crevettes Tigrées", "Sauce Tamarin", "Tofu Frit", "Cacahuètes Concassées"],
-    description: "Sauté au wok équilibré entre acidité du tamarin, douceur du sucre de palme et croquant des cacahuètes.",
+    description: "Un sauté au wok équilibré entre acidité du tamarin, douceur du sucre de palme et croquant des cacahuètes.",
     image: "https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -259,7 +276,7 @@ const RECIPES_DB = [
     cookTime: "35 min",
     toquesReward: 95,
     ingredients: ["Paleron de Bœuf", "Pinot Noir de Bourgogne", "Lardons Fumés", "Petits Oignons", "Carottes"],
-    description: "La tradition mijotée : morceaux tendres dans une réduction corsée de vin de Bourgogne et aromates.",
+    description: "La grande tradition française : viande mijotée lentement dans une réduction de vin rouge et aromates.",
     image: "https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -271,12 +288,12 @@ const RECIPES_DB = [
     stars: 3,
     cookTime: "30 min",
     toquesReward: 90,
-    ingredients: ["Pâte Filo Pur Beurre", "Pistaches Vertes de Gaziantep", "Sirop Citron & Miel", "Eau de Rose"],
-    description: "Pâte filo dorée et croustillante généreusement fourrée de pistaches vertes et arrosée de sirop parfumé.",
+    ingredients: ["Pâte Filo Pur Beurre", "Pistaches Vertes de Gaziantep", "Sirop de Sucre & Citron", "Eau de Rose"],
+    description: "Feuilletage doré croustillant imbibé d'un sirop parfumé et généreusement garni de pistaches vertes.",
     image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=80"
   },
 
-  // RARE
+  // RARE (Bleu)
   {
     id: "r1",
     name: "Shakshuka aux Poivrons & Feta",
@@ -287,7 +304,7 @@ const RECIPES_DB = [
     cookTime: "15 min",
     toquesReward: 45,
     ingredients: ["Œufs Pochés", "Tomates Mûres", "Poivrons Grillés", "Cumin & Paprika", "Feta Émiettée"],
-    description: "Œufs coulants pochés dans une compotée de tomates douces et poivrons relevée aux épices du désert.",
+    description: "Œufs coulants pochés dans une compotée de tomates et poivrons relevée au cumin.",
     image: "https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -299,12 +316,12 @@ const RECIPES_DB = [
     stars: 2,
     cookTime: "20 min",
     toquesReward: 50,
-    ingredients: ["Poulet Mariné Tandoor", "Sauce Tomate Crémée", "Garam Masala", "Gingembre", "Coriandre"],
-    description: "Dés de poulet rôtis nappés d'une sauce veloutée, crémée et délicatement épicée.",
+    ingredients: ["Blancs de Poulet Marinés", "Sauce Tomate Crémée", "Garam Masala", "Gingembre", "Coriandre"],
+    description: "Morceaux de poulet grillés au tandoor nappés d'une sauce riche, tomatée et délicatement épicée.",
     image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80"
   },
 
-  // COMMUN
+  // COMMUN (Gris)
   {
     id: "c1",
     name: "Guacamole Artisanal au Molcajete",
@@ -314,8 +331,8 @@ const RECIPES_DB = [
     stars: 1,
     cookTime: "8 min",
     toquesReward: 20,
-    ingredients: ["Avocats Hass", "Jus de Lime", "Coriandre Fraîche", "Oignon Blanc", "Piment Jalapeño"],
-    description: "Avocat pilé minute dans un mortier en pierre volcanique avec lime acidulée et oignon blanc.",
+    ingredients: ["Avocats Hass Mûrs", "Jus de Lime", "Coriandre Fraîche", "Oignon Blanc", "Piment Jalapeño"],
+    description: "Avocat écrasé minute au mortier en pierre volcanique avec lime, sel de mer et coriandre.",
     image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -328,13 +345,13 @@ const RECIPES_DB = [
     cookTime: "10 min",
     toquesReward: 25,
     ingredients: ["Spaghetti Bronze", "Pecorino Romano AOP", "Poivre Noir Torréfié", "Eau Emulsionnée"],
-    description: "L'art romain par excellence : une sauce émulsionnée parfaite obtenue avec le fromage râpé et l'eau des pâtes.",
+    description: "L'élégance de la simplicité romaine : une crème onctueuse obtenue uniquement avec le fromage et l'eau des pâtes.",
     image: "https://images.unsplash.com/photo-1621996346565-e3d5d6281721?auto=format&fit=crop&w=800&q=80"
   }
 ];
 
 // ==========================================
-// 3. ÉTAT DU JOUEUR & SAUVEGARDE
+// 3. ÉTAT DU JOUEUR & SYNCHRONISATION
 // ==========================================
 const MAX_PACKS = 10;
 const REFILL_INTERVAL = 10 * 60 * 1000; // 1 pack toutes les 10 minutes
@@ -353,8 +370,25 @@ let gkState = {
   customTags: ['Coups de cœur', 'Plats mijotés', 'À cuisiner'],
   recipeTags: {},
   completedQuests: [],
+  // Profil & Classements
+  profileTitle: 'Chef Étoilé',
+  profileBio: '« La gastronomie est l\'art d\'utiliser la nourriture pour créer le bonheur. »',
+  profileBanner: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80',
+  profileAvatar: '👨‍🍳',
+  top5Cards: [null, null, null, null, null],
+  customRankings: [],
+  // Préférences & Paramètres
   soundEnabled: true,
-  vfxEnabled: true
+  soundVolume: 0.8,
+  rareFanfare: true,
+  vfxEnabled: true,
+  cardTilt: true,
+  perfMode: false,
+  recipesPerPage: 8,
+  hideLockedByDefault: false,
+  gachaSpeed: 'normal',
+  autoReveal: false,
+  pityWarning: true
 };
 
 function loadActiveUserState() {
@@ -410,12 +444,13 @@ const GK_AUDIO = {
     this.init();
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
+    const vol = (gkState.soundVolume !== undefined ? gkState.soundVolume : 0.8) * 0.3;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(220, now);
     osc.frequency.exponentialRampToValueAtTime(880, now + 0.35);
-    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.setValueAtTime(vol, now);
     gain.gain.linearRampToValueAtTime(0.01, now + 0.35);
     osc.connect(gain);
     gain.connect(this.ctx.destination);
@@ -427,6 +462,7 @@ const GK_AUDIO = {
     this.init();
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
+    const baseVol = (gkState.soundVolume !== undefined ? gkState.soundVolume : 0.8) * 0.25;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
 
@@ -439,7 +475,7 @@ const GK_AUDIO = {
     osc.type = rarity === 'MYTHIC' || rarity === 'LEGENDAIRE' ? 'sawtooth' : 'sine';
     osc.frequency.setValueAtTime(freq, now);
     osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 0.25);
-    gain.gain.setValueAtTime(0.25, now);
+    gain.gain.setValueAtTime(baseVol, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
     osc.connect(gain);
     gain.connect(this.ctx.destination);
@@ -472,12 +508,12 @@ function rollSingleCard(forceEpicOrBetter = false) {
   const roll = Math.random() * 100;
 
   if (roll < 1.0) {
-    // Tirage Mythique : reset SEULEMENT la pity Mythique
+    // Mythique tiré naturellement -> reset SEULEMENT la pity Mythique
     gkState.mythicPity = 0;
     const list = RECIPES_DB.filter(r => r.rarity === 'MYTHIC');
     return list[Math.floor(Math.random() * list.length)];
   } else if (roll < 6.0) {
-    // Tirage Légendaire : reset SEULEMENT la pity Légendaire
+    // Légendaire tiré naturellement -> reset SEULEMENT la pity Légendaire
     gkState.legendaryPity = 0;
     const list = RECIPES_DB.filter(r => r.rarity === 'LEGENDAIRE');
     return list[Math.floor(Math.random() * list.length)];
@@ -507,14 +543,14 @@ function executeBoosterPull() {
 
   GK_AUDIO.playBoosterOpen();
 
-  // 1 pack = 5 cartes avec garantie Épique ou mieux sur la 5ème
+  // 1 pack = exactement 5 cartes, dont au moins 1 Épique ou mieux garantie
   const pulledCards = [];
   for (let i = 0; i < 4; i++) {
     pulledCards.push(rollSingleCard(false));
   }
   pulledCards.push(rollSingleCard(true));
 
-  // Ajout à la collection si découverte
+  // Ajout à la collection si nouvelle
   pulledCards.forEach(c => {
     if (!gkState.unlockedCards.includes(c.id)) {
       gkState.unlockedCards.push(c.id);
@@ -524,6 +560,16 @@ function executeBoosterPull() {
   saveActiveUserState();
   updateTopbarsAndSidebars();
   openBoosterRevealModal(pulledCards);
+
+  // Révélation automatique selon les réglages
+  if (gkState.autoReveal) {
+    let speedDelay = 120;
+    if (gkState.gachaSpeed === 'fast') speedDelay = 60;
+    if (gkState.gachaSpeed === 'instant') speedDelay = 0;
+    setTimeout(() => {
+      revealAllBoosterCards(speedDelay);
+    }, 200);
+  }
 }
 
 function openBoosterRevealModal(cards) {
@@ -571,15 +617,19 @@ function closeBoosterRevealModal() {
   if (modal) modal.style.display = 'none';
 }
 
-function revealAllBoosterCards() {
+function revealAllBoosterCards(delayOverride = null) {
   const cards = document.querySelectorAll('.pull-card-reveal');
+  let delay = delayOverride !== null ? delayOverride : 120;
+  if (gkState.gachaSpeed === 'fast' && delayOverride === null) delay = 60;
+  if (gkState.gachaSpeed === 'instant' && delayOverride === null) delay = 0;
+
   cards.forEach((c, index) => {
     setTimeout(() => {
       if (!c.classList.contains('flipped')) {
         c.classList.add('flipped');
         GK_AUDIO.playCardFlip();
       }
-    }, index * 120);
+    }, index * delay);
   });
 }
 
@@ -602,20 +652,27 @@ function updateTopbarsAndSidebars() {
   const pityMythEls = document.querySelectorAll('#pityMythicVal');
   pityMythEls.forEach(el => el.textContent = `${gkState.mythicPity}/${PITY_MYTHIC_MAX}`);
 
-  // Données utilisateur dans la barre latérale
+  // Données utilisateur & Avatar dans la barre latérale
   const account = GK_AUTH.getActiveUser();
   if (account) {
     const avatarEl = document.getElementById('sidebarUserAvatar');
     const nameEl = document.getElementById('sidebarUserName');
-    if (avatarEl) avatarEl.textContent = account.avatar || '👨‍🍳';
+    if (avatarEl) {
+      const currentAvatar = gkState.profileAvatar || account.avatar || '👨‍🍳';
+      if (currentAvatar.startsWith('data:') || currentAvatar.startsWith('http')) {
+        avatarEl.innerHTML = `<img src="${currentAvatar}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+      } else {
+        avatarEl.textContent = currentAvatar;
+      }
+    }
     if (nameEl) nameEl.textContent = account.username || 'Chef';
   }
 }
 
-// Timers dynamiques (Rotation minuit + recharge)
+// Timers dynamiques (Rotation minuit + recharge packs)
 function initLiveTimers() {
   function tick() {
-    // Rotation Minuit
+    // 1. Rotation Minuit
     const now = new Date();
     const midnight = new Date();
     midnight.setHours(24, 0, 0, 0);
@@ -630,7 +687,7 @@ function initLiveTimers() {
       rotEl.textContent = `⏱️ DANS ${hrs}h ${mins}m ${secs}s`;
     }
 
-    // Recharge Packs
+    // 2. Recharge Packs
     if (gkState.packsAvailable < MAX_PACKS) {
       const elapsed = Date.now() - (gkState.lastRefillTime || Date.now());
       const remaining = Math.max(0, REFILL_INTERVAL - (elapsed % REFILL_INTERVAL));
@@ -658,7 +715,6 @@ function initLiveTimers() {
 // 7. LIVRE DE RECETTES (recettes.html)
 // ==========================================
 let currentRecipePage = 1;
-const RECIPES_PER_PAGE = 8;
 let currentRarityFilter = 'TOUS';
 let currentSearchQuery = '';
 let currentSelectedTag = 'TOUS';
@@ -743,7 +799,13 @@ function renderRecipesGrid() {
   const grid = document.getElementById('recipesBookGrid');
   if (!grid) return;
 
+  const cardsPerPage = gkState.recipesPerPage || 8;
+
   let filtered = RECIPES_DB.filter(r => {
+    // Option masquer verrouillées si activé
+    if (gkState.hideLockedByDefault && !(gkState.unlockedCards || []).includes(r.id)) {
+      return false;
+    }
     // Filtre Rareté
     if (currentRarityFilter !== 'TOUS' && r.rarity !== currentRarityFilter) return false;
     // Filtre Recherche
@@ -761,11 +823,11 @@ function renderRecipesGrid() {
     return true;
   });
 
-  const totalPages = Math.ceil(filtered.length / RECIPES_PER_PAGE) || 1;
+  const totalPages = Math.ceil(filtered.length / cardsPerPage) || 1;
   if (currentRecipePage > totalPages) currentRecipePage = totalPages;
 
-  const start = (currentRecipePage - 1) * RECIPES_PER_PAGE;
-  const pagedItems = filtered.slice(start, start + RECIPES_PER_PAGE);
+  const start = (currentRecipePage - 1) * cardsPerPage;
+  const pagedItems = filtered.slice(start, start + cardsPerPage);
 
   grid.innerHTML = '';
 
@@ -773,7 +835,7 @@ function renderRecipesGrid() {
     grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color:#64748b; font-weight:600;">Aucune recette trouvée avec ces filtres.</div>`;
   } else {
     pagedItems.forEach(card => {
-      const isUnlocked = gkState.unlockedCards.includes(card.id);
+      const isUnlocked = (gkState.unlockedCards || []).includes(card.id);
       const isFav = (gkState.favorites || []).includes(card.id);
       const cardTags = (gkState.recipeTags && gkState.recipeTags[card.id]) || [];
 
