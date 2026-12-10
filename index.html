@@ -8,7 +8,7 @@
 </head>
 <body>
 
-    <!-- BARRE LATÉRALE GAUCHE PERMANENTE -->
+    <!-- BARRE LATÉRALE GAUCHE -->
     <aside class="sidebar">
         <div>
             <div class="brand-box">
@@ -34,49 +34,112 @@
         </div>
     </aside>
 
-    <!-- CONTENU PRINCIPAL -->
+    <!-- ZONE CENTRALE + PANNEAU DROIT -->
     <main class="main-content">
-        <div class="pull-banner">
-            <h1 class="banner-title">BANNIÈRE GASTRONOMIQUE MONDIALE</h1>
-            <p style="color: #8b9bb0;">Invoquez des cartes recettes authentiques de toutes les cultures du monde !</p>
+        <div class="pull-layout-grid">
+            
+            <!-- COLONNE 1 : BANNIÈRE DE TIRAGE -->
+            <div>
+                <div class="pull-banner">
+                    <h1 class="banner-title">BANNIÈRE GASTRONOMIQUE MONDIALE</h1>
+                    <p style="color: #8b9bb0;">Invoquez des cartes recettes authentiques du monde entier !</p>
 
-            <div class="rarity-tags">
-                <span class="rarity-badge" style="background:var(--common); color:#fff;">Commun 55%</span>
-                <span class="rarity-badge" style="background:var(--rare); color:#fff;">Rare 28%</span>
-                <span class="rarity-badge" style="background:var(--epic); color:#fff;">Épique 12%</span>
-                <span class="rarity-badge" style="background:var(--legendary); color:#000;">Légendaire 4%</span>
-                <span class="rarity-badge" style="background:var(--mythic); color:#fff;">Mythique 1%</span>
-            </div>
-
-            <!-- VRAIE CARTE HOLOGRAPHIQUE MYTHIQUE PRÉSENTÉE AU CENTRE -->
-            <div class="showcase-card-container">
-                <div class="showcase-card">
-                    <span class="rarity-badge" style="background:var(--legendary); color:#000;">LÉGENDAIRE EN VEDETTE</span>
-                    <div class="showcase-art">🦆</div>
-                    <div>
-                        <h3 style="font-size:1.1rem; color:#fff;">Canard Laqué</h3>
-                        <p style="font-size:0.85rem; color:#8b9bb0;">Chine 🇨🇳</p>
+                    <div class="rarity-tags">
+                        <span class="rarity-badge" style="background:var(--common); color:#fff;">Commun 45%</span>
+                        <span class="rarity-badge" style="background:var(--rare); color:#fff;">Rare 35%</span>
+                        <span class="rarity-badge" style="background:var(--epic); color:#fff;">Épique (100% / Pack)</span>
+                        <span class="rarity-badge" style="background:var(--legendary); color:#000;">Légendaire UP</span>
+                        <span class="rarity-badge" style="background:var(--mythic); color:#fff;">Mythique UP</span>
                     </div>
-                    <div style="color:var(--accent); font-weight:bold; font-size:0.9rem;">+600 👨‍🍳</div>
+
+                    <!-- CARTE 3D EN VEDETTE -->
+                    <div class="showcase-card-container">
+                        <div class="showcase-card">
+                            <span class="rarity-badge" style="background:var(--legendary); color:#000;">LÉGENDAIRE DU JOUR</span>
+                            <div class="showcase-art">🦆</div>
+                            <div>
+                                <h3 style="font-size:1.1rem; color:#fff;">Canard Laqué</h3>
+                                <p style="font-size:0.85rem; color:#8b9bb0;">Chine 🇨🇳</p>
+                            </div>
+                            <div style="color:var(--accent); font-weight:bold; font-size:0.9rem;">+600 👨‍🍳</div>
+                        </div>
+                    </div>
+
+                    <p id="cooldown-text" style="font-weight:bold; margin-bottom:1.5rem;">Calcul de la recharge...</p>
+
+                    <button id="btn-pull-main" class="btn-pull" onclick="triggerPull5()">
+                        📦 OUVRIR LE PAQUET (5 CARTES)
+                    </button>
+                </div>
+
+                <!-- ZONE DU RÉSULTAT DU BOOSTER -->
+                <div id="pull-stage" style="display: none; margin-top: 2rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                        <h2>Cartes Obtenues :</h2>
+                        <button class="btn-pull" style="padding:8px 20px; font-size:0.95rem; background:#262f3d; color:#fff;" onclick="revealAllPulls()">Tout Révéler ⚡</button>
+                    </div>
+                    <div id="pull-container" class="pull-grid"></div>
                 </div>
             </div>
 
-            <!-- COMPTE À REBOURS DE RECHARGE -->
-            <p id="cooldown-text" style="font-weight:bold; margin-bottom:1.5rem;">Calcul de la recharge...</p>
+            <!-- COLONNE 2 : TAUX BOOSTÉS DU JOUR & QUOTAS / PITY -->
+            <div class="right-panel">
+                
+                <!-- PANNEAU TAUX DU JOUR (RATE UP) -->
+                <div class="side-card">
+                    <div class="panel-header">
+                        <h3 style="font-size: 1.05rem;">🔥 Taux Boostés du Jour</h3>
+                    </div>
+                    <p style="font-size: 0.8rem; color:#8b9bb0; margin-bottom: 12px;">
+                        Rotation dans : <span id="daily-countdown" style="color:var(--accent); font-weight:bold;">--:--:--</span>
+                    </p>
+                    <div id="daily-rateup-container">
+                        <!-- Généré par JavaScript : 1 Mythique + 3 Légendaires -->
+                    </div>
+                </div>
 
-            <!-- BOUTON DE TIRAGE RÉEL -->
-            <button id="btn-pull-main" class="btn-pull" onclick="triggerPull5()">
-                📦 OUVRIR LE PAQUET (5 CARTES)
-            </button>
-        </div>
+                <!-- PANNEAU DE QUOTA / PITY GARANTI -->
+                <div class="side-card">
+                    <div class="panel-header">
+                        <h3 style="font-size: 1.05rem;">🎯 Quotas & Garanties</h3>
+                    </div>
 
-        <!-- ZONE D'AFFICHAGE DU RÉSULTAT DU BOOSTER (5 CARTES) -->
-        <div id="pull-stage" style="display: none;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                <h2>Cartes Obtenues :</h2>
-                <button class="btn-pull" style="padding:8px 20px; font-size:0.95rem; background:#262f3d; color:#fff;" onclick="revealAllPulls()">Tout Révéler ⚡</button>
+                    <!-- Quota Épique 100% -->
+                    <div class="pity-row">
+                        <div class="pity-label">
+                            <span style="color:var(--epic);">💜 Épique par Paquet :</span>
+                            <span style="color:#2ecc71;">100% Garanti ✅</span>
+                        </div>
+                        <div class="pity-bar-bg">
+                            <div class="pity-bar-fill" style="width:100%; background:var(--epic);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Pity Légendaire -->
+                    <div class="pity-row">
+                        <div class="pity-label">
+                            <span style="color:var(--legendary);">💛 Pity Légendaire (5 Packs) :</span>
+                            <span id="pity-leg-text">0 / 5 Packs</span>
+                        </div>
+                        <div class="pity-bar-bg">
+                            <div id="pity-leg-fill" class="pity-bar-fill" style="background:var(--legendary);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Pity Mythique -->
+                    <div class="pity-row">
+                        <div class="pity-label">
+                            <span style="color:var(--mythic);">❤️ Pity Mythique (20 Packs) :</span>
+                            <span id="pity-myt-text">0 / 20 Packs</span>
+                        </div>
+                        <div class="pity-bar-bg">
+                            <div id="pity-myt-fill" class="pity-bar-fill" style="background:var(--mythic);"></div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
-            <div id="pull-container" class="pull-grid"></div>
+
         </div>
     </main>
 
