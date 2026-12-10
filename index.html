@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>World Chef RPG - Accueil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>👨‍🍳 World Chef RPG</h1>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="recettes.html">Recettes du Monde</a>
+            <a href="quetes.html">Quêtes</a>
+        </nav>
+        <div class="stats">
+            💰 <span id="money-display">0 €</span> | 🍲 Plats : <span id="cooked-display">0</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card" style="text-align: center; padding: 40px;">
+            <h2>Bienvenue dans votre cuisine, Chef !</h2>
+            <p style="font-size: 1.2rem;">Ce jeu est connecté à la réalité. Choisissez une recette gratuite, préparez-la (en vrai ou virtuellement) en suivant les vraies étapes, et gagnez de l'argent pour débloquer la gastronomie du monde entier !</p>
+            <br>
+            <div>
+                <a href="recettes.html"><button style="font-size: 1.3rem; padding: 15px 30px;">Aller voir les Recettes 🌍</button></a>
+            </div>
+            <br><br>
+            <button onclick="resetGame()" style="background: #8395a7; width: 200px; margin: 0 auto;">Réinitialiser la partie</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
