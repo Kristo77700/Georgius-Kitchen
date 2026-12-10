@@ -13,7 +13,7 @@
     <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Styles spécifiques pour le badge d'exemplaires xN */
+        /* Styles spécifiques pour les Raretés, xN, Favoris et Étiquettes */
         .card-rarity-column {
             position: absolute;
             top: 10px;
@@ -34,75 +34,188 @@
             color: #ffb800;
             font-family: 'Outfit', sans-serif;
             font-weight: 800;
-            font-size: 0.78rem;
-            padding: 2px 8px;
+            font-size: 0.76rem;
+            padding: 2px 7px;
             border-radius: 6px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
             letter-spacing: 0.5px;
             backdrop-filter: blur(4px);
         }
 
-        .collection-meta-bar {
-            background: rgba(17, 24, 39, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 16px 22px;
+        .card-top-right-group {
+            position: absolute;
+            top: 10px;
+            right: 10px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            gap: 6px;
+            z-index: 5;
+        }
+
+        .country-pill-badge-inline {
+            background: rgba(10, 14, 23, 0.88);
+            border: 1px solid var(--border-subtle);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            color: #cbd5e1;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        .card-fav-btn {
+            background: rgba(10, 14, 23, 0.88);
+            border: 1px solid var(--border-card);
+            color: #64748b;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            backdrop-filter: blur(4px);
+        }
+
+        .card-fav-btn:hover {
+            color: #f43f5e;
+            transform: scale(1.12);
+        }
+
+        .card-fav-btn.active {
+            color: #f43f5e;
+            background: rgba(244, 63, 94, 0.2);
+            border-color: #f43f5e;
+            box-shadow: 0 0 10px rgba(244, 63, 94, 0.35);
+        }
+
+        /* Mini Étiquettes sur les cartes */
+        .recipe-mini-tags-wrap {
+            display: flex;
+            gap: 4px;
             flex-wrap: wrap;
-            gap: 15px;
+            margin-bottom: 8px;
+            min-height: 20px;
         }
 
-        .collection-stats-group {
+        .recipe-mini-tag {
+            background: rgba(14, 165, 233, 0.15);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            color: #38bdf8;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Barre de filtrage des étiquettes */
+        .tags-toolbar-row {
             display: flex;
             align-items: center;
-            gap: 25px;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 20px;
         }
 
-        .collection-stat-unit {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .collection-stat-unit i {
-            font-size: 1.4rem;
-        }
-
-        .collection-stat-text span {
-            display: block;
-            font-size: 0.75rem;
-            color: var(--text-muted, #94a3b8);
+        .tags-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #94a3b8;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-right: 4px;
         }
 
-        .collection-stat-text strong {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #fff;
-            font-family: 'Outfit', sans-serif;
-        }
-
-        .btn-trade-shortcut {
-            background: linear-gradient(135deg, #0ea5e9, #0284c7);
-            color: #fff;
-            border: none;
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.82rem;
+        .tag-chip {
+            background: rgba(10, 14, 23, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tag-chip:hover {
+            color: #fff;
+            border-color: rgba(14, 165, 233, 0.5);
+        }
+
+        .tag-chip.active {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(2, 132, 199, 0.1));
+            border-color: #38bdf8;
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        .btn-add-new-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed rgba(255, 255, 255, 0.25);
+            color: #94a3b8;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-add-new-tag:hover {
+            color: #ffb800;
+            border-color: #ffb800;
+            background: rgba(255, 184, 0, 0.1);
+        }
+
+        /* Gestion des tags dans le modal */
+        .modal-tags-manager-section {
+            background: rgba(10, 14, 23, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 14px;
+        }
+
+        .modal-tags-list-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .modal-tag-pill-removable {
+            background: rgba(14, 165, 233, 0.2);
+            border: 1px solid #38bdf8;
+            color: #e0f2fe;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 6px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
         }
 
-        .btn-trade-shortcut:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+        .modal-tag-pill-removable i {
+            cursor: pointer;
+            color: #f87171;
+            font-size: 0.7rem;
         }
     </style>
 </head>
@@ -183,7 +296,7 @@
         <header class="page-top-bar">
             <div class="page-title-group">
                 <h1 class="page-heading"><i class="fa-solid fa-book-bookmark text-gold"></i> Mon Livre de Recettes</h1>
-                <p class="page-subheading">Consultez uniquement les recettes que vous possédez. Le compteur <strong class="text-gold">xN</strong> indique vos doublons échangeables !</p>
+                <p class="page-subheading">Vos recettes possédées avec compteurs de doublons <strong class="text-gold">xN</strong>, gestion de vos <strong class="text-gold">Favoris (❤️)</strong> et de vos <strong class="text-cyan">Étiquettes (🏷️)</strong> !</p>
             </div>
 
             <div class="quick-currencies-bar">
@@ -201,49 +314,52 @@
         </header>
 
         <!-- BARRE DE STATISTIQUES COLLECTION -->
-        <section class="collection-meta-bar mb-4">
-            <div class="collection-stats-group">
-                <div class="collection-stat-unit">
-                    <i class="fa-solid fa-utensils text-gold"></i>
-                    <div class="collection-stat-text">
-                        <span>Recettes Possédées</span>
-                        <strong id="stat-distinct-owned">0 / 30</strong>
+        <section class="collection-meta-bar mb-4" style="background: rgba(18, 24, 38, 0.85); border: 1px solid var(--border-card); border-radius: 14px; padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+            <div style="display: flex; gap: 25px; flex-wrap: wrap; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-utensils text-gold" style="font-size: 1.4rem;"></i>
+                    <div>
+                        <span style="display:block; font-size:0.75rem; color:#94a3b8; text-transform:uppercase;">Recettes Possédées</span>
+                        <strong id="stat-distinct-owned" style="font-size:1.25rem; color:#fff; font-family:'Outfit', sans-serif;">0 / 30</strong>
                     </div>
                 </div>
 
-                <div class="collection-stat-unit">
-                    <i class="fa-solid fa-layer-group text-cyan"></i>
-                    <div class="collection-stat-text">
-                        <span>Total Exemplaires</span>
-                        <strong id="stat-total-copies">0 cartes</strong>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-layer-group text-cyan" style="font-size: 1.4rem;"></i>
+                    <div>
+                        <span style="display:block; font-size:0.75rem; color:#94a3b8; text-transform:uppercase;">Total Exemplaires</span>
+                        <strong id="stat-total-copies" style="font-size:1.25rem; color:#fff; font-family:'Outfit', sans-serif;">0 cartes</strong>
                     </div>
                 </div>
 
-                <div class="collection-stat-unit">
-                    <i class="fa-solid fa-chart-pie text-purple"></i>
-                    <div class="collection-stat-text">
-                        <span>Complétion</span>
-                        <strong id="stat-completion-pct">0%</strong>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-heart" style="color: #f43f5e; font-size: 1.4rem;"></i>
+                    <div>
+                        <span style="display:block; font-size:0.75rem; color:#94a3b8; text-transform:uppercase;">Plats Favoris</span>
+                        <strong id="stat-favorites-count" style="font-size:1.25rem; color:#fff; font-family:'Outfit', sans-serif;">0</strong>
                     </div>
                 </div>
             </div>
 
             <div>
-                <a href="encyclopedie.html" class="btn-trade-shortcut" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255,255,255,0.15);">
+                <a href="encyclopedie.html" class="btn-secondary" style="font-size: 0.82rem; padding: 8px 16px;">
                     <i class="fa-solid fa-book-open"></i> Voir tout le catalogue (30)
                 </a>
             </div>
         </section>
 
-        <!-- FILTRES ET RECHERCHE -->
-        <section class="filters-toolbar mb-4">
+        <!-- FILTRES PRINCIPAUX : RECHERCHE + RARETÉ + FAVORIS -->
+        <section class="filters-toolbar mb-3">
             <div class="search-input-wrapper">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="recipe-search-input" placeholder="Rechercher par nom ou pays de cuisine...">
+                <input type="text" id="recipe-search-input" placeholder="Rechercher par nom, pays ou ingrédient...">
             </div>
 
             <div class="rarity-filter-chips">
                 <button class="filter-chip active" data-filter="all">Toutes</button>
+                <button class="filter-chip" data-filter="favorites" style="color: #f43f5e; border-color: rgba(244, 63, 94, 0.4);">
+                    <i class="fa-solid fa-heart"></i> Favoris
+                </button>
                 <button class="filter-chip" data-filter="common">Commune</button>
                 <button class="filter-chip" data-filter="rare">Rare</button>
                 <button class="filter-chip" data-filter="epic">Épique</button>
@@ -252,22 +368,45 @@
             </div>
         </section>
 
+        <!-- BARRE DE FILTRAGE PAR ÉTIQUETTES (TAGS) -->
+        <section class="tags-toolbar-row">
+            <span class="tags-label"><i class="fa-solid fa-tags text-cyan"></i> Étiquettes :</span>
+            
+            <div id="tags-chips-container" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <!-- Injecté dynamiquement -->
+            </div>
+
+            <button class="btn-add-new-tag" onclick="promptCreateNewTag()">
+                <i class="fa-solid fa-plus"></i> Nouvelle Étiquette
+            </button>
+        </section>
+
         <!-- GRILLE DES RECETTES POSSÉDÉES -->
         <section class="recipe-grid" id="owned-recipes-container">
-            <!-- Rendu dynamique via JS -->
+            <!-- Rendu dynamique via script -->
         </section>
 
     </main>
 
-    <!-- MODAL DÉTAIL DE LA RECETTE -->
+    <!-- MODAL DÉTAILS DE LA RECETTE (AVEC GESTION DES FAVORIS ET ÉTIQUETTES) -->
     <div class="recipe-detail-modal-overlay" id="recipe-modal" style="display: none;">
         <div class="recipe-detail-modal-card">
             <button class="modal-close-btn" id="modal-close-btn">&times;</button>
             
             <div class="modal-header-banner" id="modal-card-banner">
-                <div class="modal-rarity-badge" id="modal-rarity">Légendaire</div>
-                <div class="modal-copies-badge" id="modal-copies">Possédé : x1</div>
-                <h2 id="modal-title">Bœuf Wellington Royal</h2>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <div class="modal-rarity-badge" id="modal-rarity">Légendaire</div>
+                        <div class="card-count-badge" id="modal-copies">Possédé : x1</div>
+                    </div>
+                    
+                    <!-- Bouton favori dans le modal -->
+                    <button id="modal-fav-toggle-btn" class="card-fav-btn" style="width: 34px; height: 34px; font-size: 1rem;">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                </div>
+
+                <h2 id="modal-title" style="margin-top: 10px;">Bœuf Wellington Royal</h2>
                 <span class="modal-origin" id="modal-origin"><i class="fa-solid fa-earth-americas"></i> Royaume-Uni</span>
             </div>
 
@@ -310,6 +449,26 @@
                     <p id="modal-desc"></p>
                 </div>
 
+                <!-- SECTION GESTION DES ÉTIQUETTES DU PLAT -->
+                <div class="modal-tags-manager-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong style="color: #fff; font-size: 0.85rem;"><i class="fa-solid fa-tags text-cyan"></i> Étiquettes associées à ce plat :</strong>
+                        
+                        <div style="display: flex; gap: 6px;">
+                            <select id="modal-assign-tag-select" class="select-filter-styled" style="padding: 4px 8px; font-size: 0.78rem;">
+                                <option value="">+ Ajouter une étiquette...</option>
+                            </select>
+                            <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.78rem;" onclick="handleAssignTagToRecipe()">
+                                Associer
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="modal-tags-list-row" id="modal-current-recipe-tags">
+                        <!-- Badges d'étiquettes du plat -->
+                    </div>
+                </div>
+
                 <div class="modal-recipe-columns mt-3">
                     <div class="ingredients-column">
                         <h3><i class="fa-solid fa-basket-shopping text-gold"></i> Ingrédients</h3>
@@ -340,102 +499,200 @@
     <script src="script.js"></script>
     <script>
         let currentFilter = 'all';
+        let activeTagFilter = 'all';
         let searchQuery = '';
         let activeSelectedRecipeId = null;
 
         document.addEventListener('DOMContentLoaded', () => {
+            initUserTagsData();
+            renderTagsFilterBar();
             renderOwnedRecipes();
             initFiltersAndSearch();
             setupModalListeners();
         });
 
-        // Rendu exclusif des recettes possédées
+        // Initialisation des données de tags et favoris dans currentUser
+        function initUserTagsData() {
+            const user = window.GK.getCurrentUser();
+            if (!user) return;
+
+            if (!Array.isArray(user.favorites)) {
+                user.favorites = [];
+            }
+            if (!Array.isArray(user.customTags) || user.customTags.length === 0) {
+                user.customTags = ["Coups de cœur", "Plats mijotés", "À cuisiner"];
+            }
+            if (!user.recipeTags || typeof user.recipeTags !== 'object') {
+                user.recipeTags = {};
+            }
+            saveUserData();
+        }
+
+        function saveUserData() {
+            const user = window.GK.getCurrentUser();
+            if (!user) return;
+            const accounts = JSON.parse(localStorage.getItem('gk_accounts_v2')) || {};
+            accounts[user.username] = user;
+            localStorage.setItem('gk_accounts_v2', JSON.stringify(accounts));
+        }
+
+        // Rendu de la barre de filtrage par tags
+        function renderTagsFilterBar() {
+            const container = document.getElementById('tags-chips-container');
+            const user = window.GK.getCurrentUser();
+            if (!container || !user) return;
+
+            const allTags = user.customTags || [];
+
+            let html = `
+                <button class="tag-chip ${activeTagFilter === 'all' ? 'active' : ''}" onclick="selectTagFilter('all')">
+                    Toutes
+                </button>
+            `;
+
+            allTags.forEach(tag => {
+                const isActive = (activeTagFilter === tag);
+                html += `
+                    <button class="tag-chip ${isActive ? 'active' : ''}" onclick="selectTagFilter('${tag}')">
+                        #${tag}
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function selectTagFilter(tag) {
+            activeTagFilter = tag;
+            renderTagsFilterBar();
+            renderOwnedRecipes();
+        }
+
+        // Créer une nouvelle étiquette
+        function promptCreateNewTag() {
+            const user = window.GK.getCurrentUser();
+            if (!user) return;
+
+            const tagName = prompt("Entrez le nom de la nouvelle étiquette (ex: 'Recettes d'été', 'Rapide') :");
+            if (tagName && tagName.trim()) {
+                const clean = tagName.trim();
+                if (!user.customTags.includes(clean)) {
+                    user.customTags.push(clean);
+                    saveUserData();
+                    renderTagsFilterBar();
+                    window.GK.showToast(`Étiquette "#${clean}" créée !`, "success");
+                } else {
+                    window.GK.showToast("Cette étiquette existe déjà.", "warning");
+                }
+            }
+        }
+
+        // Rendu des recettes possédées avec Favoris et Étiquettes
         function renderOwnedRecipes() {
             const container = document.getElementById('owned-recipes-container');
-            const currentUser = window.GK.getCurrentUser();
-            if (!container || !currentUser) return;
+            const user = window.GK.getCurrentUser();
+            if (!container || !user) return;
 
-            // Recettes ayant au moins 1 exemplaire dans l'inventaire
-            const ownedRecipes = window.GK.RECIPES_DB.filter(recipe => {
-                return window.GK.getCardQuantity(recipe.id) > 0;
-            });
+            const ownedRecipes = window.GK.RECIPES_DB.filter(r => window.GK.getCardQuantity(r.id) > 0);
 
-            // Mise à jour de la barre statistique
+            // Mise à jour stats
             const distinctCount = ownedRecipes.length;
             let totalCopies = 0;
-            ownedRecipes.forEach(r => {
-                totalCopies += window.GK.getCardQuantity(r.id);
-            });
-            const pct = Math.round((distinctCount / window.GK.RECIPES_DB.length) * 100);
+            ownedRecipes.forEach(r => totalCopies += window.GK.getCardQuantity(r.id));
+            const favCount = (user.favorites || []).length;
 
-            document.getElementById('stat-distinct-owned').textContent = `${distinctCount} / ${window.GK.RECIPES_DB.length}`;
+            document.getElementById('stat-distinct-owned').textContent = `${distinctCount} / 30`;
             document.getElementById('stat-total-copies').textContent = `${totalCopies} carte${totalCopies > 1 ? 's' : ''}`;
-            document.getElementById('stat-completion-pct').textContent = `${pct}%`;
+            document.getElementById('stat-favorites-count').textContent = favCount;
 
-            // Application des filtres de rareté et de recherche
+            // Filtrage combiné (Rareté/Favoris + Tags + Texte)
             const filtered = ownedRecipes.filter(recipe => {
-                const matchFilter = (currentFilter === 'all') || (recipe.rarity === currentFilter);
-                const matchSearch = recipe.name.toLowerCase().includes(searchQuery) || 
-                                    recipe.origin.toLowerCase().includes(searchQuery);
-                return matchFilter && matchSearch;
+                // Filtre rareté / favoris
+                let matchRarity = true;
+                if (currentFilter === 'favorites') {
+                    matchRarity = (user.favorites || []).includes(recipe.id);
+                } else if (currentFilter !== 'all') {
+                    matchRarity = (recipe.rarity === currentFilter);
+                }
+
+                // Filtre Étiquettes
+                let matchTag = true;
+                if (activeTagFilter !== 'all') {
+                    const assignedTags = (user.recipeTags && user.recipeTags[recipe.id]) || [];
+                    matchTag = assignedTags.includes(activeTagFilter);
+                }
+
+                // Recherche textuelle
+                const q = searchQuery.toLowerCase();
+                const matchSearch = recipe.name.toLowerCase().includes(q) ||
+                                    recipe.origin.toLowerCase().includes(q) ||
+                                    recipe.ingredients.some(i => i.toLowerCase().includes(q));
+
+                return matchRarity && matchTag && matchSearch;
             });
 
             if (filtered.length === 0) {
-                if (ownedRecipes.length === 0) {
-                    container.innerHTML = `
-                        <div class="empty-book-card col-span-full">
-                            <i class="fa-solid fa-box-open fa-3x text-cyan mb-3"></i>
-                            <h3>Votre livre de recettes est vide</h3>
-                            <p>Vous n'avez pas encore tiré de cartes. Ouvrez vos premiers boosters gratuits dès maintenant !</p>
-                            <a href="index.html" class="btn-primary mt-3"><i class="fa-solid fa-gem"></i> Aller aux Tirages</a>
-                        </div>
-                    `;
-                } else {
-                    container.innerHTML = `
-                        <div class="empty-book-card col-span-full">
-                            <i class="fa-solid fa-filter fa-3x text-gold mb-3"></i>
-                            <h3>Aucune recette trouvée</h3>
-                            <p>Aucune recette de votre collection ne correspond à ces critères de recherche.</p>
-                        </div>
-                    `;
-                }
+                container.innerHTML = `
+                    <div class="empty-book-card col-span-full">
+                        <i class="fa-solid fa-filter fa-3x text-gold mb-3"></i>
+                        <h3>Aucune recette trouvée</h3>
+                        <p>Aucune recette de votre livre ne correspond à ces critères ou étiquettes.</p>
+                    </div>
+                `;
                 return;
             }
 
-            // Génération des cartes avec le badge xN SOUS la rareté
+            const rarityLabels = {
+                common: 'Commune',
+                rare: 'Rare',
+                epic: 'Épique',
+                legendary: 'Légendaire',
+                mythic: 'Mythique'
+            };
+
             container.innerHTML = filtered.map(recipe => {
                 const count = window.GK.getCardQuantity(recipe.id);
-                const rarityLabels = {
-                    common: 'Commune',
-                    rare: 'Rare',
-                    epic: 'Épique',
-                    legendary: 'Légendaire',
-                    mythic: 'Mythique'
-                };
+                const isFav = (user.favorites || []).includes(recipe.id);
+                const assignedTags = (user.recipeTags && user.recipeTags[recipe.id]) || [];
 
                 return `
                     <div class="recipe-book-card rarity-card-${recipe.rarity}" onclick="openRecipeDetailModal('${recipe.id}')">
                         
-                        <!-- COLONNE HAUT-GAUCHE : Rareté + Badge xN en dessous -->
+                        <!-- Rareté & Exemplaires xN -->
                         <div class="card-rarity-column">
                             <span class="rarity-badge rarity-${recipe.rarity}">
                                 ${rarityLabels[recipe.rarity]}
                             </span>
-                            <span class="card-count-badge" title="Vous possédez ${count} exemplaire(s)">
+                            <span class="card-count-badge" title="Possédé en ${count} exemplaire(s)">
                                 x${count}
                             </span>
                         </div>
 
-                        <!-- Badge Pays en haut à droite -->
-                        <span class="country-pill-badge">
-                            <i class="fa-solid fa-earth-americas"></i> ${recipe.origin}
-                        </span>
+                        <!-- Groupe Haut-Droit : Pays + Bouton Cœur Favori -->
+                        <div class="card-top-right-group">
+                            <span class="country-pill-badge-inline">
+                                <i class="fa-solid fa-earth-americas"></i> ${recipe.origin}
+                            </span>
+                            <button class="card-fav-btn ${isFav ? 'active' : ''}" 
+                                    title="${isFav ? 'Retirer des favoris' : 'Ajouter aux favoris'}"
+                                    onclick="toggleFavorite(event, '${recipe.id}')">
+                                <i class="fa-solid fa-heart"></i>
+                            </button>
+                        </div>
 
                         <div class="card-image-wrapper">
                             <img src="${recipe.image}" alt="${recipe.name}" class="card-thumb" loading="lazy">
                         </div>
 
                         <div class="card-content-block">
+                            <!-- Mini Étiquettes de la carte -->
+                            <div class="recipe-mini-tags-wrap">
+                                ${assignedTags.length > 0 
+                                    ? assignedTags.map(t => `<span class="recipe-mini-tag">#${t}</span>`).join('') 
+                                    : `<span style="font-size: 0.68rem; color: #64748b; font-style: italic;">Aucune étiquette</span>`
+                                }
+                            </div>
+
                             <h3 class="card-dish-title">${recipe.name}</h3>
                             <p class="card-dish-snippet">${recipe.description}</p>
 
@@ -455,31 +712,51 @@
             }).join('');
         }
 
-        // Filtres & Barre de recherche
-        function initFiltersAndSearch() {
-            const chips = document.querySelectorAll('.filter-chip');
-            chips.forEach(chip => {
-                chip.addEventListener('click', () => {
-                    chips.forEach(c => c.classList.remove('active'));
-                    chip.classList.add('active');
-                    currentFilter = chip.getAttribute('data-filter');
-                    renderOwnedRecipes();
-                });
-            });
+        // Bascule Favori (sans ouvrir le modal)
+        window.toggleFavorite = function(event, recipeId) {
+            if (event) event.stopPropagation();
 
-            const searchInput = document.getElementById('recipe-search-input');
-            if (searchInput) {
-                searchInput.addEventListener('input', (e) => {
-                    searchQuery = e.target.value.trim().toLowerCase();
-                    renderOwnedRecipes();
-                });
+            const user = window.GK.getCurrentUser();
+            if (!user) return;
+
+            if (!Array.isArray(user.favorites)) user.favorites = [];
+
+            const idx = user.favorites.indexOf(recipeId);
+            if (idx > -1) {
+                user.favorites.splice(idx, 1);
+                window.GK.showToast("Recette retirée de vos favoris.", "info");
+            } else {
+                user.favorites.push(recipeId);
+                window.GK.showToast("Recette ajoutée à vos favoris ! ❤️", "success");
+            }
+
+            saveUserData();
+            renderOwnedRecipes();
+
+            // Mettre à jour l'icône dans le modal si ouvert
+            if (activeSelectedRecipeId === recipeId) {
+                syncModalFavButton(recipeId);
+            }
+        };
+
+        function syncModalFavButton(recipeId) {
+            const user = window.GK.getCurrentUser();
+            const btn = document.getElementById('modal-fav-toggle-btn');
+            if (!btn || !user) return;
+
+            const isFav = (user.favorites || []).includes(recipeId);
+            if (isFav) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
             }
         }
 
         // Modal de détails
         function openRecipeDetailModal(recipeId) {
             const recipe = window.GK.RECIPES_DB.find(r => r.id === recipeId);
-            if (!recipe) return;
+            const user = window.GK.getCurrentUser();
+            if (!recipe || !user) return;
 
             activeSelectedRecipeId = recipe.id;
             const count = window.GK.getCardQuantity(recipe.id);
@@ -504,6 +781,10 @@
             document.getElementById('modal-calories').textContent = `${recipe.calories} kcal`;
             document.getElementById('modal-desc').textContent = recipe.description;
 
+            syncModalFavButton(recipe.id);
+            renderModalRecipeTags(recipe.id);
+            populateModalTagDropdown();
+
             // Ingrédients
             const ingList = document.getElementById('modal-ingredients-list');
             ingList.innerHTML = recipe.ingredients.map(ing => `<li><i class="fa-solid fa-check text-gold"></i> ${ing}</li>`).join('');
@@ -519,25 +800,114 @@
             document.getElementById('recipe-modal').style.display = 'flex';
         }
 
+        // Rendu des tags assignés au plat dans le modal
+        function renderModalRecipeTags(recipeId) {
+            const container = document.getElementById('modal-current-recipe-tags');
+            const user = window.GK.getCurrentUser();
+            if (!container || !user) return;
+
+            const assigned = (user.recipeTags && user.recipeTags[recipeId]) || [];
+
+            if (assigned.length === 0) {
+                container.innerHTML = `<span style="font-size: 0.78rem; color: #94a3b8; font-style: italic;">Aucune étiquette associée à ce plat.</span>`;
+                return;
+            }
+
+            container.innerHTML = assigned.map(tag => `
+                <span class="modal-tag-pill-removable">
+                    #${tag}
+                    <i class="fa-solid fa-xmark" title="Retirer l'étiquette" onclick="removeTagFromRecipe('${recipeId}', '${tag}')"></i>
+                </span>
+            `).join('');
+        }
+
+        function populateModalTagDropdown() {
+            const select = document.getElementById('modal-assign-tag-select');
+            const user = window.GK.getCurrentUser();
+            if (!select || !user) return;
+
+            const tags = user.customTags || [];
+            select.innerHTML = '<option value="">+ Ajouter une étiquette...</option>' + 
+                tags.map(t => `<option value="${t}">#${t}</option>`).join('');
+        }
+
+        function handleAssignTagToRecipe() {
+            const select = document.getElementById('modal-assign-tag-select');
+            const tag = select.value;
+            const user = window.GK.getCurrentUser();
+
+            if (!activeSelectedRecipeId || !tag || !user) return;
+
+            if (!user.recipeTags) user.recipeTags = {};
+            if (!Array.isArray(user.recipeTags[activeSelectedRecipeId])) {
+                user.recipeTags[activeSelectedRecipeId] = [];
+            }
+
+            if (!user.recipeTags[activeSelectedRecipeId].includes(tag)) {
+                user.recipeTags[activeSelectedRecipeId].push(tag);
+                saveUserData();
+                renderModalRecipeTags(activeSelectedRecipeId);
+                renderOwnedRecipes();
+                window.GK.showToast(`Étiquette #${tag} ajoutée à cette recette !`, "success");
+            } else {
+                window.GK.showToast("Cette recette possède déjà cette étiquette.", "warning");
+            }
+        }
+
+        window.removeTagFromRecipe = function(recipeId, tag) {
+            const user = window.GK.getCurrentUser();
+            if (!user || !user.recipeTags || !user.recipeTags[recipeId]) return;
+
+            user.recipeTags[recipeId] = user.recipeTags[recipeId].filter(t => t !== tag);
+            saveUserData();
+            renderModalRecipeTags(recipeId);
+            renderOwnedRecipes();
+            window.GK.showToast(`Étiquette #${tag} retirée.`, "info");
+        };
+
+        // Configuration des écouteurs
+        function initFiltersAndSearch() {
+            const chips = document.querySelectorAll('.rarity-filter-chips .filter-chip');
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    chips.forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    currentFilter = chip.getAttribute('data-filter');
+                    renderOwnedRecipes();
+                });
+            });
+
+            const searchInput = document.getElementById('recipe-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value.trim();
+                    renderOwnedRecipes();
+                });
+            }
+        }
+
         function setupModalListeners() {
             const modal = document.getElementById('recipe-modal');
             const closeBtn = document.getElementById('modal-close-btn');
             const tradeBtn = document.getElementById('modal-btn-trade');
+            const favToggleBtn = document.getElementById('modal-fav-toggle-btn');
 
-            if (closeBtn) {
-                closeBtn.addEventListener('click', () => {
-                    modal.style.display = 'none';
-                });
-            }
-
+            if (closeBtn) closeBtn.addEventListener('click', () => modal.style.display = 'none');
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) modal.style.display = 'none';
             });
 
+            if (favToggleBtn) {
+                favToggleBtn.addEventListener('click', () => {
+                    if (activeSelectedRecipeId) {
+                        toggleFavorite(null, activeSelectedRecipeId);
+                    }
+                });
+            }
+
             if (tradeBtn) {
                 tradeBtn.addEventListener('click', () => {
                     if (activeSelectedRecipeId) {
-                        // Redirection directe vers la page d'échange avec pré-sélection
                         window.location.href = `trade.html?offer=${activeSelectedRecipeId}`;
                     }
                 });
