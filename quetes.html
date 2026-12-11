@@ -3,218 +3,1257 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quêtes du Chef — Georgius Kitchen</title>
-    <!-- Google Fonts -->
+    <title>Georgius Kitchen - Quêtes & Hauts Faits</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css">
-</head>
-<body class="sidebar-layout">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #090d16;
+            --bg-surface: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --border-card: rgba(255, 255, 255, 0.08);
+            --gold: #f59e0b;
+            --gold-light: #fbbf24;
+            --gold-glow: rgba(245, 158, 11, 0.4);
+            --cyan: #06b6d4;
+            --cyan-glow: rgba(6, 182, 212, 0.35);
+            --purple: #a855f7;
+            --purple-glow: rgba(168, 85, 247, 0.35);
+            --green: #10b981;
+            --green-glow: rgba(16, 185, 129, 0.35);
+            --red: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
 
-    <!-- BARRE LATÉRALE PERMANENTE -->
-    <aside class="app-sidebar" id="main-sidebar">
-        <div class="sidebar-brand">
-            <div class="brand-icon">
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.05) 0%, transparent 60%);
+            background-attachment: fixed;
+            padding-bottom: 70px;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* NAVBAR */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(9, 13, 22, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-card);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-icon-wrap {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 0 20px var(--gold-glow);
+            animation: pulse-aura 3s infinite ease-in-out;
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #fff, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-item a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item.active a {
+            color: var(--gold-light);
+            background: rgba(245, 158, 11, 0.12);
+            border-color: rgba(245, 158, 11, 0.3);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
+        }
+
+        .user-hud {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .hud-stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 40px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-card);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .hud-stat.stamina { border-color: rgba(6, 182, 212, 0.4); }
+        .hud-stat.toques { border-color: rgba(245, 158, 11, 0.4); }
+
+        /* HERO HEADER */
+        .quests-header {
+            max-width: 1200px;
+            margin: 32px auto 20px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .quests-title-box h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 30%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quests-title-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        .reset-timer-badge {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 40px;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--cyan);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+        }
+
+        /* TABS */
+        .quests-tabs {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            padding: 0 20px;
+            display: flex;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-card);
+            padding-bottom: 14px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.05));
+            border-color: rgba(245, 158, 11, 0.4);
+            color: var(--gold-light);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+        }
+
+        .badge-count {
+            background: var(--gold);
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        /* MAIN CONTAINER */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* DAILY CHEST CARD */
+        .daily-chest-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: var(--radius-xl);
+            padding: 24px 30px;
+            margin-bottom: 28px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 28px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .daily-chest-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+            animation: rotate-aura 15s linear infinite;
+        }
+
+        .chest-icon-wrapper {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .chest-info h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chest-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 4px 0 14px;
+        }
+
+        .progress-bar-container {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            height: 12px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 450px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), #f97316);
+            border-radius: 20px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            max-width: 450px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* QUEST LIST */
+        .quest-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .quest-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+            backdrop-filter: blur(8px);
+        }
+
+        .quest-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        .quest-card.completed {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(30, 41, 59, 0.6));
+        }
+
+        .quest-card.claimed {
+            opacity: 0.6;
+            filter: grayscale(0.5);
+        }
+
+        .quest-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-md);
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--gold-light);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .quest-card.completed .quest-icon {
+            border-color: var(--green);
+            color: var(--green);
+            box-shadow: 0 0 15px var(--green-glow);
+        }
+
+        .quest-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .quest-header-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quest-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .quest-tag {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .quest-tag.daily { background: rgba(6, 182, 212, 0.15); color: var(--cyan); border: 1px solid rgba(6, 182, 212, 0.3); }
+        .quest-tag.achievement { background: rgba(168, 85, 247, 0.15); color: var(--purple); border: 1px solid rgba(168, 85, 247, 0.3); }
+        .quest-tag.culinary { background: rgba(245, 158, 11, 0.15); color: var(--gold-light); border: 1px solid rgba(245, 158, 11, 0.3); }
+
+        .quest-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .quest-rewards {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .reward-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .reward-pill.stamina { color: var(--cyan); }
+        .reward-pill.tickets { color: var(--purple); }
+
+        /* BUTTONS */
+        .btn-claim {
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .btn-claim.ready {
+            background: linear-gradient(135deg, var(--gold), #f97316);
+            color: #000;
+            box-shadow: 0 0 20px var(--gold-glow);
+            animation: pulse-btn 2s infinite ease-in-out;
+        }
+
+        .btn-claim.ready:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.7);
+        }
+
+        .btn-claim.ready:active {
+            transform: scale(0.97);
+        }
+
+        .btn-claim.in-progress {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            cursor: default;
+        }
+
+        .btn-claim.claimed {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--green);
+            cursor: default;
+        }
+
+        /* ACHIEVEMENTS STATS BANNER */
+        .achievements-summary {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.8));
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            border-radius: var(--radius-xl);
+            padding: 24px 30px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .ach-metric {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .ach-metric .metric-val {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ach-metric .metric-lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* TOAST ALERT */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            border-radius: var(--radius-md);
+            padding: 14px 20px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: slideInRight 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* KEYFRAMES */
+        @keyframes pulse-aura {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px var(--gold-glow)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 18px var(--gold-glow)); }
+        }
+
+        @keyframes pulse-btn {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 15px var(--gold-glow); }
+            50% { transform: scale(1.03); box-shadow: 0 0 25px rgba(245, 158, 11, 0.6); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes rotate-aura {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header { padding: 12px 16px; }
+            .nav-links { display: none; } /* Mobile bottom nav or dropdown handled in script */
+            .daily-chest-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 16px;
+            }
+            .chest-icon-wrapper { margin: 0 auto; }
+            .progress-bar-container, .progress-text { margin: 0 auto; }
+            .quest-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 14px;
+            }
+            .quest-icon { margin: 0 auto; }
+            .quest-header-row { justify-content: center; }
+            .quest-rewards { justify-content: center; }
+            .btn-claim { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="header">
+        <a href="index.html" class="logo-container">
+            <div class="logo-icon-wrap">
                 <i class="fa-solid fa-utensils"></i>
             </div>
-            <div class="brand-text">
-                <span class="brand-title">GEORGIUS</span>
-                <span class="brand-subtitle">KITCHEN GACHA</span>
+            <div class="logo-text">
+                <h1>GEORGIUS</h1>
+                <p>Kitchen Gacha</p>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html"><i class="fa-solid fa-compass"></i> Tirages</a></li>
+            <li class="nav-item"><a href="recettes.html"><i class="fa-solid fa-book-open"></i> Mes Recettes</a></li>
+            <li class="nav-item"><a href="encyclopedie.html"><i class="fa-solid fa-globe"></i> Encyclopédie</a></li>
+            <li class="nav-item"><a href="cuisine.html"><i class="fa-solid fa-fire-burner"></i> Cuisine</a></li>
+            <li class="nav-item"><a href="trade.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Marché</a></li>
+            <li class="nav-item"><a href="guilde.html"><i class="fa-solid fa-shield-halved"></i> Guilde</a></li>
+            <li class="nav-item active"><a href="quetes.html"><i class="fa-solid fa-scroll"></i> Quêtes</a></li>
+            <li class="nav-item"><a href="profil.html"><i class="fa-solid fa-user-astronaut"></i> Profil</a></li>
+        </ul>
+
+        <div class="user-hud">
+            <div class="hud-stat stamina" title="Endurance de cuisine">
+                <i class="fa-solid fa-bolt" style="color: var(--cyan);"></i>
+                <span id="nav-stamina-val">100/100</span>
+            </div>
+            <div class="hud-stat toques" title="Toques Royales">
+                <i class="fa-solid fa-coins" style="color: var(--gold-light);"></i>
+                <span id="nav-toques-val">0</span>
             </div>
         </div>
+    </header>
 
-        <nav class="sidebar-nav">
-            <a href="index.html" class="nav-link">
-                <i class="fa-solid fa-gem"></i>
-                <span>Tirages</span>
-            </a>
-            <a href="recettes.html" class="nav-link">
-                <i class="fa-solid fa-book-open"></i>
-                <span>Livre de Recettes</span>
-            </a>
-            <a href="cuisine.html" class="nav-link">
-                <i class="fa-solid fa-fire-burner"></i>
-                <span>La Cuisine</span>
-            </a>
-            <a href="quetes.html" class="nav-link active">
-                <i class="fa-solid fa-scroll"></i>
-                <span>Quêtes du Chef</span>
-                <span class="nav-badge" id="sidebar-quests-badge" style="display: none;">0</span>
-            </a>
-            <a href="profil.html" class="nav-link">
-                <i class="fa-solid fa-user-astronaut"></i>
-                <span>Profil</span>
-            </a>
-            <a href="parametres.html" class="nav-link">
-                <i class="fa-solid fa-gear"></i>
-                <span>Paramètres</span>
-            </a>
-        </nav>
-
-        <!-- MINI PROFIL JOUEUR (PERSISTANT) -->
-        <div class="sidebar-user-card" id="sidebar-user-card">
-            <div class="user-avatar-badge" id="sidebar-user-avatar">👨‍🍳</div>
-            <div class="user-info-badge">
-                <span class="user-name-text" id="sidebar-username">Chef Invité</span>
-                <span class="user-role-text" id="sidebar-user-title">Commis de Cuisine</span>
-                <div class="user-mini-currencies">
-                    <span title="Toques d'Or"><i class="fa-solid fa-crown text-gold"></i> <strong id="sidebar-toques-count">0</strong></span>
-                    <span title="Boosters disponibles"><i class="fa-solid fa-box-open text-cyan"></i> <strong id="sidebar-packs-count">10/10</strong></span>
-                </div>
-            </div>
-            <button class="user-logout-btn" id="logout-btn" title="Se déconnecter">
-                <i class="fa-solid fa-power-off"></i>
-            </button>
+    <!-- HEADER TITLE & RESET TIMER -->
+    <div class="quests-header">
+        <div class="quests-title-box">
+            <h2><i class="fa-solid fa-clipboard-list" style="color: var(--gold);"></i> Ordres de la Brigade</h2>
+            <p>Accomplissez vos missions pour obtenir des Toques Royales, recharger votre endurance et monter en grade.</p>
         </div>
-    </aside>
+        <div class="reset-timer-badge">
+            <i class="fa-regular fa-clock"></i>
+            <span>Réinitialisation dans : <strong id="reset-countdown">--:--:--</strong></span>
+        </div>
+    </div>
 
-    <!-- CONTENU PRINCIPAL -->
-    <main class="app-main-content">
+    <!-- TABS NAVIGATION -->
+    <div class="quests-tabs">
+        <button class="tab-btn active" id="tab-daily-btn" onclick="switchQuestsTab('daily')">
+            <i class="fa-solid fa-sun"></i> Quêtes Journalières
+            <span class="badge-count" id="daily-ready-count">0</span>
+        </button>
+        <button class="tab-btn" id="tab-achievements-btn" onclick="switchQuestsTab('achievements')">
+            <i class="fa-solid fa-trophy"></i> Hauts Faits du Chef
+            <span class="badge-count" id="achievements-ready-count">0</span>
+        </button>
+    </div>
 
-        <!-- HEADER DE PAGE -->
-        <header class="page-top-bar">
-            <div class="page-title-group">
-                <h1 class="page-heading"><i class="fa-solid fa-scroll text-gold"></i> Quêtes & Succès</h1>
-                <p class="page-subheading">Accomplissez les défis culinaires pour gagner des Toques d'Or et des Packs de cartes gratuits !</p>
+    <!-- MAIN QUESTS CONTAINER -->
+    <main class="main-container">
+
+        <!-- TAB 1: QUÊTES JOURNALIÈRES -->
+        <section id="tab-daily-content">
+            <!-- DAILY CHEST PROGRESS -->
+            <div class="daily-chest-card">
+                <div class="chest-icon-wrapper">
+                    <i class="fa-solid fa-box-open" style="color: var(--gold-light);"></i>
+                </div>
+                <div class="chest-info">
+                    <h3>Coffre Suprême du Chef <span id="chest-status-pill" class="quest-tag culinary">En cours</span></h3>
+                    <p>Complétez au moins 4 quêtes aujourd'hui pour ouvrir le grand coffre royal (500 Toques + 30 Endurance).</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="daily-chest-bar" style="width: 0%;"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="daily-chest-progress-lbl">0 / 5 Quêtes complétées</span>
+                        <span id="daily-chest-percent">0%</span>
+                    </div>
+                </div>
+                <div>
+                    <button id="btn-claim-chest" class="btn-claim in-progress" onclick="claimDailyChest()">
+                        <i class="fa-solid fa-lock"></i> Verrouillé
+                    </button>
+                </div>
             </div>
 
-            <div class="quick-currencies-bar">
-                <div class="currency-pill">
-                    <i class="fa-solid fa-crown text-gold"></i>
-                    <span>Toques :</span>
-                    <strong id="header-toques">0</strong>
-                </div>
-                <div class="currency-pill">
-                    <i class="fa-solid fa-box-open text-cyan"></i>
-                    <span>Packs :</span>
-                    <strong id="header-packs">10/10</strong>
-                </div>
-            </div>
-        </header>
-
-        <!-- TABLEAU DE BORD DES QUÊTES (HERO STATS) -->
-        <section class="quests-dashboard-card mb-4">
-            <div class="quests-overview-grid">
-                
-                <div class="quest-stat-box">
-                    <div class="stat-icon-wrapper gold-glow">
-                        <i class="fa-solid fa-trophy"></i>
-                    </div>
-                    <div class="stat-text-meta">
-                        <span class="stat-number" id="quests-completed-count">0 / 7</span>
-                        <span class="stat-label">Quêtes Accomplies</span>
-                    </div>
-                </div>
-
-                <div class="quest-stat-box">
-                    <div class="stat-icon-wrapper cyan-glow">
-                        <i class="fa-solid fa-coins"></i>
-                    </div>
-                    <div class="stat-text-meta">
-                        <span class="stat-number" id="quests-earned-toques">0 ⭐</span>
-                        <span class="stat-label">Toques Récoltées</span>
-                    </div>
-                </div>
-
-                <div class="quest-stat-box">
-                    <div class="stat-icon-wrapper purple-glow">
-                        <i class="fa-solid fa-boxes-stacked"></i>
-                    </div>
-                    <div class="stat-text-meta">
-                        <span class="stat-number" id="quests-earned-packs">0 📦</span>
-                        <span class="stat-label">Packs Obtenus</span>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Jauge de progression globale -->
-            <div class="global-quest-progress-bar-wrap mt-3">
-                <div class="progress-info-line">
-                    <span>Progression du Carnet de Quêtes</span>
-                    <strong id="global-quest-pct">0%</strong>
-                </div>
-                <div class="progress-track">
-                    <div class="progress-fill" id="global-quest-fill" style="width: 0%;"></div>
-                </div>
+            <!-- DAILY QUESTS LIST -->
+            <div class="quest-grid" id="daily-quests-grid">
+                <!-- Injected via JavaScript -->
             </div>
         </section>
 
-        <!-- FILTRES DES QUÊTES -->
-        <section class="quests-filters-toolbar mb-3">
-            <div class="quest-filter-tabs">
-                <button class="filter-chip active" data-quest-filter="all">
-                    <i class="fa-solid fa-list-check"></i> Toutes les quêtes
-                </button>
-                <button class="filter-chip" data-quest-filter="in_progress">
-                    <i class="fa-solid fa-hourglass-half"></i> En cours
-                </button>
-                <button class="filter-chip" data-quest-filter="claimable">
-                    <i class="fa-solid fa-gift"></i> À récupérer <span class="claimable-badge-pill" id="claimable-count-badge" style="display:none;">0</span>
-                </button>
-                <button class="filter-chip" data-quest-filter="completed">
-                    <i class="fa-solid fa-circle-check"></i> Terminées
-                </button>
+        <!-- TAB 2: HAUTS FAITS & SUCCÈS -->
+        <section id="tab-achievements-content" style="display: none;">
+            <!-- ACHIEVEMENTS STATS -->
+            <div class="achievements-summary">
+                <div class="ach-metric">
+                    <span class="metric-val" id="ach-total-completed">0 / 8</span>
+                    <span class="metric-lbl">Hauts Faits Débloqués</span>
+                </div>
+                <div class="ach-metric">
+                    <span class="metric-val" id="ach-total-toques-earned">0 <i class="fa-solid fa-coins" style="font-size: 1.2rem; color: var(--gold-light);"></i></span>
+                    <span class="metric-lbl">Toques Gagnées via Succès</span>
+                </div>
+                <div class="ach-metric">
+                    <span class="metric-val" id="ach-completion-rate">0%</span>
+                    <span class="metric-lbl">Taux d'Achèvement Global</span>
+                </div>
             </div>
-        </section>
 
-        <!-- GRILLE DYNAMIQUE DES QUÊTES -->
-        <section class="quests-grid" id="quests-container">
-            <!-- Rendu dynamique généré via script.js -->
-            <div class="empty-state-card">
-                <i class="fa-solid fa-spinner fa-spin fa-2x text-gold"></i>
-                <p>Chargement des quêtes du chef...</p>
-            </div>
-        </section>
-
-        <!-- SECTION CONSEILS DU CHEF -->
-        <section class="chef-advice-card mt-4">
-            <div class="advice-header">
-                <i class="fa-solid fa-lightbulb text-gold"></i>
-                <h3>Astuces de Maître Georgius</h3>
-            </div>
-            <div class="advice-grid">
-                <div class="advice-item">
-                    <strong>📦 Régénération d'Énergie</strong>
-                    <p>Votre réserve de boosters se recharge de 1 pack (5 cartes) toutes les 10 minutes jusqu'à un maximum de 10 packs.</p>
-                </div>
-                <div class="advice-item">
-                    <strong>⭐ Quêtes & Toques</strong>
-                    <p>Récupérer vos récompenses de quêtes vous permet d'accumuler des Toques d'Or nécessaires pour cuisiner des recettes rares.</p>
-                </div>
-                <div class="advice-item">
-                    <strong>👑 Système Pity Garanti</strong>
-                    <p>Tirez sans crainte : la Pity Légendaire (40) et Mythique (120) vous garantissent des chefs-d'œuvre à coup sûr !</p>
-                </div>
+            <!-- ACHIEVEMENTS LIST -->
+            <div class="quest-grid" id="achievements-grid">
+                <!-- Injected via JavaScript -->
             </div>
         </section>
 
     </main>
 
-    <!-- TOAST CONTAINER -->
-    <div id="toast-container" class="toast-container"></div>
+    <!-- TOAST ALERTS CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
 
     <!-- SCRIPTS -->
     <script src="script.js"></script>
     <script>
-        // Synchronisation des filtres d'onglets de quêtes
-        document.addEventListener('DOMContentLoaded', () => {
-            const filterBtns = document.querySelectorAll('[data-quest-filter]');
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    const filter = btn.getAttribute('data-quest-filter');
-                    
-                    if (typeof window.filterQuestsView === 'function') {
-                        window.filterQuestsView(filter);
-                    }
-                });
+        // CONFIGURATION DES QUÊTES JOURNALIÈRES
+        const DAILY_QUESTS_DEF = [
+            {
+                id: 'dq_pull',
+                title: 'Premier Service au Comptoir',
+                desc: 'Effectuez au moins 1 tirage sur la bannière Mondiale, Pays ou Guilde.',
+                icon: 'fa-ticket',
+                tag: 'Gacha',
+                rewardToques: 150,
+                rewardStamina: 10,
+                target: 1,
+                checkProgress: (user) => (user.dailyStats?.pullsToday || 0)
+            },
+            {
+                id: 'dq_cook',
+                title: 'Coup de Feu aux Fourneaux',
+                desc: 'Préparez au moins 1 plat dans l’atelier de Cuisine.',
+                icon: 'fa-fire-burner',
+                tag: 'Cuisine',
+                rewardToques: 200,
+                rewardStamina: 0,
+                target: 1,
+                checkProgress: (user) => (user.dailyStats?.cookedToday || 0)
+            },
+            {
+                id: 'dq_perfect',
+                title: 'Chef Perfectionniste',
+                desc: 'Réalisez une cuisson en Zone Parfaite (100 pts) dans la Cuisine.',
+                icon: 'fa-bullseye',
+                tag: 'Précision',
+                rewardToques: 250,
+                rewardStamina: 15,
+                target: 1,
+                checkProgress: (user) => (user.dailyStats?.perfectToday || 0)
+            },
+            {
+                id: 'dq_market',
+                title: 'Visite chez les Marchands',
+                desc: 'Explorez le Marché P2P ou consultez les propositions d’échange.',
+                icon: 'fa-handshake',
+                tag: 'Commerce',
+                rewardToques: 120,
+                rewardStamina: 5,
+                target: 1,
+                checkProgress: (user) => (user.dailyStats?.visitedMarketToday ? 1 : 0)
+            },
+            {
+                id: 'dq_guild',
+                title: 'Esprit de Brigade',
+                desc: 'Faites un don de Toques à votre Guilde ou appartenez à une Guilde active.',
+                icon: 'fa-shield-halved',
+                tag: 'Guilde',
+                rewardToques: 250,
+                rewardStamina: 10,
+                target: 1,
+                checkProgress: (user) => (user.dailyStats?.guildDonatedToday || user.guildId ? 1 : 0)
+            }
+        ];
+
+        // CONFIGURATION DES HAUTS FAITS PERMANENTS
+        const ACHIEVEMENTS_DEF = [
+            {
+                id: 'ach_recipes_5',
+                title: 'Gourmet en Herbe',
+                desc: 'Possédez au moins 5 recettes culinaires uniques dans votre inventaire.',
+                icon: 'fa-book-bookmark',
+                tag: 'Collection',
+                rewardToques: 500,
+                target: 5,
+                checkProgress: (user) => Object.keys(user.inventory || {}).length
+            },
+            {
+                id: 'ach_recipes_15',
+                title: 'Chef Étoilé du Guide',
+                desc: 'Possédez au moins 15 recettes culinaires différentes dans votre collection.',
+                icon: 'fa-award',
+                tag: 'Collection',
+                rewardToques: 1500,
+                target: 15,
+                checkProgress: (user) => Object.keys(user.inventory || {}).length
+            },
+            {
+                id: 'ach_recipes_30',
+                title: 'Encyclopédiste Suprême',
+                desc: 'Complétez la collection entière des 30 recettes du monde.',
+                icon: 'fa-earth-americas',
+                tag: 'Maîtrise',
+                rewardToques: 5000,
+                target: 30,
+                checkProgress: (user) => Object.keys(user.inventory || {}).length
+            },
+            {
+                id: 'ach_mythic_1',
+                title: 'Légende Gastronomique',
+                desc: 'Décrochez au moins 1 recette de rareté Mythique (Rossini, Wagyu, etc.).',
+                icon: 'fa-crown',
+                tag: 'Prestige',
+                rewardToques: 3000,
+                target: 1,
+                checkProgress: (user) => {
+                    const mythics = ['c6', 'c12', 'c18', 'c24', 'c30'];
+                    return mythics.some(id => (user.inventory || {})[id] > 0) ? 1 : 0;
+                }
+            },
+            {
+                id: 'ach_cook_10',
+                title: 'Chef de Brigade',
+                desc: 'Cuisinez 10 plats au total dans votre atelier.',
+                icon: 'fa-utensils',
+                tag: 'Cuisine',
+                rewardToques: 1000,
+                target: 10,
+                checkProgress: (user) => (user.stats?.totalCooked || 0)
+            },
+            {
+                id: 'ach_perfect_5',
+                title: 'Maître du Feu Parfait',
+                desc: 'Obtenez 5 cuissons en Zone Parfaite (score 100 pts).',
+                icon: 'fa-fire-flame-curved',
+                tag: 'Précision',
+                rewardToques: 1500,
+                target: 5,
+                checkProgress: (user) => (user.stats?.perfectCooks || 0)
+            },
+            {
+                id: 'ach_toques_10000',
+                title: 'Trésorier de la Haute Cuisine',
+                desc: 'Atteignez un solde de 10 000 Toques Royales.',
+                icon: 'fa-coins',
+                tag: 'Économie',
+                rewardToques: 2000,
+                target: 10000,
+                checkProgress: (user) => (user.toques || 0)
+            },
+            {
+                id: 'ach_guild_join',
+                title: 'Fidèle à la Bannière',
+                desc: 'Fondez ou rejoignez une Guilde Culinaire.',
+                icon: 'fa-people-group',
+                tag: 'Social',
+                rewardToques: 800,
+                target: 1,
+                checkProgress: (user) => (user.guildId ? 1 : 0)
+            }
+        ];
+
+        // GESTION DU RECOUVREMENT QUOTIDIEN
+        function getTodayDateString() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function ensureDailyState(user) {
+            const today = getTodayDateString();
+            if (!user.dailyQuests || user.dailyQuests.date !== today) {
+                user.dailyQuests = {
+                    date: today,
+                    claimed: {},
+                    chestClaimed: false
+                };
+                user.dailyStats = {
+                    pullsToday: 0,
+                    cookedToday: 0,
+                    perfectToday: 0,
+                    visitedMarketToday: false,
+                    guildDonatedToday: false
+                };
+            }
+            if (!user.claimedAchievements) {
+                user.claimedAchievements = {};
+            }
+            if (!user.stats) {
+                user.stats = {
+                    totalCooked: user.cookedDishesCount || 0,
+                    perfectCooks: 0
+                };
+            }
+            return user;
+        }
+
+        // COMPTE À REBOURS DU RESET DE MINUIT
+        function updateResetCountdown() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+
+            const diff = tomorrow - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            const timerEl = document.getElementById('reset-countdown');
+            if (timerEl) {
+                timerEl.textContent = `${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
+            }
+        }
+        setInterval(updateResetCountdown, 1000);
+        updateResetCountdown();
+
+        // CHANGEMENT D'ONGLET
+        function switchQuestsTab(tab) {
+            const dailyBtn = document.getElementById('tab-daily-btn');
+            const achBtn = document.getElementById('tab-achievements-btn');
+            const dailyContent = document.getElementById('tab-daily-content');
+            const achContent = document.getElementById('tab-achievements-content');
+
+            if (tab === 'daily') {
+                dailyBtn.classList.add('active');
+                achBtn.classList.remove('active');
+                dailyContent.style.display = 'block';
+                achContent.style.display = 'none';
+            } else {
+                dailyBtn.classList.remove('active');
+                achBtn.classList.add('active');
+                dailyContent.style.display = 'none';
+                achContent.style.display = 'block';
+            }
+        }
+
+        // NOTIFICATION TOAST
+        function showToast(message, icon = 'fa-check-circle', color = 'var(--gold-light)') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fa-solid ${icon}" style="color: ${color}; font-size: 1.2rem;"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // RENDU DE LA PAGE
+        function renderQuestsPage() {
+            let user = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+            if (!user) {
+                user = {
+                    username: 'Chef Invité',
+                    toques: 1000,
+                    stamina: 100,
+                    maxStamina: 100,
+                    inventory: {},
+                    dailyQuests: { date: getTodayDateString(), claimed: {}, chestClaimed: false },
+                    claimedAchievements: {},
+                    dailyStats: { pullsToday: 0, cookedToday: 0, perfectToday: 0, visitedMarketToday: false, guildDonatedToday: false },
+                    stats: { totalCooked: 0, perfectCooks: 0 }
+                };
+            }
+
+            user = ensureDailyState(user);
+
+            // Mettre à jour HUD
+            if (typeof updateHeaderStats === 'function') {
+                updateHeaderStats(user);
+            } else {
+                const navToques = document.getElementById('nav-toques-val');
+                const navStam = document.getElementById('nav-stamina-val');
+                if (navToques) navToques.textContent = (user.toques || 0).toLocaleString();
+                if (navStam) navStam.textContent = `${user.stamina || 0}/${user.maxStamina || 100}`;
+            }
+
+            // RENDU DES QUÊTES JOURNALIÈRES
+            const dailyGrid = document.getElementById('daily-quests-grid');
+            dailyGrid.innerHTML = '';
+
+            let dailyCompletedCount = 0;
+            let dailyClaimableCount = 0;
+
+            DAILY_QUESTS_DEF.forEach(q => {
+                const currentVal = Math.min(q.checkProgress(user), q.target);
+                const isDone = currentVal >= q.target;
+                const isClaimed = !!user.dailyQuests.claimed[q.id];
+
+                if (isDone) dailyCompletedCount++;
+                if (isDone && !isClaimed) dailyClaimableCount++;
+
+                const card = document.createElement('div');
+                card.className = `quest-card ${isClaimed ? 'claimed' : (isDone ? 'completed' : '')}`;
+
+                let btnHtml = '';
+                if (isClaimed) {
+                    btnHtml = `<button class="btn-claim claimed"><i class="fa-solid fa-check"></i> Récupéré</button>`;
+                } else if (isDone) {
+                    btnHtml = `<button class="btn-claim ready" onclick="claimDailyQuest('${q.id}')"><i class="fa-solid fa-gift"></i> Réclamer</button>`;
+                } else {
+                    btnHtml = `<button class="btn-claim in-progress"><i class="fa-solid fa-hourglass-half"></i> ${currentVal}/${q.target}</button>`;
+                }
+
+                card.innerHTML = `
+                    <div class="quest-icon">
+                        <i class="fa-solid ${q.icon}"></i>
+                    </div>
+                    <div class="quest-details">
+                        <div class="quest-header-row">
+                            <span class="quest-title">${q.title}</span>
+                            <span class="quest-tag daily">${q.tag}</span>
+                        </div>
+                        <p class="quest-desc">${q.desc}</p>
+                        <div class="quest-rewards">
+                            <span class="reward-pill"><i class="fa-solid fa-coins"></i> +${q.rewardToques}</span>
+                            ${q.rewardStamina > 0 ? `<span class="reward-pill stamina"><i class="fa-solid fa-bolt"></i> +${q.rewardStamina} Stamina</span>` : ''}
+                        </div>
+                    </div>
+                    <div>
+                        ${btnHtml}
+                    </div>
+                `;
+                dailyGrid.appendChild(card);
             });
+
+            // GESTION DU COFFRE JOURNALIER
+            const chestFillPercent = Math.min(Math.round((dailyCompletedCount / 4) * 100), 100);
+            const chestBar = document.getElementById('daily-chest-bar');
+            const chestProgLbl = document.getElementById('daily-chest-progress-lbl');
+            const chestPct = document.getElementById('daily-chest-percent');
+            const chestBtn = document.getElementById('btn-claim-chest');
+            const chestStatusPill = document.getElementById('chest-status-pill');
+
+            if (chestBar) chestBar.style.width = `${chestFillPercent}%`;
+            if (chestProgLbl) chestProgLbl.textContent = `${dailyCompletedCount} / 5 Quêtes complétées (Objectif: 4)`;
+            if (chestPct) chestPct.textContent = `${chestFillPercent}%`;
+
+            if (user.dailyQuests.chestClaimed) {
+                chestBtn.className = 'btn-claim claimed';
+                chestBtn.innerHTML = '<i class="fa-solid fa-check-double"></i> Coffre Ouvert';
+                chestBtn.disabled = true;
+                chestStatusPill.textContent = 'Récupéré';
+                chestStatusPill.style.background = 'rgba(16, 185, 129, 0.2)';
+                chestStatusPill.style.color = 'var(--green)';
+            } else if (dailyCompletedCount >= 4) {
+                chestBtn.className = 'btn-claim ready';
+                chestBtn.innerHTML = '<i class="fa-solid fa-key"></i> Ouvrir le Coffre !';
+                chestBtn.disabled = false;
+                chestStatusPill.textContent = 'Prêt !';
+                chestStatusPill.style.background = 'rgba(245, 158, 11, 0.3)';
+                chestStatusPill.style.color = 'var(--gold-light)';
+            } else {
+                chestBtn.className = 'btn-claim in-progress';
+                chestBtn.innerHTML = `<i class="fa-solid fa-lock"></i> ${dailyCompletedCount}/4 Requis`;
+                chestBtn.disabled = true;
+                chestStatusPill.textContent = 'En cours';
+            }
+
+            document.getElementById('daily-ready-count').textContent = dailyClaimableCount;
+
+            // RENDU DES HAUTS FAITS
+            const achGrid = document.getElementById('achievements-grid');
+            achGrid.innerHTML = '';
+
+            let achCompletedTotal = 0;
+            let achClaimableCount = 0;
+            let totalAchToquesEarned = 0;
+
+            ACHIEVEMENTS_DEF.forEach(ach => {
+                const currentVal = ach.checkProgress(user);
+                const isDone = currentVal >= ach.target;
+                const isClaimed = !!user.claimedAchievements[ach.id];
+
+                if (isClaimed) totalAchToquesEarned += ach.rewardToques;
+                if (isDone) achCompletedTotal++;
+                if (isDone && !isClaimed) achClaimableCount++;
+
+                const achCard = document.createElement('div');
+                achCard.className = `quest-card ${isClaimed ? 'claimed' : (isDone ? 'completed' : '')}`;
+
+                let btnHtml = '';
+                if (isClaimed) {
+                    btnHtml = `<button class="btn-claim claimed"><i class="fa-solid fa-check"></i> Validé</button>`;
+                } else if (isDone) {
+                    btnHtml = `<button class="btn-claim ready" onclick="claimAchievement('${ach.id}')"><i class="fa-solid fa-trophy"></i> Réclamer</button>`;
+                } else {
+                    btnHtml = `<button class="btn-claim in-progress"><i class="fa-solid fa-bars-progress"></i> ${currentVal}/${ach.target}</button>`;
+                }
+
+                achCard.innerHTML = `
+                    <div class="quest-icon">
+                        <i class="fa-solid ${ach.icon}"></i>
+                    </div>
+                    <div class="quest-details">
+                        <div class="quest-header-row">
+                            <span class="quest-title">${ach.title}</span>
+                            <span class="quest-tag achievement">${ach.tag}</span>
+                        </div>
+                        <p class="quest-desc">${ach.desc}</p>
+                        <div class="quest-rewards">
+                            <span class="reward-pill"><i class="fa-solid fa-coins"></i> +${ach.rewardToques} Toques</span>
+                        </div>
+                    </div>
+                    <div>
+                        ${btnHtml}
+                    </div>
+                `;
+                achGrid.appendChild(achCard);
+            });
+
+            // Metriques Hauts Faits
+            document.getElementById('ach-total-completed').textContent = `${achCompletedTotal} / ${ACHIEVEMENTS_DEF.length}`;
+            document.getElementById('ach-total-toques-earned').innerHTML = `${totalAchToquesEarned.toLocaleString()} <i class="fa-solid fa-coins" style="font-size: 1.2rem; color: var(--gold-light);"></i>`;
+            document.getElementById('ach-completion-rate').textContent = `${Math.round((achCompletedTotal / ACHIEVEMENTS_DEF.length) * 100)}%`;
+            document.getElementById('achievements-ready-count').textContent = achClaimableCount;
+        }
+
+        // ACTION: RÉCLAMER QUÊTE JOURNALIÈRE
+        function claimDailyQuest(questId) {
+            let user = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+            if (!user) return;
+            user = ensureDailyState(user);
+
+            const quest = DAILY_QUESTS_DEF.find(q => q.id === questId);
+            if (!quest) return;
+
+            if (user.dailyQuests.claimed[questId]) {
+                showToast("Quête déjà récupérée aujourd'hui !", "fa-circle-exclamation", "var(--red)");
+                return;
+            }
+
+            const current = quest.checkProgress(user);
+            if (current < quest.target) {
+                showToast("Objectif de la mission non atteint !", "fa-triangle-exclamation", "var(--gold)");
+                return;
+            }
+
+            // Donner récompenses
+            user.dailyQuests.claimed[questId] = true;
+            user.toques = (user.toques || 0) + quest.rewardToques;
+            if (quest.rewardStamina > 0) {
+                user.stamina = Math.min((user.stamina || 0) + quest.rewardStamina, user.maxStamina || 100);
+            }
+
+            if (typeof saveCurrentUser === 'function') {
+                saveCurrentUser(user);
+            }
+
+            showToast(`Mission accomplie : +${quest.rewardToques} Toques ${quest.rewardStamina > 0 ? `& +${quest.rewardStamina} ⚡` : ''} !`, "fa-gift");
+            renderQuestsPage();
+        }
+
+        // ACTION: RÉCLAMER COFFRE JOURNALIER
+        function claimDailyChest() {
+            let user = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+            if (!user) return;
+            user = ensureDailyState(user);
+
+            if (user.dailyQuests.chestClaimed) {
+                showToast("Vous avez déjà ouvert ce coffre aujourd'hui !", "fa-circle-exclamation", "var(--red)");
+                return;
+            }
+
+            let completedCount = 0;
+            DAILY_QUESTS_DEF.forEach(q => {
+                if (q.checkProgress(user) >= q.target) completedCount++;
+            });
+
+            if (completedCount < 4) {
+                showToast("Complétez au moins 4 quêtes pour ouvrir le coffre !", "fa-lock", "var(--gold)");
+                return;
+            }
+
+            user.dailyQuests.chestClaimed = true;
+            user.toques = (user.toques || 0) + 500;
+            user.stamina = Math.min((user.stamina || 0) + 30, user.maxStamina || 100);
+
+            if (typeof saveCurrentUser === 'function') {
+                saveCurrentUser(user);
+            }
+
+            showToast("🎁 Grand Coffre Ouvert ! +500 Toques Royales et +30 Endurance !", "fa-champagne-glasses", "var(--gold-light)");
+            renderQuestsPage();
+        }
+
+        // ACTION: RÉCLAMER HAUT FAIT
+        function claimAchievement(achId) {
+            let user = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+            if (!user) return;
+            user = ensureDailyState(user);
+
+            const ach = ACHIEVEMENTS_DEF.find(a => a.id === achId);
+            if (!ach) return;
+
+            if (user.claimedAchievements[achId]) {
+                showToast("Haut fait déjà réclamé !", "fa-circle-exclamation", "var(--red)");
+                return;
+            }
+
+            const current = ach.checkProgress(user);
+            if (current < ach.target) {
+                showToast("Conditions du haut fait non remplies !", "fa-triangle-exclamation", "var(--gold)");
+                return;
+            }
+
+            user.claimedAchievements[achId] = true;
+            user.toques = (user.toques || 0) + ach.rewardToques;
+
+            if (typeof saveCurrentUser === 'function') {
+                saveCurrentUser(user);
+            }
+
+            showToast(`🏆 Haut Fait validé : ${ach.title} (+${ach.rewardToques} Toques) !`, "fa-trophy", "var(--purple)");
+            renderQuestsPage();
+        }
+
+        // INITIALISATION
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuestsPage();
         });
     </script>
 </body>
