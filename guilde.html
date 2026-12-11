@@ -3,779 +3,838 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guilde Gastronomique — Georgius Kitchen</title>
-    <!-- Google Fonts -->
+    <title>Guilde & Clan - Georgius Kitchen</title>
+    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        /* Styles spécifiques au Système de Guilde */
+        /* STYLES SPÉCIFIQUES À LA GUILDE & L'ARBRE TECHNOLOGIQUE */
         .guild-hero-banner {
-            background: linear-gradient(135deg, rgba(30, 27, 75, 0.9), rgba(15, 23, 42, 0.95));
-            border: 1px solid rgba(168, 85, 247, 0.3);
-            border-radius: 18px;
-            padding: 24px 30px;
+            background: linear-gradient(135deg, rgba(30, 16, 45, 0.85) 0%, rgba(14, 16, 26, 0.95) 100%);
+            border: 1px solid rgba(186, 104, 200, 0.4);
+            border-radius: var(--radius-xl);
+            padding: 32px 36px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            margin-bottom: 24px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(186, 104, 200, 0.15);
             flex-wrap: wrap;
             gap: 20px;
-            box-shadow: 0 10px 35px rgba(168, 85, 247, 0.15);
             position: relative;
             overflow: hidden;
         }
 
-        .guild-hero-banner::before {
-            content: '';
+        .guild-hero-banner::after {
+            content: '🛡️';
             position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(168, 85, 247, 0.25), transparent 70%);
+            right: -20px;
+            bottom: -30px;
+            font-size: 160px;
+            opacity: 0.05;
             pointer-events: none;
         }
 
-        .guild-badge-tag {
-            background: rgba(168, 85, 247, 0.25);
-            border: 1px solid #c084fc;
-            color: #e9d5ff;
-            font-size: 1.1rem;
-            font-weight: 900;
-            padding: 4px 12px;
-            border-radius: 8px;
-            letter-spacing: 1px;
-            font-family: 'Cinzel', serif;
+        .guild-badge-emblem {
+            font-size: 52px;
+            background: rgba(186, 104, 200, 0.15);
+            border: 2px solid var(--mythic-color);
+            border-radius: 20px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 25px var(--mythic-glow);
+            animation: floatIcon 3.5s ease-in-out infinite;
         }
 
-        .guild-name-title {
-            font-size: 1.8rem;
-            font-family: 'Cinzel', serif;
+        .guild-title-info h2 {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 900;
             color: #fff;
-            margin: 4px 0;
+            letter-spacing: 1.5px;
             display: flex;
             align-items: center;
             gap: 12px;
+        }
+
+        .guild-tag-badge {
+            font-size: 13px;
+            padding: 3px 10px;
+            background: rgba(255, 179, 0, 0.15);
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-weight: 800;
+        }
+
+        .guild-subtitle-stats {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
             flex-wrap: wrap;
         }
 
-        /* Coffre commun */
-        .guild-vault-card {
-            background: rgba(10, 14, 23, 0.85);
-            border: 1px solid rgba(255, 184, 0, 0.35);
-            border-radius: 14px;
-            padding: 16px 22px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
+        .guild-subtitle-stats span strong {
+            color: #fff;
         }
 
-        .vault-balance-group strong {
-            font-size: 1.6rem;
-            font-family: 'Outfit', sans-serif;
-            color: #ffb800;
-            display: block;
-        }
-
-        .vault-balance-group span {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            color: #94a3b8;
-            letter-spacing: 0.5px;
-        }
-
-        /* Upgrade Tree (Arbre d'Améliorations) */
-        .tree-section-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin: 28px 0 16px 0;
-        }
-
-        .tree-grid {
+        /* Widgets du Clan (Trésorerie et Actions) */
+        .guild-metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 24px;
+            margin-bottom: 24px;
         }
 
-        .tree-node-card {
-            background: rgba(17, 24, 39, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 20px;
+        .guild-panel-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-            transition: all 0.25s ease;
+            gap: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
         }
 
-        .tree-node-card.unlocked {
-            border-color: rgba(255, 184, 0, 0.5);
-            background: linear-gradient(135deg, rgba(26, 32, 53, 0.95), rgba(15, 23, 42, 0.9));
-        }
-
-        .tree-node-card.maxed {
-            border-color: #10b981;
-        }
-
-        .tree-node-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 12px;
+        .panel-box-header {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 12px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 12px;
         }
 
-        .tree-node-title {
-            font-size: 1.1rem;
-            font-weight: 700;
+        .panel-box-header h3 {
+            font-family: var(--font-heading);
+            font-size: 17px;
             color: #fff;
-            margin-bottom: 6px;
-        }
-
-        .tree-node-desc {
-            font-size: 0.82rem;
-            color: #94a3b8;
-            line-height: 1.4;
-            margin-bottom: 16px;
-            min-height: 48px;
-        }
-
-        .tree-node-progress-info {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: #cbd5e1;
-            margin-bottom: 8px;
+            gap: 8px;
         }
 
-        .btn-upgrade-node {
-            width: 100%;
+        /* Banque de Guilde */
+        .bank-vault-display {
+            background: rgba(10, 11, 16, 0.7);
+            border: 1px solid rgba(255, 179, 0, 0.3);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .vault-amount {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--primary-gold);
+            text-shadow: 0 0 15px var(--primary-gold-glow);
+            font-family: var(--font-heading);
+        }
+
+        .vault-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .donate-buttons-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .btn-donate {
+            background: rgba(255, 179, 0, 0.1);
+            border: 1px solid rgba(255, 179, 0, 0.35);
+            color: #fff;
             padding: 10px;
-            border-radius: 8px;
-            font-weight: 800;
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.85rem;
-            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 13px;
             cursor: pointer;
+            transition: var(--transition-fast);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-            background: linear-gradient(135deg, #ffb800, #f59e0b);
-            color: #0b0f19;
+            gap: 6px;
         }
 
-        .btn-upgrade-node:hover:not(:disabled) {
+        .btn-donate:hover {
+            background: var(--primary-gold);
+            color: #000;
+            box-shadow: 0 0 15px var(--primary-gold-glow);
             transform: translateY(-2px);
-            box-shadow: 0 4px 16px rgba(255, 184, 0, 0.4);
         }
 
-        .btn-upgrade-node:disabled {
-            background: rgba(255, 255, 255, 0.08);
-            color: #64748b;
+        /* ARBRE TECHNOLOGIQUE (UPGRADE TREE) */
+        .upgrades-tree-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .upgrade-tree-node {
+            background: rgba(10, 11, 16, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            transition: var(--transition-fast);
+        }
+
+        .upgrade-tree-node:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(15, 17, 26, 0.8);
+        }
+
+        .upgrade-tree-node.is-unlocked {
+            border-color: rgba(0, 230, 118, 0.4);
+            background: linear-gradient(90deg, rgba(0, 200, 83, 0.08) 0%, transparent 100%);
+        }
+
+        .node-icon-box {
+            font-size: 26px;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .node-info-text {
+            flex: 1;
+        }
+
+        .node-info-text strong {
+            font-size: 14px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .node-info-text p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .btn-research-upgrade {
+            background: linear-gradient(135deg, #ab47bc, #8e24aa);
+            color: #fff;
+            border: 1px solid #ce93d8;
+            padding: 9px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .btn-research-upgrade:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px var(--mythic-glow);
+        }
+
+        .btn-research-upgrade:disabled {
+            opacity: 0.5;
             cursor: not-allowed;
-            border: 1px dashed rgba(255, 255, 255, 0.15);
+            filter: grayscale(0.8);
         }
 
-        /* Liste des membres */
-        .members-table-wrap {
-            background: rgba(17, 24, 39, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            overflow: hidden;
-            margin-top: 15px;
+        .unlocked-pill-status {
+            background: rgba(0, 200, 83, 0.15);
+            border: 1px solid #00e676;
+            color: #00e676;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* MEMBRES DU CLAN (ROSTER) */
+        .members-table-container {
+            width: 100%;
+            overflow-x: auto;
         }
 
         .members-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.88rem;
+            font-size: 13px;
+        }
+
+        .members-table th, .members-table td {
+            padding: 12px 14px;
             text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .members-table th {
-            background: rgba(10, 14, 23, 0.9);
-            padding: 14px 18px;
-            color: #94a3b8;
-            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .member-role-badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 4px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .members-table td {
-            padding: 14px 18px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            color: #e2e8f0;
+        .role-leader { background: rgba(255, 179, 0, 0.2); color: var(--primary-gold); border: 1px solid var(--primary-gold); }
+        .role-officer { background: rgba(79, 195, 247, 0.2); color: var(--rare-color); border: 1px solid var(--rare-color); }
+        .role-member { background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+        /* ÉCRAN POUR JOUEURS SANS GUILDE */
+        .no-guild-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
 
-        .members-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        /* Onglets pour non-membres */
-        .guild-discovery-grid {
+        .guilds-search-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 20px;
         }
 
-        .guild-discovery-card {
-            background: rgba(17, 24, 39, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
+        .guild-browse-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
             padding: 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 14px;
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            transition: var(--transition-smooth);
         }
 
-        .guild-discovery-card:hover {
-            border-color: rgba(168, 85, 247, 0.4);
-            transform: translateY(-3px);
+        .guild-browse-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
         }
 
-        .guild-create-form {
-            background: rgba(17, 24, 39, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 26px;
-            max-width: 600px;
-            margin: 0 auto;
+        @media (max-width: 900px) {
+            .guild-metrics-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
-<body class="sidebar-layout">
+<body class="dark-theme">
 
-    <!-- BARRE LATÉRALE PERMANENTE -->
-    <aside class="app-sidebar" id="main-sidebar">
-        <div class="sidebar-brand">
-            <div class="brand-icon">
-                <i class="fa-solid fa-utensils"></i>
+    <!-- NAVIGATION LATÉRALE (SIDEBAR SYNCHRONISÉE) -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-box">
+                <span class="logo-icon">🍳</span>
+                <span class="logo-text">GEORGIUS</span>
             </div>
-            <div class="brand-text">
-                <span class="brand-title">GEORGIUS</span>
-                <span class="brand-subtitle">KITCHEN GACHA</span>
-            </div>
+            <span class="badge-tag">RPG CULINAIRE</span>
         </div>
 
         <nav class="sidebar-nav">
-            <a href="index.html" class="nav-link">
-                <i class="fa-solid fa-gem"></i>
-                <span>Tirages</span>
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">🎴</span>
+                <span class="nav-label">Tirages Gacha</span>
             </a>
-            <a href="recettes.html" class="nav-link">
-                <i class="fa-solid fa-book-bookmark"></i>
-                <span>Mon Livre</span>
+            <a href="recettes.html" class="nav-item">
+                <span class="nav-icon">📖</span>
+                <span class="nav-label">Mes Recettes</span>
             </a>
-            <a href="encyclopedie.html" class="nav-link">
-                <i class="fa-solid fa-book-open"></i>
-                <span>Toutes les Recettes</span>
+            <a href="encyclopedie.html" class="nav-item">
+                <span class="nav-icon">🌍</span>
+                <span class="nav-label">Encyclopédie</span>
             </a>
-            <a href="cuisine.html" class="nav-link">
-                <i class="fa-solid fa-fire-burner"></i>
-                <span>La Cuisine</span>
+            <a href="trade.html" class="nav-item">
+                <span class="nav-icon">🔄</span>
+                <span class="nav-label">Marché / Échanges</span>
             </a>
-            <a href="trade.html" class="nav-link">
-                <i class="fa-solid fa-right-left"></i>
-                <span>Échanges (Trade)</span>
+            <a href="guilde.html" class="nav-item active">
+                <span class="nav-icon">🛡️</span>
+                <span class="nav-label">Guilde & Clan</span>
+                <span class="nav-pulse"></span>
             </a>
-            <a href="guilde.html" class="nav-link active">
-                <i class="fa-solid fa-shield-halved"></i>
-                <span>Guilde</span>
+            <a href="cuisine.html" class="nav-item">
+                <span class="nav-icon">🍲</span>
+                <span class="nav-label">Atelier Cuisine</span>
             </a>
-            <a href="quetes.html" class="nav-link">
-                <i class="fa-solid fa-scroll"></i>
-                <span>Quêtes du Chef</span>
+            <a href="quetes.html" class="nav-item">
+                <span class="nav-icon">📜</span>
+                <span class="nav-label">Quêtes & Défis</span>
             </a>
-            <a href="profil.html" class="nav-link">
-                <i class="fa-solid fa-user-astronaut"></i>
-                <span>Profil</span>
+            <a href="profil.html" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Profil du Chef</span>
             </a>
-            <a href="parametres.html" class="nav-link">
-                <i class="fa-solid fa-gear"></i>
-                <span>Paramètres</span>
+            <a href="parametres.html" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Paramètres</span>
             </a>
         </nav>
 
-        <!-- MINI PROFIL JOUEUR PERSISTANT -->
-        <div class="sidebar-user-card" id="sidebar-user-card">
-            <div class="user-avatar-badge" id="sidebar-user-avatar">👨‍🍳</div>
-            <div class="user-info-badge">
-                <span class="user-name-text" id="sidebar-username">Chef Invité</span>
-                <span class="user-role-text" id="sidebar-user-title">Commis de Cuisine</span>
-                <div class="user-mini-currencies">
-                    <span title="Toques d'Or"><i class="fa-solid fa-crown text-gold"></i> <strong id="sidebar-toques-count">0</strong></span>
-                    <span title="Boosters"><i class="fa-solid fa-box-open text-cyan"></i> <strong id="sidebar-packs-count">10/10</strong></span>
+        <div class="sidebar-footer">
+            <div class="user-mini-card">
+                <span class="user-mini-avatar" id="sidebar-avatar">👨‍🍳</span>
+                <div class="user-mini-info">
+                    <span class="user-mini-name" id="sidebar-username">Chef</span>
+                    <span class="user-mini-toques"><strong id="sidebar-toques">0</strong> 🪙 Toques</span>
                 </div>
             </div>
-            <button class="user-logout-btn" id="logout-btn" title="Se déconnecter">
-                <i class="fa-solid fa-power-off"></i>
-            </button>
+            <button class="btn-logout" id="logout-btn" title="Déconnexion">🚪</button>
         </div>
     </aside>
 
     <!-- CONTENU PRINCIPAL -->
-    <main class="app-main-content">
+    <main class="main-content">
 
-        <!-- HEADER DE PAGE -->
-        <header class="page-top-bar">
-            <div class="page-title-group">
-                <h1 class="page-heading"><i class="fa-solid fa-shield-halved text-purple"></i> Sanctuaire des Guildes</h1>
-                <p class="page-subheading">Unissez vos forces entre Chefs, financez l'Arbre de Clan et débloquez la prestigieuse Bannière de Guilde !</p>
+        <!-- HEADER SUPÉRIEUR -->
+        <header class="top-bar">
+            <div>
+                <h1 class="page-title">Brigades & Confréries Culinaire</h1>
+                <p class="page-subtitle">Unissez vos toques avec d'autres chefs pour débloquer la puissance du clan</p>
             </div>
 
-            <div class="quick-currencies-bar">
+            <div class="top-bar-right">
                 <div class="currency-pill">
-                    <i class="fa-solid fa-crown text-gold"></i>
-                    <span>Toques :</span>
-                    <strong id="header-toques">0</strong>
+                    <span>🪙</span>
+                    <span class="currency-amount" id="top-toques">0</span>
+                    <span style="color: var(--text-muted); font-size: 11px;">Toques</span>
                 </div>
-                <div class="currency-pill">
-                    <i class="fa-solid fa-box-open text-cyan"></i>
-                    <span>Packs :</span>
-                    <strong id="header-packs">10/10</strong>
+
+                <div class="stamina-box" title="1 booster régénéré toutes les 10 minutes">
+                    <div class="stamina-header">
+                        <span>⚡ Boosters : <strong id="booster-count">10/10</strong></span>
+                        <span id="booster-timer" style="color: var(--text-muted);">Prêt</span>
+                    </div>
+                    <div class="stamina-progress-bar">
+                        <div class="stamina-progress-fill" id="booster-bar-fill" style="width: 100%;"></div>
+                    </div>
                 </div>
+
+                <button class="sound-toggle-btn" id="sound-btn">🔊</button>
             </div>
         </header>
 
-        <!-- VUE 1 : JOUEUR AYANT UNE GUILDE -->
-        <div id="guild-active-view" style="display: none;">
+        <!-- ==============================================================
+             VUE 1 : LE JOUEUR EST MEMBRE D'UNE GUILDE
+             ============================================================== -->
+        <div id="view-has-guild" style="display: none;">
             
-            <!-- HERO GUILDE & COFFRE -->
-            <section class="guild-hero-banner mb-4">
-                <div>
-                    <span class="guild-badge-tag" id="clan-tag">[TAG]</span>
-                    <h2 class="guild-name-title" id="clan-name">Nom de la Guilde</h2>
-                    <p id="clan-desc" style="color: #cbd5e1; font-size: 0.9rem; max-width: 600px; margin: 4px 0 12px 0;">Description du clan culinaire...</p>
-                    <div style="font-size: 0.8rem; color: #94a3b8; display: flex; gap: 20px; flex-wrap: wrap;">
-                        <span><i class="fa-solid fa-crown text-gold"></i> Leader : <strong id="clan-leader" style="color:#fff;">Chef</strong></span>
-                        <span><i class="fa-solid fa-users text-cyan"></i> Membres : <strong id="clan-members-count" style="color:#fff;">1 / 5</strong></span>
+            <!-- BANNIÈRE D'EN-TÊTE DU CLAN -->
+            <section class="guild-hero-banner">
+                <div style="display: flex; align-items: center; gap: 22px;">
+                    <span class="guild-badge-emblem" id="guild-emblem-display">⚔️</span>
+                    <div class="guild-title-info">
+                        <h2>
+                            <span id="guild-name-display">Les Toqués Étoilés</span>
+                            <span class="guild-tag-badge" id="guild-tag-display">[TOQ]</span>
+                        </h2>
+                        <div class="guild-subtitle-stats">
+                            <span>Niveau de Guilde : <strong id="guild-level-display">Niv. 2</strong></span>
+                            <span>•</span>
+                            <span>Maître de Brigade : <strong id="guild-leader-display">Trinja77</strong></span>
+                            <span>•</span>
+                            <span>Membres : <strong id="guild-members-count-display">2 / 5</strong></span>
+                        </div>
                     </div>
                 </div>
 
-                <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end;">
-                    <div class="guild-vault-card">
-                        <i class="fa-solid fa-vault fa-2x text-gold"></i>
-                        <div class="vault-balance-group">
-                            <strong id="clan-vault-toques">0 ⭐</strong>
-                            <span>Coffre du Clan</span>
-                        </div>
-                    </div>
-                    
-                    <div style="display: flex; gap: 8px;">
-                        <button class="btn-primary" id="btn-open-donate-modal" style="padding: 8px 16px; font-size: 0.85rem;">
-                            <i class="fa-solid fa-coins"></i> Faire un Don
-                        </button>
-                        <button class="btn-secondary" id="btn-leave-guild" style="padding: 8px 14px; font-size: 0.85rem; border-color: rgba(239, 68, 68, 0.4); color: #f87171;">
-                            <i class="fa-solid fa-door-open"></i> Quitter
-                        </button>
-                    </div>
+                <div style="display: flex; gap: 12px;">
+                    <a href="index.html" class="btn-action-primary" style="text-decoration: none;">
+                        🎴 Tirer sur la Bannière Guilde
+                    </a>
+                    <button class="btn-action-outline" onclick="leaveCurrentGuild()" style="border-color: #ef5350; color: #ef5350;">
+                        Quitter le Clan 🚪
+                    </button>
                 </div>
             </section>
 
-            <!-- ARBRE D'AMÉLIORATION (UPGRADE TREE) -->
-            <section class="mb-4">
-                <div class="tree-section-header">
+            <!-- METRICS & UPGRADE TREE -->
+            <div class="guild-metrics-grid">
+                
+                <!-- COFFRE-FORT & DONS DE TOQUES -->
+                <div class="guild-panel-box">
+                    <div class="panel-box-header">
+                        <h3>🪙 Trésorerie du Clan</h3>
+                        <span style="font-size: 11px; color: var(--text-muted);">Coffre partagé</span>
+                    </div>
+
+                    <div class="bank-vault-display">
+                        <div>
+                            <div class="vault-amount" id="guild-bank-amount">0</div>
+                            <div class="vault-desc">Toques d'Or en réserve pour la recherche</div>
+                        </div>
+                        <span style="font-size: 40px;">🏦</span>
+                    </div>
+
                     <div>
-                        <h3 style="color: #fff; font-size: 1.3rem; margin: 0; display: flex; align-items: center; gap: 10px;">
-                            <i class="fa-solid fa-diagram-project text-gold"></i> Arbre d'Améliorations du Clan
-                        </h3>
-                        <p style="color: #94a3b8; font-size: 0.82rem; margin: 4px 0 0 0;">Dépensez les Toques du coffre de guilde pour perfectionner vos compétences d'équipe.</p>
+                        <span style="font-size: 12px; font-weight: 700; color: #fff;">Faire une donation personnelle :</span>
+                        <div class="donate-buttons-row" style="margin-top: 8px;">
+                            <button class="btn-donate" onclick="donateToGuild(10)">+10 🪙</button>
+                            <button class="btn-donate" onclick="donateToGuild(50)">+50 🪙</button>
+                            <button class="btn-donate" onclick="donateToGuild(100)">+100 🪙</button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="tree-grid" id="upgrade-tree-grid">
-                    
-                    <!-- Nœud 1 : Bannière Spéciale Guilde -->
-                    <div class="tree-node-card" id="node-banner">
-                        <div>
-                            <div class="tree-node-icon" style="color: #ffb800; border-color: rgba(255, 184, 0, 0.3);">
-                                <i class="fa-solid fa-gem"></i>
-                            </div>
-                            <h4 class="tree-node-title">Bannière Sanctuaire de Guilde</h4>
-                            <p class="tree-node-desc">Débloque la prestigieuse 3ème Bannière de tirage avec taux légendaires (5%) et mythiques (1%) surboostés !</p>
-                        </div>
-                        <div>
-                            <div class="tree-node-progress-info">
-                                <span>Statut</span>
-                                <strong id="status-banner-unlock" class="text-gold">Verrouillée</strong>
-                            </div>
-                            <button class="btn-upgrade-node" id="btn-unlock-banner">
-                                <i class="fa-solid fa-unlock"></i> Débloquer (120 ⭐)
-                            </button>
-                        </div>
+                <!-- ARBRE DE RECHERCHE TECHNOLOGIQUE DU CLAN -->
+                <div class="guild-panel-box">
+                    <div class="panel-box-header">
+                        <h3>🌳 Arbre Technologique de la Brigade</h3>
+                        <span style="font-size: 11px; color: #ba68c8;">Améliorations Collectives</span>
                     </div>
 
-                    <!-- Nœud 2 : Capacité Membres -->
-                    <div class="tree-node-card" id="node-capacity">
-                        <div>
-                            <div class="tree-node-icon" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">
-                                <i class="fa-solid fa-users"></i>
+                    <div class="upgrades-tree-list">
+                        
+                        <!-- UPGRADE 1 : DÉVERROUILLAGE DE LA BANNIÈRE DE GUILDE -->
+                        <div class="upgrade-tree-node" id="node-banner-unlock">
+                            <div class="node-icon-box">🌟</div>
+                            <div class="node-info-text">
+                                <strong>Bannière Divine de Clan</strong>
+                                <p>Débloque la 3ème bannière au Gacha avec taux Légendaires (5.0%) et Mythiques (1.0%) boostés !</p>
                             </div>
-                            <h4 class="tree-node-title">Quartiers d'Équipage</h4>
-                            <p class="tree-node-desc">Augmente le nombre maximal de cuisiniers pouvant rejoindre votre guilde gastronomique.</p>
-                        </div>
-                        <div>
-                            <div class="tree-node-progress-info">
-                                <span>Niveau Actuel</span>
-                                <strong id="status-capacity-level" class="text-cyan">Nv. 1 (5 max)</strong>
+                            <div id="slot-action-banner-unlock">
+                                <button class="btn-research-upgrade" onclick="researchUpgrade('bannerUnlocked', 120)">
+                                    Rechercher (120 🪙)
+                                </button>
                             </div>
-                            <button class="btn-upgrade-node" id="btn-upgrade-capacity">
-                                <i class="fa-solid fa-arrow-up"></i> Améliorer (80 ⭐)
-                            </button>
                         </div>
-                    </div>
 
-                    <!-- Nœud 3 : Limite d'échanges -->
-                    <div class="tree-node-card" id="node-trade">
-                        <div>
-                            <div class="tree-node-icon" style="color: #10b981; border-color: rgba(16, 185, 129, 0.3);">
-                                <i class="fa-solid fa-right-left"></i>
+                        <!-- UPGRADE 2 : AGRANDISSEMENT DE LA BRIGADE -->
+                        <div class="upgrade-tree-node" id="node-capacity-upgrade">
+                            <div class="node-icon-box">👥</div>
+                            <div class="node-info-text">
+                                <strong>Capacité de la Cuisine</strong>
+                                <p id="capacity-upgrade-desc">Augmente la limite de chefs membres à 10 cuisiniers.</p>
                             </div>
-                            <h4 class="tree-node-title">Réseau Commercial de Clan</h4>
-                            <p class="tree-node-desc">Débloque des quotas d'échanges simultanés plus élevés pour tous les membres du clan.</p>
-                        </div>
-                        <div>
-                            <div class="tree-node-progress-info">
-                                <span>Niveau Actuel</span>
-                                <strong id="status-trade-level" class="text-green">Nv. 1 (2/j)</strong>
+                            <div id="slot-action-capacity">
+                                <button class="btn-research-upgrade" onclick="researchUpgrade('capacity', 80)">
+                                    Rechercher (80 🪙)
+                                </button>
                             </div>
-                            <button class="btn-upgrade-node" id="btn-upgrade-trade">
-                                <i class="fa-solid fa-arrow-up"></i> Améliorer (60 ⭐)
-                            </button>
                         </div>
-                    </div>
 
-                    <!-- Nœud 4 : Faveur Culinaire (Bonus drop) -->
-                    <div class="tree-node-card" id="node-bonus">
-                        <div>
-                            <div class="tree-node-icon" style="color: #c084fc; border-color: rgba(192, 132, 252, 0.3);">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <!-- UPGRADE 3 : PASSEPORT MARCHAND -->
+                        <div class="upgrade-tree-node" id="node-trades-upgrade">
+                            <div class="node-icon-box">🔄</div>
+                            <div class="node-info-text">
+                                <strong>Réseau Commercial de Confrérie</strong>
+                                <p>Supprime les taxes et passe le quota à 10 échanges de clan par jour.</p>
                             </div>
-                            <h4 class="tree-node-title">Faveur de Maître Georgius</h4>
-                            <p class="tree-node-desc">Octroie des Toques supplémentaires lors de chaque recette cuisinée par un membre.</p>
-                        </div>
-                        <div>
-                            <div class="tree-node-progress-info">
-                                <span>Niveau Actuel</span>
-                                <strong id="status-bonus-level" class="text-purple">Nv. 0 (+0)</strong>
+                            <div id="slot-action-trades">
+                                <button class="btn-research-upgrade" onclick="researchUpgrade('tradeBoost', 60)">
+                                    Rechercher (60 🪙)
+                                </button>
                             </div>
-                            <button class="btn-upgrade-node" id="btn-upgrade-bonus">
-                                <i class="fa-solid fa-arrow-up"></i> Améliorer (100 ⭐)
-                            </button>
                         </div>
-                    </div>
 
+                    </div>
                 </div>
-            </section>
 
-            <!-- LISTE DES MEMBRES DU CLAN -->
-            <section>
-                <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 8px;">
-                    <i class="fa-solid fa-address-book text-cyan"></i> Brigade de Cuisine (<span id="members-list-count">1</span>)
-                </h3>
-                <div class="members-table-wrap">
+            </div>
+
+            <!-- TABLEAU DES CHEFS MEMBRES DU CLAN -->
+            <div class="guild-panel-box">
+                <div class="panel-box-header">
+                    <h3>👨‍🍳 Effectif de la Brigade</h3>
+                    <span style="font-size: 12px; color: var(--text-muted);" id="guild-members-summary">Membres actifs</span>
+                </div>
+
+                <div class="members-table-container">
                     <table class="members-table">
                         <thead>
                             <tr>
-                                <th>Cuisinier</th>
-                                <th>Rôle</th>
-                                <th>Dons au Coffre</th>
-                                <th>Date d'arrivée</th>
+                                <th>Chef Cuisinier</th>
+                                <th>Rang</th>
+                                <th>Contribution</th>
+                                <th>Statut</th>
                             </tr>
                         </thead>
-                        <tbody id="clan-members-tbody">
-                            <!-- Injecté dynamiquement -->
+                        <tbody id="guild-members-tbody">
+                            <!-- Injecté en JS -->
                         </tbody>
                     </table>
                 </div>
-            </section>
+            </div>
 
         </div>
 
-        <!-- VUE 2 : JOUEUR SANS GUILDE -->
-        <div id="guild-none-view" style="display: none;">
+        <!-- ==============================================================
+             VUE 2 : LE JOUEUR N'EST PAS DANS UNE GUILDE
+             ============================================================== -->
+        <div id="view-no-guild" class="no-guild-container">
             
-            <section class="filters-toolbar mb-4">
-                <div class="quest-filter-tabs">
-                    <button class="filter-chip active" id="tab-btn-explore">
-                        <i class="fa-solid fa-magnifying-glass"></i> Explorer les Guildes
-                    </button>
-                    <button class="filter-chip" id="tab-btn-create">
-                        <i class="fa-solid fa-plus-circle"></i> Fonder une Guilde (50 ⭐)
-                    </button>
+            <section class="guild-hero-banner">
+                <div>
+                    <h2 style="font-family: var(--font-heading); font-size: 26px; color: #fff;">
+                        Rejoignez une Brigade Gastronomique !
+                    </h2>
+                    <p style="font-size: 14px; color: var(--text-muted); margin-top: 6px; max-width: 600px;">
+                        Partagez des recettes exclusives au sein du clan, profitez de la trésorerie commune et débloquez la prestigieuse <strong>Bannière de Guilde</strong> aux taux de drop phénoménaux.
+                    </p>
                 </div>
+
+                <button class="btn-create-trade-main" onclick="openCreateGuildModal()">
+                    🛡️ Fonder une Nouvelle Guilde (50 🪙)
+                </button>
             </section>
 
-            <!-- SOUS-PANNEAU EXPLORATION -->
-            <div id="panel-explore-guilds">
-                <div class="guild-discovery-grid" id="public-guilds-container">
-                    <!-- Rendu dynamique -->
-                </div>
-            </div>
+            <h3 style="font-family: var(--font-heading); font-size: 18px; color: #fff;">
+                Clans Culinaires Ouverts au Recrutement :
+            </h3>
 
-            <!-- SOUS-PANNEAU CRÉATION DE CLAN -->
-            <div id="panel-create-guild" style="display: none;">
-                <div class="guild-create-form">
-                    <h3 style="color: #fff; font-size: 1.3rem; margin-bottom: 6px;"><i class="fa-solid fa-flag text-gold"></i> Créer votre propre Guilde</h3>
-                    <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 20px;">Prenez le commandement d'une brigade culinaire d'élite. Coût de fondation : <strong class="text-gold">50 Toques d'Or</strong>.</p>
-
-                    <div style="display: flex; flex-direction: column; gap: 14px;">
-                        <div>
-                            <label style="display: block; font-size: 0.82rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 700;">Nom de la Guilde</label>
-                            <input type="text" id="create-guild-name" class="select-filter-styled" style="width: 100%;" placeholder="Ex: Les Étoiles Bocuse">
-                        </div>
-
-                        <div>
-                            <label style="display: block; font-size: 0.82rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 700;">TAG de Guilde (2 à 5 lettres)</label>
-                            <input type="text" id="create-guild-tag" class="select-filter-styled" style="width: 100%; text-transform: uppercase;" maxlength="5" placeholder="Ex: STAR">
-                        </div>
-
-                        <div>
-                            <label style="display: block; font-size: 0.82rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 700;">Description du Clan</label>
-                            <textarea id="create-guild-desc" class="select-filter-styled" style="width: 100%; height: 80px; resize: none;" placeholder="Présentez les objectifs de votre guilde..."></textarea>
-                        </div>
-
-                        <button class="btn-primary" id="btn-submit-create-guild" style="margin-top: 10px; width: 100%; justify-content: center;">
-                            <i class="fa-solid fa-check"></i> Fonder la Guilde pour 50 ⭐
-                        </button>
-                    </div>
-                </div>
+            <div class="guilds-search-grid" id="browse-guilds-list">
+                <!-- Injecté en JS -->
             </div>
 
         </div>
 
     </main>
 
-    <!-- MODAL DON AU COFFRE -->
-    <div class="recipe-detail-modal-overlay" id="donate-modal" style="display: none;">
-        <div class="recipe-detail-modal-card" style="max-width: 440px;">
-            <button class="modal-close-btn" id="modal-donate-close">&times;</button>
-            <div class="modal-header-banner" style="background: linear-gradient(135deg, #1e293b, #0f172a);">
-                <div class="modal-rarity-badge" style="background: rgba(255, 184, 0, 0.2); color: #ffb800; border: 1px solid #ffb800;">Donation</div>
-                <h2>Contribuer au Coffre</h2>
+    <!-- MODAL DE FONDATION D'UNE GUILDE -->
+    <div class="gacha-modal-backdrop" id="create-guild-modal" style="display: none;">
+        <div class="modal-box" style="max-width: 520px;">
+            <div class="modal-box-header">
+                <h3>🛡️ Fonder votre Brigade Culinaire</h3>
+                <button class="modal-close-btn" onclick="closeCreateGuildModal()">✕</button>
             </div>
-            <div class="modal-scroll-content">
-                <p style="color: #cbd5e1; font-size: 0.88rem; margin-bottom: 15px;">Faites don de vos Toques d'Or pour débloquer ensemble les améliorations de l'Arbre de Clan !</p>
-                <div style="background: rgba(10, 14, 23, 0.6); padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 0.85rem;">
-                    Vos Toques disponibles : <strong class="text-gold" id="donate-user-toques">0</strong> ⭐
+            
+            <div class="modal-box-body" style="display: flex; flex-direction: column; gap: 14px;">
+                <div>
+                    <label style="font-size: 12px; font-weight: 700; color: #fff;">Nom de la Brigade :</label>
+                    <input type="text" id="guild-new-name" placeholder="ex: Les Seigneurs du Feu..." style="width: 100%; padding: 10px; background: #0a0b10; border: 1px solid var(--border-subtle); color: #fff; border-radius: 8px; margin-top: 4px;">
                 </div>
-                <label style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px;">Montant du don :</label>
-                <input type="number" id="donate-amount-input" min="1" class="select-filter-styled" style="width: 100%;" placeholder="Nombre de toques...">
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div>
+                        <label style="font-size: 12px; font-weight: 700; color: #fff;">Tag (2 à 4 lettres) :</label>
+                        <input type="text" id="guild-new-tag" placeholder="ex: FEU" maxlength="4" style="width: 100%; padding: 10px; background: #0a0b10; border: 1px solid var(--border-subtle); color: #fff; border-radius: 8px; margin-top: 4px; text-transform: uppercase;">
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; font-weight: 700; color: #fff;">Emblème :</label>
+                        <select id="guild-new-emblem" style="width: 100%; padding: 10px; background: #0a0b10; border: 1px solid var(--border-subtle); color: #fff; border-radius: 8px; margin-top: 4px;">
+                            <option value="⚔️">⚔️ Épées Croisées</option>
+                            <option value="👑">👑 Couronne Royale</option>
+                            <option value="🔥">🔥 Flamme Ardente</option>
+                            <option value="🍲">🍲 Marmite d'Or</option>
+                            <option value="🍷">🍷 Grand Cru</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label style="font-size: 12px; font-weight: 700; color: #fff;">Devise / Description :</label>
+                    <textarea id="guild-new-desc" rows="3" placeholder="Présentation de votre brigade..." style="width: 100%; padding: 10px; background: #0a0b10; border: 1px solid var(--border-subtle); color: #fff; border-radius: 8px; margin-top: 4px; resize: none;"></textarea>
+                </div>
+
+                <div style="font-size: 12px; color: var(--primary-gold); background: rgba(255, 179, 0, 0.1); padding: 10px; border-radius: 6px;">
+                    Frais d'enregistrement officiel : <strong>50 Toques d'Or 🪙</strong>
+                </div>
             </div>
-            <div class="modal-footer-actions">
-                <button class="btn-secondary" id="donate-cancel-btn">Annuler</button>
-                <button class="btn-primary" id="donate-confirm-btn"><i class="fa-solid fa-coins"></i> Valider le don</button>
+
+            <div class="modal-box-footer">
+                <button class="btn-action-outline" onclick="closeCreateGuildModal()">Annuler</button>
+                <button class="btn-action-primary" onclick="submitCreateGuild()">✅ Fonder le Clan</button>
             </div>
         </div>
     </div>
 
-    <!-- TOAST NOTIFICATIONS -->
-    <div id="toast-container" class="toast-container"></div>
-
-    <!-- SCRIPTS -->
+    <!-- SCRIPT DU MOTEUR -->
     <script src="script.js"></script>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            refreshGuildPage();
-            initTabsAndModals();
+            ensureInitialGuildsSeed();
+            renderGuildView();
         });
 
-        function refreshGuildPage() {
-            const currentUser = window.GK.getCurrentUser();
-            const guild = window.GK.getUserGuild();
+        // Garantit des guildes existantes à découvrir si le storage est neuf
+        function ensureInitialGuildsSeed() {
+            let guilds = {};
+            try {
+                guilds = JSON.parse(localStorage.getItem(STORAGE_KEYS.GUILDS)) || {};
+            } catch(e) {}
 
-            const activeView = document.getElementById('guild-active-view');
-            const noneView = document.getElementById('guild-none-view');
-
-            if (!guild) {
-                activeView.style.display = 'none';
-                noneView.style.display = 'block';
-                renderPublicGuilds();
-            } else {
-                noneView.style.display = 'none';
-                activeView.style.display = 'block';
-                renderActiveGuild(guild);
-            }
-        }
-
-        // Rendu de la guilde active
-        function renderActiveGuild(guild) {
-            document.getElementById('clan-tag').textContent = `[${guild.tag}]`;
-            document.getElementById('clan-name').textContent = guild.name;
-            document.getElementById('clan-desc').textContent = guild.description;
-            document.getElementById('clan-leader').textContent = guild.leader;
-
-            const maxMembers = guild.tree.capacityLevel === 1 ? 5 : (guild.tree.capacityLevel === 2 ? 10 : (guild.tree.capacityLevel === 3 ? 20 : 50));
-            document.getElementById('clan-members-count').textContent = `${guild.members.length} / ${maxMembers}`;
-            document.getElementById('clan-vault-toques').textContent = `${guild.bankToques || 0} ⭐`;
-            document.getElementById('members-list-count').textContent = guild.members.length;
-
-            // Rendu Upgrade Tree
-            // 1. Bannière
-            const bannerUnlocked = !!guild.tree.bannerUnlocked;
-            const bannerCard = document.getElementById('node-banner');
-            const bannerBtn = document.getElementById('btn-unlock-banner');
-            const bannerStatus = document.getElementById('status-banner-unlock');
-
-            if (bannerUnlocked) {
-                bannerCard.className = "tree-node-card unlocked maxed";
-                bannerStatus.textContent = "Débloquée ✨";
-                bannerStatus.className = "text-green";
-                bannerBtn.disabled = true;
-                bannerBtn.innerHTML = `<i class="fa-solid fa-check"></i> Actif sur la page Tirages`;
-            } else {
-                bannerCard.className = "tree-node-card";
-                bannerStatus.textContent = "Verrouillée";
-                bannerStatus.className = "text-gold";
-                bannerBtn.disabled = (guild.bankToques < 120);
-                bannerBtn.onclick = () => handleUpgradeSkill('bannerUnlocked');
-            }
-
-            // 2. Capacité
-            const capLvl = guild.tree.capacityLevel || 1;
-            const capCosts = [0, 80, 200, 500];
-            const capBtn = document.getElementById('btn-upgrade-capacity');
-            const capStatus = document.getElementById('status-capacity-level');
-            const capMap = { 1: "Nv. 1 (5 max)", 2: "Nv. 2 (10 max)", 3: "Nv. 3 (20 max)", 4: "Nv. 4 (50 max)" };
-            
-            capStatus.textContent = capMap[capLvl] || `Nv. ${capLvl}`;
-            if (capLvl >= 4) {
-                capBtn.disabled = true;
-                capBtn.innerHTML = `<i class="fa-solid fa-check"></i> Niveau Maximum`;
-            } else {
-                const nextCost = capCosts[capLvl];
-                capBtn.disabled = (guild.bankToques < nextCost);
-                capBtn.innerHTML = `<i class="fa-solid fa-arrow-up"></i> Améliorer (${nextCost} ⭐)`;
-                capBtn.onclick = () => handleUpgradeSkill('capacityLevel');
-            }
-
-            // 3. Réseau Commercial
-            const tradeLvl = guild.tree.tradeLimitLevel || 1;
-            const tradeCosts = [0, 60, 150];
-            const tradeBtn = document.getElementById('btn-upgrade-trade');
-            const tradeStatus = document.getElementById('status-trade-level');
-            const tradeMap = { 1: "Nv. 1 (2/j)", 2: "Nv. 2 (5/j)", 3: "Nv. 3 (Illimité)" };
-
-            tradeStatus.textContent = tradeMap[tradeLvl] || `Nv. ${tradeLvl}`;
-            if (tradeLvl >= 3) {
-                tradeBtn.disabled = true;
-                tradeBtn.innerHTML = `<i class="fa-solid fa-check"></i> Niveau Maximum`;
-            } else {
-                const nextCost = tradeCosts[tradeLvl];
-                tradeBtn.disabled = (guild.bankToques < nextCost);
-                tradeBtn.innerHTML = `<i class="fa-solid fa-arrow-up"></i> Améliorer (${nextCost} ⭐)`;
-                tradeBtn.onclick = () => handleUpgradeSkill('tradeLimitLevel');
-            }
-
-            // 4. Bonus Drop
-            const bonusLvl = guild.tree.dropRateBonusLevel || 0;
-            const bonusCosts = [0, 100, 250, 600];
-            const bonusBtn = document.getElementById('btn-upgrade-bonus');
-            const bonusStatus = document.getElementById('status-bonus-level');
-
-            bonusStatus.textContent = `Nv. ${bonusLvl} (+${bonusLvl * 2} ⭐/plat)`;
-            if (bonusLvl >= 3) {
-                bonusBtn.disabled = true;
-                bonusBtn.innerHTML = `<i class="fa-solid fa-check"></i> Niveau Maximum`;
-            } else {
-                const nextCost = bonusCosts[bonusLvl + 1];
-                bonusBtn.disabled = (guild.bankToques < nextCost);
-                bonusBtn.innerHTML = `<i class="fa-solid fa-arrow-up"></i> Améliorer (${nextCost} ⭐)`;
-                bonusBtn.onclick = () => handleUpgradeSkill('dropRateBonusLevel');
-            }
-
-            // Tableau des membres
-            const tbody = document.getElementById('clan-members-tbody');
-            tbody.innerHTML = guild.members.map(m => `
-                <tr>
-                    <td><strong style="color: #fff;"><i class="fa-solid fa-user-circle text-gold"></i> ${m.username}</strong></td>
-                    <td><span class="rarity-badge" style="background: rgba(168,85,247,0.2); color:#c084fc;">${m.role}</span></td>
-                    <td><strong class="text-gold">${m.donatedToques || 0} ⭐</strong></td>
-                    <td style="color: #94a3b8; font-size: 0.78rem;">${new Date(m.joinedAt).toLocaleDateString()}</td>
-                </tr>
-            `).join('');
-
-            // Bouton quitter
-            document.getElementById('btn-leave-guild').onclick = () => {
-                if (confirm("Êtes-vous certain de vouloir quitter cette guilde ?")) {
-                    const res = window.GK.leaveGuild();
-                    if (res.success) {
-                        window.GK.showToast("Vous avez quitté la guilde.", "info");
-                        refreshGuildPage();
+            if (Object.keys(guilds).length === 0) {
+                guilds["guild_toques"] = {
+                    id: "guild_toques",
+                    name: "Les Toqués Étoilés",
+                    tag: "TOQ",
+                    leader: "Chef_Auguste",
+                    level: 2,
+                    bankToques: 180,
+                    icon: "👑",
+                    description: "Ordre gastronomique cherchant à collectionner tous les plats Mythiques de la terre.",
+                    maxMembers: 5,
+                    members: ["Chef_Auguste", "SakuraCook"],
+                    upgrades: {
+                        bannerUnlocked: true,
+                        capacityLevel: 1,
+                        tradeLimitLevel: 1
                     }
-                }
-            };
-        }
+                };
 
-        // Améliorer une compétence
-        function handleUpgradeSkill(skillKey) {
-            const res = window.GK.upgradeGuildSkill(skillKey);
-            if (res.success) {
-                window.GK.showToast("Amélioration réussie ! L'Arbre de Clan s'est fortifié.", "success");
-                window.GK.playSfx('fanfare');
-                refreshGuildPage();
-            } else {
-                window.GK.showToast(res.msg, "warning");
+                guilds["guild_dragons"] = {
+                    id: "guild_dragons",
+                    name: "L'Ordre du Wok Ardent",
+                    tag: "WOK",
+                    leader: "Marco_Pizza",
+                    level: 1,
+                    bankToques: 40,
+                    icon: "🔥",
+                    description: "Spécialistes de la cuisson haute température et des épices orientales.",
+                    maxMembers: 5,
+                    members: ["Marco_Pizza"],
+                    upgrades: {
+                        bannerUnlocked: false,
+                        capacityLevel: 1,
+                        tradeLimitLevel: 1
+                    }
+                };
+
+                localStorage.setItem(STORAGE_KEYS.GUILDS, JSON.stringify(guilds));
             }
         }
 
-        // Rendu des guildes publiques
-        function renderPublicGuilds() {
-            const container = document.getElementById('public-guilds-container');
-            const guilds = window.GK.getStoredGuilds();
+        // Affiche la bonne vue (Dans une guilde OU sans guilde)
+        function renderGuildView() {
+            const user = getCurrentUser();
+            let guilds = {};
+            try {
+                guilds = JSON.parse(localStorage.getItem(STORAGE_KEYS.GUILDS)) || {};
+            } catch(e) {}
+
+            const viewHasGuild = document.getElementById('view-has-guild');
+            const viewNoGuild = document.getElementById('view-no-guild');
+
+            if (user.guildId && guilds[user.guildId]) {
+                viewHasGuild.style.display = 'block';
+                viewNoGuild.style.display = 'none';
+                renderGuildHub(guilds[user.guildId]);
+            } else {
+                viewHasGuild.style.display = 'none';
+                viewNoGuild.style.display = 'block';
+                renderGuildBrowser(guilds);
+            }
+        }
+
+        // Affiche l'écran complet du Clan du joueur
+        function renderGuildHub(guild) {
+            document.getElementById('guild-emblem-display').textContent = guild.icon || '🛡️';
+            document.getElementById('guild-name-display').textContent = guild.name;
+            document.getElementById('guild-tag-display').textContent = `[${guild.tag}]`;
+            document.getElementById('guild-level-display').textContent = `Niv. ${guild.level || 1}`;
+            document.getElementById('guild-leader-display').textContent = guild.leader;
+            document.getElementById('guild-members-count-display').textContent = `${guild.members.length} / ${guild.maxMembers || 5}`;
+            document.getElementById('guild-bank-amount').textContent = `${guild.bankToques || 0} 🪙`;
+
+            // Mise à jour de l'Arbre Technologique
+            const bannerNode = document.getElementById('node-banner-unlock');
+            const bannerAction = document.getElementById('slot-action-banner-unlock');
+
+            if (guild.upgrades && guild.upgrades.bannerUnlocked) {
+                bannerNode.classList.add('is-unlocked');
+                bannerAction.innerHTML = '<span class="unlocked-pill-status">✅ Débloquée & Active</span>';
+            } else {
+                bannerNode.classList.remove('is-unlocked');
+                bannerAction.innerHTML = `
+                    <button class="btn-research-upgrade" onclick="researchUpgrade('bannerUnlocked', 120)">
+                        Rechercher (120 🪙)
+                    </button>
+                `;
+            }
+
+            // Capacité
+            const capNode = document.getElementById('node-capacity-upgrade');
+            const capAction = document.getElementById('slot-action-capacity');
+            if (guild.maxMembers >= 10) {
+                capNode.classList.add('is-unlocked');
+                capAction.innerHTML = '<span class="unlocked-pill-status">✅ Max (10 Chefs)</span>';
+            } else {
+                capNode.classList.remove('is-unlocked');
+                capAction.innerHTML = `
+                    <button class="btn-research-upgrade" onclick="researchUpgrade('capacity', 80)">
+                        Étendre à 10 (80 🪙)
+                    </button>
+                `;
+            }
+
+            // Membres
+            const tbody = document.getElementById('guild-members-tbody');
+            tbody.innerHTML = guild.members.map(memberUsername => {
+                const isLeader = (memberUsername === guild.leader);
+                return `
+                    <tr>
+                        <td>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <span>👨‍🍳</span>
+                                <strong>${memberUsername}</strong>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="member-role-badge ${isLeader ? 'role-leader' : 'role-member'}">
+                                ${isLeader ? 'Chef Suprême' : 'Membre'}
+                            </span>
+                        </td>
+                        <td><span style="color:var(--primary-gold);">Actif</span></td>
+                        <td><span style="color:#00e676;">🟢 En ligne</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Affiche la liste des guildes à rejoindre
+        function renderGuildBrowser(guilds) {
+            const container = document.getElementById('browse-guilds-list');
+            if (!container) return;
+
             const list = Object.values(guilds);
 
             if (list.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-book-card col-span-full">
-                        <i class="fa-solid fa-shield-halved fa-3x text-purple mb-3"></i>
-                        <h3>Aucune guilde n'existe pour le moment</h3>
-                        <p>Fondez le tout premier clan culinaire de Georgius Kitchen !</p>
-                    </div>
-                `;
+                container.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">Aucune guilde disponible. Fondez la première !</div>';
                 return;
             }
 
             container.innerHTML = list.map(g => {
-                const max = g.tree.capacityLevel === 1 ? 5 : (g.tree.capacityLevel === 2 ? 10 : (g.tree.capacityLevel === 3 ? 20 : 50));
-                const isFull = g.members.length >= max;
-
+                const isFull = (g.members.length >= (g.maxMembers || 5));
                 return `
-                    <div class="guild-discovery-card">
+                    <div class="guild-browse-card">
                         <div>
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <span class="guild-badge-tag">[${g.tag}]</span>
-                                <small style="color: #94a3b8;"><i class="fa-solid fa-users"></i> ${g.members.length} / ${max}</small>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                                <span style="font-size:32px;">${g.icon || '🛡️'}</span>
+                                <span class="guild-tag-badge">[${g.tag}]</span>
                             </div>
-                            <h3 style="color:#fff; font-size:1.2rem; margin:10px 0 6px 0;">${g.name}</h3>
-                            <p style="color:#94a3b8; font-size:0.84rem; line-height:1.4;">${g.description}</p>
+                            <h4 style="font-family:var(--font-heading); font-size:17px; color:#fff;">${g.name}</h4>
+                            <p style="font-size:12px; color:var(--text-muted); margin-top:6px; line-height:1.5;">${g.description}</p>
                         </div>
+
                         <div>
-                            <div style="font-size:0.75rem; color:#cbd5e1; margin-bottom:10px;">
-                                Leader : <strong>${g.leader}</strong> • Coffre : <strong class="text-gold">${g.bankToques || 0} ⭐</strong>
+                            <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+                                <span>Maître : <strong>${g.leader}</strong></span>
+                                <span>Places : <strong>${g.members.length}/${g.maxMembers || 5}</strong></span>
                             </div>
-                            <button class="btn-primary" style="width:100%; justify-content:center;" 
-                                    ${isFull ? 'disabled' : ''} onclick="handleJoinGuild('${g.id}')">
-                                ${isFull ? 'Guilde Complète' : '<i class="fa-solid fa-user-plus"></i> Rejoindre la Guilde'}
+                            <button class="btn-action-primary" style="width:100%;" ${isFull ? 'disabled style="opacity:0.4;"' : ''} onclick="joinGuild('${g.id}')">
+                                ${isFull ? 'Complet' : '🤝 Rejoindre la Brigade'}
                             </button>
                         </div>
                     </div>
@@ -783,87 +842,157 @@
             }).join('');
         }
 
-        window.handleJoinGuild = function(guildId) {
-            const res = window.GK.joinGuild(guildId);
-            if (res.success) {
-                window.GK.showToast("Félicitations, vous avez rejoint la guilde !", "success");
-                refreshGuildPage();
-            } else {
-                window.GK.showToast(res.msg, "warning");
-            }
-        };
-
-        function initTabsAndModals() {
-            // Onglets exploration / création
-            const tabExplore = document.getElementById('tab-btn-explore');
-            const tabCreate = document.getElementById('tab-btn-create');
-            const panelExplore = document.getElementById('panel-explore-guilds');
-            const panelCreate = document.getElementById('panel-create-guild');
-
-            if (tabExplore && tabCreate) {
-                tabExplore.addEventListener('click', () => {
-                    tabExplore.classList.add('active');
-                    tabCreate.classList.remove('active');
-                    panelExplore.style.display = 'block';
-                    panelCreate.style.display = 'none';
-                });
-
-                tabCreate.addEventListener('click', () => {
-                    tabCreate.classList.add('active');
-                    tabExplore.classList.remove('active');
-                    panelCreate.style.display = 'block';
-                    panelExplore.style.display = 'none';
-                });
+        // ==============================================================
+        // ACTIONS DU JOUEUR (DONS, RECHERCHE, CRÉATION, QUITTER)
+        // ==============================================================
+        function donateToGuild(amount) {
+            const user = getCurrentUser();
+            if (user.toques < amount) {
+                alert(`🪙 Vous n'avez pas assez de Toques ! Vous possédez ${user.toques} Toques.`);
+                return;
             }
 
-            // Création de guilde
-            const submitCreateBtn = document.getElementById('btn-submit-create-guild');
-            if (submitCreateBtn) {
-                submitCreateBtn.addEventListener('click', () => {
-                    const name = document.getElementById('create-guild-name').value;
-                    const tag = document.getElementById('create-guild-tag').value;
-                    const desc = document.getElementById('create-guild-desc').value;
+            let guilds = JSON.parse(localStorage.getItem(STORAGE_KEYS.GUILDS)) || {};
+            const guild = guilds[user.guildId];
+            if (!guild) return;
 
-                    const res = window.GK.createGuild(name, tag, desc);
-                    if (res.success) {
-                        window.GK.showToast("Votre guilde a été fondée avec succès !", "success");
-                        refreshGuildPage();
-                    } else {
-                        window.GK.showToast(res.msg, "warning");
-                    }
-                });
+            user.toques -= amount;
+            guild.bankToques = (guild.bankToques || 0) + amount;
+
+            saveUserData(user);
+            guilds[user.guildId] = guild;
+            localStorage.setItem(STORAGE_KEYS.GUILDS, JSON.stringify(guilds));
+
+            renderGuildView();
+        }
+
+        function researchUpgrade(type, cost) {
+            const user = getCurrentUser();
+            let guilds = JSON.parse(localStorage.getItem(STORAGE_KEYS.GUILDS)) || {};
+            const guild = guilds[user.guildId];
+            if (!guild) return;
+
+            if ((guild.bankToques || 0) < cost) {
+                alert(`La banque de guilde a besoin de ${cost} Toques (actuellement : ${guild.bankToques || 0} Toques). Faites des dons !`);
+                return;
             }
 
-            // Modal Don
-            const openDonateBtn = document.getElementById('btn-open-donate-modal');
-            const donateModal = document.getElementById('donate-modal');
-            const closeDonate = document.getElementById('modal-donate-close');
-            const cancelDonate = document.getElementById('donate-cancel-btn');
-            const confirmDonate = document.getElementById('donate-confirm-btn');
+            guild.bankToques -= cost;
+            if (!guild.upgrades) guild.upgrades = {};
 
-            if (openDonateBtn && donateModal) {
-                openDonateBtn.addEventListener('click', () => {
-                    const user = window.GK.getCurrentUser();
-                    document.getElementById('donate-user-toques').textContent = user.toques || 0;
-                    document.getElementById('donate-amount-input').value = '';
-                    donateModal.style.display = 'flex';
-                });
-
-                closeDonate.addEventListener('click', () => donateModal.style.display = 'none');
-                cancelDonate.addEventListener('click', () => donateModal.style.display = 'none');
-
-                confirmDonate.addEventListener('click', () => {
-                    const amount = document.getElementById('donate-amount-input').value;
-                    const res = window.GK.donateToGuild(amount);
-                    if (res.success) {
-                        window.GK.showToast(`Merci pour votre don de ${amount} Toques au clan !`, "success");
-                        donateModal.style.display = 'none';
-                        refreshGuildPage();
-                    } else {
-                        window.GK.showToast(res.msg, "warning");
-                    }
-                });
+            if (type === 'bannerUnlocked') {
+                guild.upgrades.bannerUnlocked = true;
+                alert("🌟 Félicitations ! Votre Guilde a débloqué la 'Bannière Divine de Clan' ! Elle est désormais active pour tous les membres dans les tirages Gacha !");
+            } else if (type === 'capacity') {
+                guild.maxMembers = 10;
+                alert("👥 Cuisine agrandie ! Votre guilde peut désormais accueillir jusqu'à 10 chefs.");
             }
+
+            guilds[user.guildId] = guild;
+            localStorage.setItem(STORAGE_KEYS.GUILDS, JSON.stringify(guilds));
+            renderGuildView();
+        }
+
+        function joinGuild(guildId) {
+            const user = getCurrentUser();
+            let guilds = JSON.parse(localStorage.getItem(STORAGE_KEYS.GUILDS)) || {};
+            const guild = guilds[guildId];
+            if (!guild) return;
+
+            if (guild.members.length >= (guild.maxMembers || 5)) {
+                alert("Cette guilde est déjà complète !");
+                return;
+            }
+
+            user.guildId = guildId;
+            if (!guild.members.includes(user.username)) {
+                guild.members.push(user.username);
+            }
+
+            saveUserData(user);
+            guilds[guildId] = guild;
+            localStorage.setItem(STORAGE_KEYS.GUILDS, JSON.stringify(guilds));
+
+            renderGuildView();
+        }
+
+        function leaveCurrentGuild() {
+            if (!confirm("Voulez-vous vraiment quitter votre Brigade Culinaire ?")) return;
+
+            const user = getCurrentUser();
+            let guilds = JSON.parse(localStorage.getItem(STORAGE_KEYS.GUILDS)) || {};
+            const guild = guilds[user.guildId];
+
+            if (guild) {
+                guild.members = guild.members.filter(m => m !== user.username);
+                guilds[user.guildId] = guild;
+                localStorage.setItem(STORAGE_KEYS.GUILDS, JSON.stringify(guilds));
+            }
+
+            user.guildId = null;
+            saveUserData(user);
+            renderGuildView();
+        }
+
+        // Création
+        function openCreateGuildModal() {
+            document.getElementById('create-guild-modal').style.display = 'flex';
+        }
+        function closeCreateGuildModal() {
+            document.getElementById('create-guild-modal').style.display = 'none';
+        }
+
+        function submitCreateGuild() {
+            const user = getCurrentUser();
+            const name = document.getElementById('guild-new-name').value.trim();
+            const tag = document.getElementById('guild-new-tag').value.trim().toUpperCase();
+            const emblem = document.getElementById('guild-new-emblem').value;
+            const desc = document.getElementById('guild-new-desc').value.trim();
+
+            if (!name || name.length < 3) {
+                alert("Veuillez renseigner un nom de guilde d'au moins 3 caractères.");
+                return;
+            }
+            if (!tag || tag.length < 2) {
+                alert("Le tag doit comporter entre 2 et 4 lettres.");
+                return;
+            }
+            if (user.toques < 50) {
+                alert("Vous avez besoin de 50 Toques pour fonder une guilde !");
+                return;
+            }
+
+            user.toques -= 50;
+
+            const newId = `guild_${Date.now()}`;
+            const newGuild = {
+                id: newId,
+                name: name,
+                tag: tag,
+                icon: emblem,
+                description: desc || "Nouvelle brigade prête à conquérir les fourneaux !",
+                leader: user.username,
+                level: 1,
+                bankToques: 0,
+                maxMembers: 5,
+                members: [user.username],
+                upgrades: {
+                    bannerUnlocked: false,
+                    capacityLevel: 1,
+                    tradeLimitLevel: 1
+                }
+            };
+
+            let guilds = JSON.parse(localStorage.getItem(STORAGE_KEYS.GUILDS)) || {};
+            guilds[newId] = newGuild;
+            localStorage.setItem(STORAGE_KEYS.GUILDS, JSON.stringify(guilds));
+
+            user.guildId = newId;
+            saveUserData(user);
+
+            closeCreateGuildModal();
+            renderGuildView();
+            alert(`Félicitations Chef ! La brigade "${name}" a été fondée sous votre commandement !`);
         }
     </script>
 </body>
